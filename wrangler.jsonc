@@ -3,5 +3,6 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": true },
+  "routes": [{ "pattern": "doticrosst.com", "custom_domain": true }, { "pattern": "www.doticrosst.com", "custom_domain": true }],
   "d1_databases": [{ "binding": "DB", "database_name": "doticrosst", "database_id": "eb45f3cb-91d7-42a7-993d-e4279f01af8e" }]
 }
