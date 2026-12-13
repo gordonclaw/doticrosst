@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { sendForm } from "../lib/web3forms";
 
 const STEPS = ["Your Business", "Current Setup", "What You Need", "Your Details"];
 
@@ -6,6 +7,7 @@ export default function ScopingForm() {
   const [step, setStep] = useState(0);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const [data, setData] = useState({
     // Step 1: Business
@@ -55,21 +57,15 @@ export default function ScopingForm() {
 
   const handleSubmit = async () => {
     setLoading(true);
+    setError("");
     try {
-      const payload: Record<string, string> = {
-        "form-name": "website-scoping",
-        ...data,
-      };
-      await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(payload).toString(),
-      });
-    } catch (err) {
-      console.error("Submit failed:", err);
+      await sendForm(`New project scope from ${data.business_name}`, data);
+      setSubmitted(true);
+    } catch {
+      // Never show "Got it" for answers that did not arrive.
+      setError("Your answers did not send. Please try again, or email craig@doticrosst.com.");
     }
     setLoading(false);
-    setSubmitted(true);
   };
 
   const inputClass = "w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 transition-all duration-200 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20";
@@ -298,6 +294,8 @@ export default function ScopingForm() {
           </div>
         </div>
       )}
+
+      {error && <p className="mt-6 text-sm text-red-600" role="alert">{error}</p>}
 
       {/* Navigation */}
       <div className="mt-10 flex items-center justify-between">
