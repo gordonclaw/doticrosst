@@ -68,11 +68,11 @@ export default function ScopingForm() {
     setLoading(false);
   };
 
-  const inputClass = "w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 transition-all duration-200 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20";
+  const inputClass = "w-full border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 transition-all duration-200 placeholder:text-gray-400 focus:border-charcoal focus:outline-none focus:ring-2 focus:ring-charcoal/20";
 
   const optionBtn = (selected: boolean) =>
-    `flex-1 min-w-0 rounded-lg border-2 px-3 py-3 text-center text-sm font-medium transition-all duration-200 cursor-pointer ${
-      selected ? "border-blue-500 bg-blue-50 text-blue-700" : "border-gray-200 bg-white text-gray-500 hover:border-gray-300"
+    `flex-1 min-w-0 border-2 px-3 py-3 text-center text-sm font-medium transition-all duration-200 cursor-pointer ${
+      selected ? "border-charcoal bg-gray-100 text-charcoal" : "border-gray-200 bg-white text-gray-500 hover:border-gray-300"
     }`;
 
   const yesNo = (field: string, value: string) => (
@@ -84,9 +84,9 @@ export default function ScopingForm() {
 
   if (submitted) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-green-200 bg-green-50 p-8 text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100">
-          <svg className="h-7 w-7 text-green-600" viewBox="0 0 20 20" fill="currentColor">
+      <div className="mx-auto max-w-lg border border-charcoal bg-white p-8 text-center">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-charcoal">
+          <svg className="h-7 w-7 text-white" viewBox="0 0 20 20" fill="currentColor">
             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
           </svg>
         </div>
@@ -105,17 +105,17 @@ export default function ScopingForm() {
         <div className="flex items-center justify-between">
           {STEPS.map((label, i) => (
             <div key={label} className="flex flex-col items-center">
-              <div className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-colors ${i <= step ? "bg-blue-500 text-white" : "bg-gray-100 text-gray-400"}`}>
+              <div className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-colors ${i <= step ? "bg-charcoal text-white" : "bg-gray-100 text-gray-400"}`}>
                 {i < step ? (
                   <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"/></svg>
                 ) : i + 1}
               </div>
-              <span className={`mt-2 hidden text-xs font-medium sm:block ${i <= step ? "text-blue-600" : "text-gray-400"}`}>{label}</span>
+              <span className={`mt-2 hidden text-xs font-medium sm:block ${i <= step ? "text-charcoal" : "text-gray-400"}`}>{label}</span>
             </div>
           ))}
         </div>
         <div className="relative mt-3 h-1 rounded-full bg-gray-100">
-          <div className="absolute left-0 top-0 h-1 rounded-full bg-blue-500 transition-all duration-500" style={{ width: `${(step / (STEPS.length - 1)) * 100}%` }} />
+          <div className="absolute left-0 top-0 h-1 rounded-full bg-charcoal transition-all duration-500" style={{ width: `${(step / (STEPS.length - 1)) * 100}%` }} />
         </div>
       </div>
 
@@ -129,7 +129,7 @@ export default function ScopingForm() {
           <div>
             <label className="mb-3 block text-sm font-semibold text-gray-900">What industry are you in?</label>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {["Barber", "Hairdresser", "Salon", "Trades", "Hospitality", "Other"].map((opt) => (
+              {["Trades", "Hospitality", "Retail", "Health and beauty", "Professional services", "Other"].map((opt) => (
                 <button key={opt} type="button" onClick={() => update("industry", opt.toLowerCase())} className={optionBtn(data.industry === opt.toLowerCase())}>{opt}</button>
               ))}
             </div>
@@ -205,8 +205,8 @@ export default function ScopingForm() {
             <label className="mb-3 block text-sm font-semibold text-gray-900">What do you need?</label>
             <div className="grid grid-cols-2 gap-3">
               {[
-                { value: "new", label: "New website" },
                 { value: "rebuild", label: "Rebuild existing" },
+                { value: "new", label: "New website" },
                 { value: "seo-only", label: "SEO only" },
                 { value: "not-sure", label: "Not sure yet" },
               ].map((opt) => (
@@ -283,12 +283,12 @@ export default function ScopingForm() {
               <input type="tel" value={data.phone} onChange={(e) => update("phone", e.target.value)} className={inputClass} />
             </div>
           </div>
-          <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
+          <div className="border border-gray-200 bg-gray-50 p-4">
             <label className="flex items-start gap-3 text-sm text-gray-600">
-              <input type="checkbox" required className="mt-0.5 h-4 w-4 rounded border-gray-300 text-blue-500 focus:ring-blue-500/20" />
+              <input type="checkbox" required className="mt-0.5 h-4 w-4 rounded border-gray-300 text-charcoal focus:ring-charcoal/20" />
               <span>
                 I consent to doticrosst storing my details to provide a quote and contact me about my project.
-                See our <a href="/privacy/" className="font-medium text-blue-600 hover:underline">privacy policy</a>.
+                See our <a href="/privacy/" className="font-medium text-charcoal hover:underline">privacy policy</a>.
               </span>
             </label>
           </div>
@@ -306,9 +306,9 @@ export default function ScopingForm() {
           </button>
         ) : <div />}
         {step < 3 ? (
-          <button onClick={() => canProceed() && setStep(step + 1)} disabled={!canProceed()} className="rounded-lg bg-blue-500 px-8 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-blue-600 disabled:opacity-40">Continue</button>
+          <button onClick={() => canProceed() && setStep(step + 1)} disabled={!canProceed()} className="bg-charcoal px-8 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-charcoal-light disabled:opacity-40">Continue</button>
         ) : (
-          <button onClick={handleSubmit} disabled={!canProceed() || loading} className="rounded-lg bg-blue-500 px-8 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-blue-600 disabled:opacity-40">
+          <button onClick={handleSubmit} disabled={!canProceed() || loading} className="bg-charcoal px-8 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-charcoal-light disabled:opacity-40">
             {loading ? "Sending..." : "Get My Quote"}
           </button>
         )}
