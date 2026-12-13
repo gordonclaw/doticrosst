@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { sendForm } from "../lib/web3forms";
+import { sendForm } from "../lib/forms";
 
 const STEPS = ["Your Business", "Current Setup", "What You Need", "Your Details"];
 
@@ -59,7 +59,7 @@ export default function ScopingForm() {
     setLoading(true);
     setError("");
     try {
-      await sendForm(`New project scope from ${data.business_name}`, data);
+      await sendForm("website-scoping", data);
       setSubmitted(true);
     } catch {
       // Never show "Got it" for answers that did not arrive.

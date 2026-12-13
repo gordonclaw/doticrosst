@@ -193,7 +193,7 @@ import Breadcrumb from "../components/Breadcrumb.astro";
 </BaseLayout>
 
 <script>
-  import { sendForm } from "../lib/web3forms";
+  import { sendForm } from "../lib/forms";
   const form = document.querySelector("form[name=contact]") as HTMLFormElement;
   const btn = form?.querySelector("button[type=submit]") as HTMLButtonElement;
   const err = document.getElementById("form-error") as HTMLParagraphElement;
@@ -206,7 +206,7 @@ import Breadcrumb from "../components/Breadcrumb.astro";
     btn.textContent = "Sending...";
     err.classList.add("hidden");
     try {
-      await sendForm(`New enquiry from ${fields.name}`, fields);
+      await sendForm("contact", fields);
       form.innerHTML = '<p class="text-lg font-semibold text-charcoal">Thanks, your message is with us.</p><p class="mt-2 text-sm text-gray-500">We reply within one working day.</p>';
     } catch {
       err.textContent = "Your message did not send. Please email craig@doticrosst.com instead.";
