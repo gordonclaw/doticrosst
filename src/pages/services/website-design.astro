@@ -7,7 +7,7 @@ import CTAStrip from "../../components/CTAStrip.astro";
 
 <BaseLayout
   title="Website Design & SEO | doticrosst"
-  description="Fast, mobile-first websites with local SEO for small businesses. Built to rank, designed to convert."
+  description="Website design and local SEO for small businesses: fast, mobile-first sites with free hosting, built to rank on Google and turn visitors into customers."
 >
   <section class="pt-12 pb-32">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -140,4 +140,5 @@ import CTAStrip from "../../components/CTAStrip.astro";
     buttonText="Get Your Website Quote"
     buttonHref="/get-started/"
   />
+<script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Service","name":"Website design and SEO","serviceType":"Website design","description":"Fast, mobile-first websites with local SEO for small businesses.","url":"https://doticrosst.com/services/website-design/","areaServed":"GB","provider":{"@type":"Organization","name":"doticrosst","url":"https://doticrosst.com"}})} />
 </BaseLayout>
