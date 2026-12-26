@@ -3,6 +3,7 @@ import { siteAddress } from "./lib/siteAddress.js";
 
 export const STAGES = ["New", "Contacted", "Estimate sent", "Won", "Lost"];
 const TEXT = { business: 200, city: 100, platform: 50, booking: 100, why: 500, contact: 200, email: 200, phone: 50, notes: 20000 };
+const SOCIAL = { instagram: "instagram.com", facebook: "facebook.com", tiktok: "tiktok.com" };
 const DAYS = 30;
 const reply = (body, status = 200, headers = {}) => Response.json(body, { status, headers: { "Cache-Control": "no-store", ...headers } });
 export const siteKey = (website) => (website ? new URL(website).hostname.replace(/^www\./, "") : null);
@@ -28,14 +29,20 @@ export function cleanLead(body) {
     if (body.website && !out.website) throw new Error("That is not a website address");
     out.site = siteKey(out.website);
   }
-  if ("stage" in body) { if (!STAGES.includes(body.stage)) throw new Error("Unknown stage"); out.stage = body.stage; }
-  if ("price" in body) {
-    out.price = body.price === "" || body.price == null ? null : Number(body.price);
-    if (out.price !== null && !(out.price >= 0 && out.price < 1e7)) throw new Error("The price must be a number");
+  for (const [k, host] of Object.entries(SOCIAL)) if (k in body) {
+    const v = String(body[k] ?? "").trim(), name = v.replace(/^@/, "");
+    if (!v) { out[k] = null; continue; }
+    out[k] = /^[\w.-]{1,60}$/.test(name) && !name.includes(".com") ? `https://www.${host}/${k === "tiktok" ? "@" : ""}${name}` : siteAddress(v); // "@name" or a full link
+    if (!out[k] || !new RegExp(`(^|\\.)${host.replace(".", "\\.")}$`).test(new URL(out[k]).hostname)) throw new Error(`That is not a ${k} link or @name`);
   }
-  if ("follow_up" in body) {
-    out.follow_up = body.follow_up || null;
-    if (out.follow_up && !/^\d{4}-\d{2}-\d{2}$/.test(out.follow_up)) throw new Error("The follow-up must be a date");
+  if ("stage" in body) { if (!STAGES.includes(body.stage)) throw new Error("Unknown stage"); out.stage = body.stage; }
+  for (const k of ["price", "monthly"]) if (k in body) {
+    out[k] = body[k] === "" || body[k] == null ? null : Number(body[k]);
+    if (out[k] !== null && !(out[k] >= 0 && out[k] < 1e7)) throw new Error("A fee must be a number");
+  }
+  for (const k of ["follow_up", "contacted_on"]) if (k in body) {
+    out[k] = body[k] || null;
+    if (out[k] && !/^\d{4}-\d{2}-\d{2}$/.test(out[k])) throw new Error("That is not a date");
   }
   return out;
 }
@@ -60,7 +67,10 @@ export async function crm(req, env, path) {
   if (!(await signedIn(req, env))) return reply({ error: "Sign in" }, 401);
   if (path === "/logout" && req.method === "POST") return reply({ ok: true }, 200, cookie("", 0));
 
-  if (path === "/leads" && req.method === "GET") return reply((await env.DB.prepare("select * from leads order by score desc, id").all()).results);
+  if (path === "/leads" && req.method === "GET") return reply((await env.DB.prepare("select * from leads order by score is null, score, id").all()).results);
+
+  const of = path.match(/^\/leads\/(\d+)\/history$/)?.[1];
+  if (of && req.method === "GET") return reply((await env.DB.prepare("select at, field, old, new from lead_history where lead_id = ? order by id desc limit 200").bind(Number(of)).all()).results);
 
   const id = path.match(/^\/leads\/(\d+)$/)?.[1];
   if ((path === "/leads" && req.method === "POST") || (id && req.method === "PATCH")) {
