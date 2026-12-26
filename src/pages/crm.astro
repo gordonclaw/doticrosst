@@ -294,6 +294,7 @@ const label = "block text-sm font-semibold text-charcoal";
         else if (!g.places.length) line("No clear match on Google.");
         else {
           const total = g.places.reduce((n: number, p: Lead) => n + p.reviews, 0), newest = g.places.map((p: Lead) => p.newest).filter(Boolean).sort().pop();
+          if (g.places[0].unsure) line("Closest match, check it is them", true);
           if (g.places.length > 1) line(`${g.places.length} shops, ${total.toLocaleString("en-GB")} reviews`, true);
           if (newest) line("Newest review shown: " + day(newest));
           for (const p of g.places) {

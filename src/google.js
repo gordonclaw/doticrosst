@@ -4,8 +4,9 @@ const FIELDS = ["displayName", "formattedAddress", "rating", "userRatingCount", 
 const plain = (s) => s.toLowerCase().normalize("NFD").replace(/&/g, "and").replace(/\b(the|hair|hairdressers?|hairdressing|barbers?|barbershop|salon|studio|beauty|ltd)\b/g, "").replace(/[^a-z0-9]/g, "") || s.toLowerCase().replace(/[^a-z0-9]/g, "");
 
 export function readPlaces(places, business) {
-  const want = plain(business);
-  return places.filter((p) => plain(p.displayName?.text ?? "").startsWith(want)).map((p) => ({
+  const want = plain(business), named = places.filter((p) => p.displayName?.text), same = named.filter((p) => plain(p.displayName.text).startsWith(want));
+  return (same.length ? same : named.slice(0, 1)).map((p) => ({
+    unsure: !same.length, // Google's best guess under another name: a person must check it
     name: p.displayName.text, address: p.formattedAddress ?? "", rating: p.rating ?? null, reviews: p.userRatingCount ?? 0, status: p.businessStatus ?? "",
     phone: p.nationalPhoneNumber ?? "", link: p.googleMapsUri ?? "", website: p.websiteUri ?? "",
     newest: (p.reviews ?? []).map((r) => r.publishTime).filter(Boolean).sort().pop()?.slice(0, 10) ?? null, // newest of the five Google sends

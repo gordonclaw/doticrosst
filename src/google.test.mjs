@@ -9,7 +9,9 @@ test("keeps only the business asked for, with its newest review", () => {
     { displayName: { text: "BoomBarbers" } }, { displayName: { text: "Someone Else" } },
   ], "Boombarbers");
   assert.equal(rows.length, 2); assert.equal(rows[0].newest, "2026-12-01"); assert.equal(rows[1].newest, null);
-  assert.equal(readPlaces([{ displayName: { text: "Pixi" } }], "Pixi Hairdressing").length, 1);
+  assert.equal(readPlaces([{ displayName: { text: "Pixi" } }], "Pixi Hairdressing")[0].unsure, false);
+  const near = readPlaces([{ displayName: { text: "Bo Chic & Collective Beauty" } }, { displayName: { text: "Other" } }], "Bo Chick");
+  assert.equal(near.length, 1); assert.equal(near[0].unsure, true);
 });
 
 test("off without a key, and stops before Google would charge", async () => {
