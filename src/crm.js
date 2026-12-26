@@ -1,7 +1,7 @@
 // The private CRM's API: /api/crm/*. One password (secret CRM_PASSWORD), then a signed cookie for 30 days.
 import { siteAddress } from "./lib/siteAddress.js";
 
-export const STAGES = ["New", "Contacted", "Estimate sent", "Won", "Lost"];
+export const STAGES = ["New", "WIP", "Contacted", "Estimate sent", "Won", "Lost"];
 const TEXT = { business: 200, city: 100, platform: 50, booking: 100, why: 500, contact: 200, email: 200, phone: 50, contacted_by: 50, notes: 20000 };
 const SOCIAL = { instagram: "instagram.com", facebook: "facebook.com", tiktok: "tiktok.com" };
 const DAYS = 30;

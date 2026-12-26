@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { scoreSite, booking, socials, bookLinks } from "../tools/check-site.mjs";
+import { scoreSite, booking, socials, bookLinks, registered } from "../tools/check-site.mjs";
 const good = { phone: true, https: true, secs: 1, now: 2026 };
 test("Craig's scale", () => {
   assert.equal(scoreSite({ ...good, edited: 2026 }).score, 10);
@@ -18,4 +18,8 @@ test("booking: follows book links, ignores the rest", () => {
   const h = '<a href="https://apps.kitomba.co.uk/bookings/x">Go</a><a href="https://new-system.com/shop"><span>Book now</span></a><a href="/book-online/">Book</a><a href="https://facebook.com/x">book</a><a href="https://bookshop.org.uk">Our reading</a><a href="/about">About</a>';
   assert.deepEqual(bookLinks(h, "https://www.salon.co.uk/"), { outside: ["apps.kitomba.co.uk", "new-system.com"], inside: ["https://www.salon.co.uk/book-online/"] });
   assert.equal(booking(h), "Kitomba");
+});
+
+test("finds the part of a host name that is registered", () => {
+  assert.deepEqual(["www.shop.co.uk", "shop.co.uk", "book.shop.com", "indigo.scot", "someone.github.io", "tete.uk.com"].map(registered), ["shop.co.uk", "shop.co.uk", "shop.com", "indigo.scot", null, null]);
 });

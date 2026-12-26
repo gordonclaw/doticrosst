@@ -53,13 +53,13 @@ const label = "block text-sm font-semibold text-charcoal";
         <p id="count" role="status" class="py-3 font-semibold"></p>
       </div>
       </div>
-      <div id="stages" class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6"></div>
+      <div id="stages" class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7"></div>
       <p id="msg" role="status" class="mt-3 font-semibold empty:hidden"></p>
       <ul id="list" class="mt-3 border-t border-gray-300"></ul>
       <div id="board" class="mt-3 grid snap-x auto-cols-[82vw] grid-flow-col gap-3 overflow-x-auto pb-3 sm:auto-cols-[18rem] xl:auto-cols-fr"></div>
     </main>
 
-    <dialog id="drawer" aria-labelledby="drawer-title" class="m-0 ml-auto h-dvh max-h-none w-full max-w-xl lg:max-w-6xl lg:rounded-l-2xl scroll-pb-32 overflow-y-auto border-l border-gray-300 bg-white p-0 text-charcoal backdrop:bg-black/50">
+    <dialog id="drawer" aria-labelledby="drawer-title" class="m-0 ml-auto h-dvh max-h-none w-full max-w-xl lg:max-w-7xl lg:rounded-l-2xl scroll-pb-32 overflow-y-auto border-l border-gray-300 bg-white p-0 text-charcoal backdrop:bg-black/50">
       <form id="edit" novalidate>
         <div class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-gray-300 bg-white px-5 py-4">
           <h2 id="drawer-title" class="min-w-0 text-2xl font-bold [overflow-wrap:anywhere]"></h2>
@@ -69,9 +69,9 @@ const label = "block text-sm font-semibold text-charcoal";
           <p id="facts" class="text-base sm:col-span-2"></p>
           <fieldset class="sm:col-span-2 lg:col-start-3">
             <legend class={label}>Stage</legend>
-            <div class="mt-1 grid grid-cols-2 gap-1.5 sm:grid-cols-5">
-              {["New", "Contacted", "Estimate sent", "Won", "Lost"].map((s) => (
-                <label class="flex h-12 cursor-pointer items-center rounded-lg justify-center whitespace-nowrap border border-gray-500 text-sm font-semibold has-checked:bg-charcoal has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-pen"><input type="radio" name="stage" value={s} class="sr-only" />{s}</label>
+            <div class="mt-1 grid grid-cols-2 gap-1.5 sm:grid-cols-3 xl:grid-cols-6">
+              {["New", "WIP", "Contacted", "Estimate sent", "Won", "Lost"].map((s) => (
+                <label class="flex h-12 cursor-pointer items-center rounded-lg justify-center whitespace-nowrap border border-gray-500 text-sm font-semibold xl:text-[0.8125rem] has-checked:bg-charcoal has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-pen"><input type="radio" name="stage" value={s} class="sr-only" />{s}</label>
               ))}
             </div>
           </fieldset>
@@ -106,7 +106,7 @@ const label = "block text-sm font-semibold text-charcoal";
     <script>
       type Lead = Record<string, any>;
       const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-      const STAGES = ["New", "Contacted", "Estimate sent", "Won", "Lost"];
+      const STAGES = ["New", "WIP", "Contacted", "Estimate sent", "Won", "Lost"];
       const FIELDS = ["stage", "price", "monthly", "contacted_on", "contacted_by", "follow_up", "notes", "business", "website", "contact", "phone", "email", "instagram", "facebook", "tiktok", "city", "booking"];
       const WAYS = ["Phone", "Email", "Visit", "WhatsApp or text", "Instagram", "Facebook", "Their website form"];
       const SYSTEMS = ["Acuity", "Booksy", "Fresha", "Kitomba", "Nearcut", "Ovatu", "Phorest", "Resurva", "Salon IQ", "Slick", "Square", "Timely", "Treatwell"];
@@ -118,6 +118,7 @@ const label = "block text-sm font-semibold text-charcoal";
       const money = (n: number) => "£" + n.toLocaleString("en-GB", { maximumFractionDigits: 0 });
       const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD, local time
       const day = (d: string) => new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+      const owned = (l: Lead) => !l.domain ? "" : l.domain === "lapsed" ? "Domain lapsed, nobody owns it" : l.domain < today() ? "Domain expired " + day(l.domain) : "Domain registered until " + day(l.domain);
       const about = (l: Lead) => [l.platform === "other" || l.why?.startsWith(l.platform) ? "" : l.platform, l.why].filter(Boolean).join(", ");
       const due = (l: Lead) => l.follow_up && l.follow_up <= today() && !["Won", "Lost"].includes(l.stage);
       // Text from website forms is never trusted: everything is added as text, not HTML.
@@ -144,15 +145,20 @@ const label = "block text-sm font-semibold text-charcoal";
         catch (err) { $("msg").textContent = `Not saved. ${(err as Error).message}.`; }
         draw();
       }
-      const NEXT: Record<string, [string, string]> = { New: ["Contacted", ""], Contacted: ["Estimate sent", "Estimate sent"], "Estimate sent": ["Won", "Won it"] };
+      const NEXT: Record<string, [string, string]> = { New: ["WIP", "WIP"], WIP: ["Contacted", ""], Contacted: ["Estimate sent", "Estimate sent"], "Estimate sent": ["Won", "Won it"] };
       const contacted = (l: Lead) => "Contacted " + day(l.contacted_on) + (l.contacted_by ? ", " + l.contacted_by : "");
       function nextButton(l: Lead) {
-        if (l.stage === "New") { // one pick says both that they were contacted and how
-          const s = el("select", "block rounded-lg border border-gray-500 bg-white px-3 py-2 text-base font-semibold") as HTMLSelectElement;
+        if (l.stage === "New" || l.stage === "WIP") { // one pick says both that they were contacted and how
+          const s = el("select", "min-w-[8.5rem] max-w-full flex-1 rounded-lg border border-gray-500 bg-white px-2 py-2 text-base font-semibold") as HTMLSelectElement;
           s.setAttribute("aria-label", `Mark ${l.business} contacted by`);
-          s.append(new Option("Mark contacted by", ""), ...WAYS.map((w) => new Option(w, w)));
+          s.append(new Option("Contacted by", ""), ...WAYS.map((w) => new Option(w, w)));
           s.onchange = () => { if (!s.value) return; s.disabled = true; move(l, "Contacted", s.value); };
-          return s;
+          const w = el("div", "flex flex-wrap gap-2"); w.append(s);
+          if (l.stage === "New") {
+            const b = el("button", "rounded-lg border border-gray-500 bg-white px-3 py-2 text-base font-semibold hover:bg-charcoal hover:text-white", "WIP") as HTMLButtonElement;
+            b.setAttribute("aria-label", `Move ${l.business} to WIP`); b.onclick = () => { b.disabled = true; move(l, "WIP"); }; w.prepend(b);
+          }
+          return w;
         }
         const [to, text] = NEXT[l.stage], b = el("button", "rounded-lg border border-gray-500 bg-white px-3 py-2 text-base font-semibold hover:bg-charcoal hover:text-white", text) as HTMLButtonElement;
         b.onclick = () => { b.disabled = true; move(l, to); };
@@ -182,6 +188,7 @@ const label = "block text-sm font-semibold text-charcoal";
             name.onclick = () => openLead(l); top.append(name, scoreTag(l)); li.append(top);
             if (l.website) li.append(siteLink(l.website, l.site || "Booking page"));
             li.append(socialLinks(l));
+            if (l.domain) li.append(el("span", "block text-base text-gray-700", owned(l)));
             if (l.booking) li.append(el("span", "block text-base", "Books with " + l.booking));
             const f = fees(l.price, l.monthly); if (f) li.append(el("span", "block text-lg font-bold tabular-nums", f));
             if (l.contacted_on) li.append(el("span", "block text-base text-gray-700", contacted(l)));
@@ -234,10 +241,10 @@ const label = "block text-sm font-semibold text-charcoal";
           const a = el("div"), c = el("div"), d = el("div"), e = el("div");
           const name = el("button", "block text-left text-lg font-bold hover:underline", l.business); name.onclick = () => openLead(l);
           a.append(name, el("span", "block text-base text-gray-700", [l.city, l.source === "Website form" ? "came in through the website" : ""].filter(Boolean).join(", ")));
-          c.append(l.website ? siteLink(l.website, l.site || "Booking page") : el("span", "block text-base", l.email || "No website"), el("span", "block text-base text-gray-700", about(l)), socialLinks(l));
+          c.append(l.website ? siteLink(l.website, l.site || "Booking page") : el("span", "block text-base", l.email || "No website"), el("span", "block text-base text-gray-700", about(l)), el("span", "block text-base font-bold empty:hidden", owned(l)), socialLinks(l));
           d.append(el("span", "block text-base text-gray-700", "Booking"), el("span", `block text-base ${l.booking ? "font-bold" : ""}`, l.booking || "None found"));
           if (l.contacted_on) e.append(el("span", "block text-base font-bold", contacted(l)));
-          else if (l.stage === "New") e.append(nextButton(l));
+          else if (["New", "WIP"].includes(l.stage)) e.append(nextButton(l));
           if (q) e.append(el("span", "block text-base text-gray-700", l.stage));
           const f = fees(l.price, l.monthly); if (f) e.append(el("span", "block text-lg font-bold tabular-nums", f));
           if (l.follow_up) e.append(el("span", `block text-base ${due(l) ? "font-bold text-pen" : "text-gray-700"}`, "Follow up " + day(l.follow_up)));
@@ -260,6 +267,7 @@ const label = "block text-sm font-semibold text-charcoal";
         if (l?.website) $("facts").append(siteLink(l.website, l.website));
         if (l) $("facts").append(socialLinks(l));
         if (l?.why) $("facts").append(el("span", "mt-2 block", about(l)));
+        if (l?.domain) $("facts").append(el("span", "block font-bold", owned(l)));
         $("history").replaceChildren();
         if (l) history(l);
         drawer.showModal(); drawer.scrollTop = 0;
@@ -307,13 +315,13 @@ const label = "block text-sm font-semibold text-charcoal";
       drawer.addEventListener("mousedown", (e) => { if (e.target === drawer && e.clientX < drawer.getBoundingClientRect().left) saveAndClose(); });
       edit.addEventListener("change", (e) => {
         const { name, value } = e.target as HTMLInputElement;
-        if (name === "contacted_by" && value && input("stage").value === "New") input("stage").value = "Contacted";
+        if (name === "contacted_by" && value && ["New", "WIP"].includes(input("stage").value)) input("stage").value = "Contacted";
         if ((name === "stage" && value === "Contacted") || (name === "contacted_by" && value)) input("contacted_on").value ||= today();
         if (name === "booking") { const o = input("f-booking-other"); o.hidden = value !== OTHER; if (!o.hidden) o.focus(); }
       });
 
       $("export").onclick = () => {
-        const cols = ["business", "city", "website", "platform", "score", "booking", "why", "contact", "email", "phone", "instagram", "facebook", "tiktok", "stage", "price", "monthly", "contacted_on", "contacted_by", "follow_up", "notes", "source", "created_at"];
+        const cols = ["business", "city", "website", "platform", "score", "booking", "why", "domain", "contact", "email", "phone", "instagram", "facebook", "tiktok", "stage", "price", "monthly", "contacted_on", "contacted_by", "follow_up", "notes", "source", "created_at"];
         const cell = (v: any) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replaceAll('"', '""')}"`; }; // Excel must not run text from a form
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob(["\ufeff" + [cols, ...leads.map((l) => cols.map((c) => l[c]))].map((r) => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" }));

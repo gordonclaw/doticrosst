@@ -25,12 +25,13 @@ create table if not exists leads (
   instagram  text,
   facebook   text,
   tiktok     text,
-  stage      text not null default 'New' check (stage in ('New', 'Contacted', 'Estimate sent', 'Won', 'Lost')),
+  stage      text not null default 'New', -- one of STAGES in src/crm.js, which checks it
   price      real,                     -- upfront fee
   monthly    real,                     -- monthly fee
   follow_up  text,                     -- YYYY-MM-DD
   contacted_on text,                   -- YYYY-MM-DD, the day we first got in touch
   contacted_by text,                   -- Phone, Email, Visit and so on
+  domain     text,                     -- for a site that does not work: 'lapsed', or the day its registration ends
   checked_on text,                     -- when the score was last worked out
   notes      text not null default '',
   source     text not null default 'Added by hand',

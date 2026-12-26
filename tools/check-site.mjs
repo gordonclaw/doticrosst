@@ -92,6 +92,33 @@ export async function check(url) {
   };
 }
 
+/** The part of a host name someone registers: www.shop.co.uk is shop.co.uk. Null for a page on somebody else's domain. */
+export function registered(host) {
+  if (/(^|\.)(github\.io|wixsite\.com|wordpress\.com|weebly\.com|business\.site|netlify\.app|uk\.com)$/.test(host)) return null;
+  return host.split(".").slice(/\.(co|org|me|ltd|plc|net)\.uk$/.test(host) ? -3 : -2).join(".");
+}
+
+let registries, turn = Promise.resolve();
+/** Asks the registry itself: "lapsed" when nobody holds the name, the day it runs out, or null when it cannot be told. */
+export const domain = (url) => (turn = turn.then(() => ask(url))); // one at a time: registries refuse a rush
+async function ask(url) {
+  const name = registered(new URL(url).hostname);
+  if (!name) return null;
+  try {
+    registries ??= fetch("https://data.iana.org/rdap/dns.json", { signal: AbortSignal.timeout(15000) }).then((r) => r.json());
+    const base = (await registries).services.find(([tlds]) => tlds.includes(name.split(".").pop()))?.[1][0];
+    if (!base) return null;
+    let r;
+    for (const wait of [0, 1500, 4000]) {
+      await new Promise((go) => setTimeout(go, wait));
+      r = await fetch(`${base}domain/${name}`, { signal: AbortSignal.timeout(15000) });
+      if (r.ok || r.status === 404) break;
+    }
+    if (r.status === 404) return "lapsed";
+    return r.ok ? (await r.json()).events?.find((e) => e.eventAction === "expiration")?.eventDate.slice(0, 10) ?? null : null;
+  } catch { return null; }
+}
+
 /** Runs fn over items, a dozen at a time. */
 export async function pool(items, fn, n = 12) {
   const todo = [...items], out = [];
