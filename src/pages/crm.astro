@@ -76,8 +76,8 @@ const label = "block text-sm font-semibold text-charcoal";
             </div>
           </fieldset>
           <div class="grid gap-4 sm:col-span-2 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-5">
-          <div><label for="f-price" class={label}>Upfront fee (£)</label><input id="f-price" name="price" type="number" min="0" step="any" inputmode="decimal" class={field} /></div>
-          <div><label for="f-monthly" class={label}>Monthly fee (£)</label><input id="f-monthly" name="monthly" type="number" min="0" step="any" inputmode="decimal" class={field} /></div>
+          <div><label for="f-price" class={label}>Upfront fee (£)</label><input id="f-price" name="price" inputmode="decimal" autocomplete="off" class={field} /></div>
+          <div><label for="f-monthly" class={label}>Monthly fee (£)</label><input id="f-monthly" name="monthly" inputmode="decimal" autocomplete="off" class={field} /></div>
           <div><label for="f-contacted_on" class={label}>Contacted on</label><input id="f-contacted_on" name="contacted_on" type="date" class={field} /></div>
           <div><label for="f-contacted_by" class={label}>Contacted by</label><select id="f-contacted_by" name="contacted_by" class={field}></select></div>
           <div><label for="f-follow_up" class={label}>Follow up on</label><input id="f-follow_up" name="follow_up" type="date" class={field} /></div>
@@ -115,7 +115,7 @@ const label = "block text-sm font-semibold text-charcoal";
       const drawer = $<HTMLDialogElement>("drawer"), edit = $<HTMLFormElement>("edit");
       let showLost = false, leads: Lead[] = [], view = "New", open: Lead | null = null, before = "", as = localStorage.getItem("crm-view") === "list" ? "list" : "board";
 
-      const money = (n: number) => "£" + n.toLocaleString("en-GB", { maximumFractionDigits: 0 });
+      const money = (n: number) => "£" + n.toLocaleString("en-GB", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
       const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD, local time
       const day = (d: string) => new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
       const owned = (l: Lead) => !l.domain ? "" : l.domain === "lapsed" ? "Domain lapsed, nobody owns it" : l.domain < today() ? "Domain expired " + day(l.domain) : "Domain registered until " + day(l.domain);
@@ -256,7 +256,7 @@ const label = "block text-sm font-semibold text-charcoal";
       }
 
       const input = (n: string) => edit.elements.namedItem(n) as HTMLInputElement;
-      const values = () => Object.fromEntries(FIELDS.map((f) => [f, f === "booking" && input(f).value === OTHER ? input("f-booking-other").value.trim() : input(f).value]));
+      const values = () => Object.fromEntries(FIELDS.map((f) => [f, f === "booking" && input(f).value === OTHER ? input("f-booking-other").value.trim() : f === "price" || f === "monthly" ? input(f).value.replace(/[£,\s]/g, "") : input(f).value]));
       function openLead(l: Lead | null) {
         open = l;
         $("f-contacted_by").replaceChildren(new Option("Not set", ""), ...WAYS.map((w) => new Option(w, w)));
