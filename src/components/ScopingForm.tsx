@@ -63,7 +63,7 @@ export default function ScopingForm() {
       setSubmitted(true);
     } catch {
       // Never show "Got it" for answers that did not arrive.
-      setError("Your answers did not send. Please try again, or email craig@doticrosst.com.");
+      setError("Your answers did not send. Please try again, or email hello@doticrosst.com.");
     }
     setLoading(false);
   };
