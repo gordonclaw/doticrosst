@@ -30,6 +30,7 @@ create table if not exists leads (
   monthly    real,                     -- monthly fee
   follow_up  text,                     -- YYYY-MM-DD
   contacted_on text,                   -- YYYY-MM-DD, the day we first got in touch
+  contacted_by text,                   -- Phone, Email, Visit and so on
   checked_on text,                     -- when the score was last worked out
   notes      text not null default '',
   source     text not null default 'Added by hand',
@@ -51,6 +52,9 @@ create trigger if not exists leads_added after insert on leads begin
 end;
 create trigger if not exists leads_stage after update of stage on leads when old.stage is not new.stage begin
   insert into lead_history (lead_id, field, old, new) values (new.id, 'stage', old.stage, new.stage);
+end;
+create trigger if not exists leads_contacted_by after update of contacted_by on leads when old.contacted_by is not new.contacted_by begin
+  insert into lead_history (lead_id, field, old, new) values (new.id, 'contacted_by', old.contacted_by, new.contacted_by);
 end;
 create trigger if not exists leads_contacted_on after update of contacted_on on leads when old.contacted_on is not new.contacted_on begin
   insert into lead_history (lead_id, field, old, new) values (new.id, 'contacted_on', old.contacted_on, new.contacted_on);
