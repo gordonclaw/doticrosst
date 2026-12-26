@@ -11,7 +11,7 @@
     "check": "astro check",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node --test src/worker.test.mjs",
+    "test": "node --test src/worker.test.mjs src/crm.test.mjs",
     "leads": "npx wrangler d1 execute doticrosst --remote --command \"select id, created_at, form, email, fields from enquiries order by id desc limit 20\""
   },
   "dependencies": {

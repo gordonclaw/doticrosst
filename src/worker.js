@@ -1,4 +1,5 @@
 import { siteAddress } from "./lib/siteAddress.js";
+import { crm, leadFromEnquiry } from "./crm.js";
 
 // Every request reaches this first: http and www go to https://doticrosst.com (path and query kept),
 // POST /api/enquiry saves a form to D1, the rest is ./dist.
@@ -33,6 +34,8 @@ async function enquiry(req, env, ctx) {
   }
   await env.DB.prepare("insert into enquiries (form, name, email, fields) values (?, ?, ?, ?)")
     .bind(body.form, clean.name ?? null, clean.email, JSON.stringify(clean)).run();
+  // The enquiry above is already safe, so a CRM problem is logged and never shown to the customer.
+  try { await leadFromEnquiry(env, body.form, clean); } catch (e) { console.error("lead not added to CRM", e?.message); }
   ctx.waitUntil(notify(env, body.form, clean));
   return Response.json({ ok: true });
 }
@@ -45,6 +48,7 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     if (url.pathname === "/api/enquiry") return req.method === "POST" ? enquiry(req, env, ctx) : new Response("Method not allowed", { status: 405 });
+    if (url.pathname.startsWith("/api/crm/")) return crm(req, env, url.pathname.slice(8));
     return env.ASSETS.fetch(req);
   },
 };

@@ -26,3 +26,6 @@ logo.pptx
 
 # Local Netlify folder
 .netlify
+
+.wrangler/
+.dev.vars

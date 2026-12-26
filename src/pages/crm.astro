@@ -1,0 +1,190 @@
+---
+// Private: this page holds no data. Everything comes from /api/crm/, which needs the password.
+import "../styles/global.css";
+import Wordmark from "../components/Wordmark.astro";
+const field = "mt-1 block w-full border-2 border-charcoal bg-white px-3 py-2.5 text-base text-charcoal";
+const label = "block text-sm font-semibold text-charcoal";
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>CRM | doticrosst</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-white font-sans text-charcoal">
+    <header class="border-b-2 border-charcoal">
+      <div class="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6">
+        <a href="/crm/" class="text-2xl"><Wordmark /></a>
+        <div id="tools" class="flex gap-2" hidden>
+          <button id="export" class="hidden border-2 border-charcoal px-4 py-2 font-semibold hover:bg-gray-100 sm:block">Download list</button>
+          <button id="add" class="bg-charcoal px-4 py-2 font-semibold text-white hover:bg-pen">Add business</button>
+          <button id="logout" class="px-2 py-2 font-semibold underline underline-offset-4">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <form id="login" class="mx-auto max-w-sm px-4 py-20" hidden>
+      <h1 class="text-4xl font-bold">Sign in</h1>
+      <label for="password" class={`${label} mt-8`}>Password</label>
+      <input id="password" type="password" autocomplete="current-password" required class={field} />
+      <button class="mt-4 w-full bg-pen px-6 py-3.5 text-lg font-bold text-white hover:bg-pen-dark">Open the CRM</button>
+      <p id="login-msg" role="alert" class="mt-4 font-semibold"></p>
+    </form>
+
+    <main id="app" class="mx-auto max-w-[1600px] px-4 py-6 sm:px-6" hidden>
+      <h1 class="sr-only">Leads</h1>
+      <div id="stages" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6"></div>
+      <div class="mt-5 flex flex-wrap items-end gap-3">
+        <div class="min-w-[14rem] flex-1 sm:max-w-md"><label for="search" class={label}>Search</label><input id="search" type="search" class={field} /></div>
+        <div><label for="city" class={label}>City</label><select id="city" class={field}></select></div>
+        <div><label for="booking-filter" class={label}>Booking system</label>
+          <select id="booking-filter" class={field}><option value="">Any</option><option value="yes">Has one (offer apptmint)</option><option value="no">None found</option></select></div>
+        <p id="count" role="status" class="py-3 font-semibold"></p>
+      </div>
+      <p id="msg" role="alert" class="mt-3 font-semibold text-pen"></p>
+      <ul id="list" class="mt-3 border-t-2 border-charcoal"></ul>
+    </main>
+
+    <dialog id="drawer" aria-labelledby="drawer-title" class="m-0 ml-auto h-dvh max-h-none w-full max-w-xl overflow-y-auto border-l-2 border-charcoal bg-white p-0 text-charcoal backdrop:bg-black/50">
+      <form id="edit" novalidate>
+        <div class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b-2 border-charcoal bg-white px-5 py-4">
+          <h2 id="drawer-title" class="min-w-0 text-2xl font-bold [overflow-wrap:anywhere]"></h2>
+          <button type="button" id="close" class="shrink-0 font-semibold underline underline-offset-4">Close</button>
+        </div>
+        <div class="grid gap-4 px-5 py-5 sm:grid-cols-2">
+          <p id="facts" class="text-base sm:col-span-2"></p>
+          <div><label for="f-stage" class={label}>Stage</label><select id="f-stage" name="stage" class={field}></select></div>
+          <div><label for="f-price" class={label}>Price (£)</label><input id="f-price" name="price" type="number" min="0" step="1" inputmode="decimal" class={field} /></div>
+          <div class="sm:col-span-2"><label for="f-follow_up" class={label}>Follow up on</label><input id="f-follow_up" name="follow_up" type="date" class={field} /></div>
+          <div class="sm:col-span-2"><label for="f-notes" class={label}>Notes</label><textarea id="f-notes" name="notes" rows="8" class={field}></textarea></div>
+          <div class="sm:col-span-2"><label for="f-business" class={label}>Business</label><input id="f-business" name="business" class={field} /></div>
+          <div class="sm:col-span-2"><label for="f-website" class={label}>Website</label><input id="f-website" name="website" inputmode="url" autocapitalize="none" class={field} /></div>
+          <div><label for="f-contact" class={label}>Contact name</label><input id="f-contact" name="contact" class={field} /></div>
+          <div><label for="f-phone" class={label}>Phone</label><input id="f-phone" name="phone" type="tel" class={field} /></div>
+          <div class="sm:col-span-2"><label for="f-email" class={label}>Email</label><input id="f-email" name="email" type="email" autocapitalize="none" class={field} /></div>
+          <div><label for="f-city" class={label}>City</label><input id="f-city" name="city" class={field} /></div>
+          <div><label for="f-booking" class={label}>Booking system</label><input id="f-booking" name="booking" class={field} /></div>
+        </div>
+        <div class="sticky bottom-0 border-t-2 border-charcoal bg-white px-5 py-4">
+          <p id="edit-msg" role="alert" class="mb-2 font-semibold text-pen empty:hidden"></p>
+          <button id="save" class="w-full bg-pen px-6 py-3.5 text-lg font-bold text-white hover:bg-pen-dark disabled:opacity-60">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script>
+      type Lead = Record<string, any>;
+      const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+      const STAGES = ["New", "Contacted", "Estimate sent", "Won", "Lost"];
+      const FIELDS = ["stage", "price", "follow_up", "notes", "business", "website", "contact", "phone", "email", "city", "booking"];
+      const drawer = $<HTMLDialogElement>("drawer"), edit = $<HTMLFormElement>("edit");
+      let leads: Lead[] = [], view = "New", open: Lead | null = null, before = "";
+
+      const money = (n: number) => "£" + n.toLocaleString("en-GB", { maximumFractionDigits: 0 });
+      const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD, local time
+      const day = (d: string) => new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+      const about = (l: Lead) => [l.platform === "other" || l.why?.startsWith(l.platform) ? "" : l.platform, l.why].filter(Boolean).join(", ");
+      const due = (l: Lead) => l.follow_up && l.follow_up <= today() && !["Won", "Lost"].includes(l.stage);
+      // Text from website forms is never trusted: everything is added as text, not HTML.
+      const el = (tag: string, cls = "", text = "") => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
+
+      async function api(method: string, path: string, body?: object) {
+        const r = await fetch("/api/crm" + path, { method, headers: { "Content-Type": "application/json" }, body: body && JSON.stringify(body) });
+        const data = await r.json().catch(() => ({}));
+        if (r.status === 401 && path !== "/login") show(false);
+        if (!r.ok) throw new Error(data.error || `Did not work (${r.status})`);
+        return data;
+      }
+      function show(signedIn: boolean) {
+        $("login").hidden = signedIn; $("app").hidden = !signedIn; $("tools").hidden = !signedIn;
+        if (!signedIn) { leads = []; if (drawer.open) drawer.close(); $("password").focus(); }
+      }
+      async function load() { leads = await api("GET", "/leads"); show(true); draw(); }
+
+      const inView = (l: Lead, v: string) => (v === "Follow up due" ? due(l) : l.stage === v);
+      function draw() {
+        const q = $<HTMLInputElement>("search").value.trim().toLowerCase(), city = $<HTMLSelectElement>("city"), b = $<HTMLSelectElement>("booking-filter").value;
+        const cities = [...new Set(leads.map((l) => l.city).filter(Boolean))].sort(), chosen = city.value;
+        city.replaceChildren(new Option("Any", ""), ...cities.map((c) => new Option(c, c))); city.value = cities.includes(chosen) ? chosen : "";
+
+        $("stages").replaceChildren(...["Follow up due", ...STAGES].map((s) => {
+          const rows = leads.filter((l) => inView(l, s)), worth = rows.reduce((n, l) => n + (l.price || 0), 0), on = s === view && !q;
+          const btn = el("button", `border-2 border-charcoal px-4 py-3 text-left ${on ? "bg-charcoal text-white" : "bg-white hover:bg-gray-100"}`);
+          btn.setAttribute("aria-pressed", String(on));
+          btn.append(el("span", "block text-base font-semibold", s), el("span", "block text-3xl font-bold tabular-nums", String(rows.length)), el("span", "block text-base tabular-nums", worth ? money(worth) : "No price yet"));
+          btn.onclick = () => { view = s; $<HTMLInputElement>("search").value = ""; draw(); };
+          return btn;
+        }));
+
+        // A search looks through every stage.
+        const rows = leads.filter((l) => (q ? [l.business, l.website, l.email, l.contact, l.phone, l.notes, l.booking].join(" ").toLowerCase().includes(q) : inView(l, view))
+          && (!city.value || l.city === city.value) && (!b || (b === "yes") === Boolean(l.booking)));
+        $("count").textContent = `${rows.length} ${rows.length === 1 ? "business" : "businesses"}`;
+        $("list").replaceChildren(...rows.map((l) => {
+          const li = el("li", "border-b border-gray-300"), btn = el("button", "grid w-full gap-x-6 gap-y-1 px-1 py-4 text-left hover:bg-gray-100 md:grid-cols-[1.3fr_1.6fr_1fr_1fr]");
+          const a = el("span"), c = el("span"), d = el("span"), e = el("span");
+          a.append(el("span", "block text-lg font-bold", l.business), el("span", "block text-base text-gray-700", [l.city, l.source === "Website form" ? "came in through the website" : ""].filter(Boolean).join(", ")));
+          c.append(el("span", "block text-base [overflow-wrap:anywhere]", l.site || l.email || "No website"), el("span", "block text-base text-gray-700", about(l)));
+          d.append(el("span", "block text-base text-gray-700", "Booking"), el("span", `block text-base ${l.booking ? "font-bold" : ""}`, l.booking || "None found"));
+          e.append(el("span", "block text-lg font-bold tabular-nums", l.price != null ? money(l.price) : ""), el("span", `block text-base ${due(l) ? "font-bold text-pen" : "text-gray-700"}`, (q ? l.stage + (l.follow_up ? ", " : "") : "") + (l.follow_up ? "follow up " + day(l.follow_up) : "")));
+          btn.append(a, c, d, e); btn.onclick = () => openLead(l); li.append(btn); return li;
+        }));
+        if (!rows.length) $("list").append(el("li", "py-10 text-lg", "Nothing here."));
+      }
+
+      const input = (n: string) => edit.elements.namedItem(n) as HTMLInputElement;
+      const values = () => Object.fromEntries(FIELDS.map((f) => [f, input(f).value]));
+      function openLead(l: Lead | null) {
+        open = l;
+        for (const f of FIELDS) input(f).value = l?.[f] ?? (f === "stage" ? "New" : "");
+        before = JSON.stringify(values());
+        $("drawer-title").textContent = l?.business ?? "Add business"; $("edit-msg").textContent = "";
+        $("facts").replaceChildren();
+        if (l?.website) { const a = el("a", "font-semibold underline underline-offset-4", "Open their website") as HTMLAnchorElement; a.href = l.website; a.target = "_blank"; a.rel = "noopener noreferrer"; $("facts").append(a); }
+        if (l?.why) $("facts").append(el("span", "mt-2 block", about(l)));
+        $("facts").hidden = !$("facts").childNodes.length;
+        drawer.showModal(); drawer.scrollTop = 0;
+      }
+      const mayClose = () => JSON.stringify(values()) === before || confirm("Close without saving your changes?");
+      $("close").onclick = () => { if (mayClose()) drawer.close(); };
+      drawer.addEventListener("cancel", (e) => { if (!mayClose()) e.preventDefault(); });
+
+      edit.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const was = JSON.parse(before), now = values(), save = $<HTMLButtonElement>("save");
+        const body = open ? Object.fromEntries(FIELDS.filter((f) => now[f] !== was[f]).map((f) => [f, now[f]])) : now; // only what changed
+        if (open && !Object.keys(body).length) return drawer.close();
+        save.disabled = true; $("edit-msg").textContent = "";
+        try {
+          const row = await api(open ? "PATCH" : "POST", "/leads" + (open ? "/" + open.id : ""), body);
+          if (open) leads[leads.indexOf(open)] = row; else { leads.unshift(row); view = row.stage; }
+          before = JSON.stringify(now); drawer.close(); draw();
+        } catch (err) { $("edit-msg").textContent = `Not saved. ${(err as Error).message}.`; }
+        save.disabled = false;
+      });
+
+      $("export").onclick = () => {
+        const cols = ["business", "city", "website", "platform", "score", "booking", "why", "contact", "email", "phone", "stage", "price", "follow_up", "notes", "source", "created_at"];
+        const cell = (v: any) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replaceAll('"', '""')}"`; }; // Excel must not run text from a form
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob(["\ufeff" + [cols, ...leads.map((l) => cols.map((c) => l[c]))].map((r) => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" }));
+        a.download = `doticrosst leads ${today()}.csv`; a.click(); URL.revokeObjectURL(a.href);
+      };
+      $("add").onclick = () => openLead(null);
+      $("logout").onclick = async () => { await api("POST", "/logout", {}); show(false); };
+      for (const id of ["search", "city", "booking-filter"]) $(id).addEventListener("input", draw);
+      $("f-stage").append(...STAGES.map((s) => new Option(s, s)));
+      $("login").addEventListener("submit", async (e) => {
+        e.preventDefault(); const p = $<HTMLInputElement>("password"); $("login-msg").textContent = "";
+        try { await api("POST", "/login", { password: p.value }); p.value = ""; await load(); } catch (err) { $("login-msg").textContent = (err as Error).message; }
+      });
+      load().catch((err) => { if ($("login").hidden) { $("login").hidden = false; $("login-msg").textContent = err.message; } });
+    </script>
+  </body>
+</html>

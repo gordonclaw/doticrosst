@@ -21,7 +21,7 @@ test("site-check saves a clean address and refuses a bad one", async () => {
   assert.equal(JSON.parse(saved[0][3]).website_url, "https://mysite.co.uk/");
   assert.equal((await send({ website_url: "nope", email: "a@b.com" })).status, 400);
   assert.equal((await send({ website_url: "mysite.co.uk", email: "nope" })).status, 400);
-  assert.equal(saved.length, 1);
+  assert.equal(saved.length, 2); // the enquiry, and its lead in the CRM
   assert.equal(mails.length, 1);
   assert.equal(mails[0].subject, "New lead: mysite.co.uk");
   assert.equal(mails[0].replyTo, "a@b.com");

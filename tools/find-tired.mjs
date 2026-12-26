@@ -16,7 +16,7 @@ for (const host of ["https://overpass-api.de", "https://overpass.kumi.systems"])
 if (!osm) process.exit(1);
 
 // Booking systems a business may be paying for: each one is a chance to offer apptmint.co.uk as well.
-const BOOKING = /fresha|shedul\.com|treatwell|booksy|phorest|nearcut|gettimely|setmore|acuityscheduling|calendly|salonized|getslick|isalon|simplybook|squareup\.com\/(?:appointments|book)|book\.squareup|ovatu|vagaro|mindbody|salonlite|premiersoftware|salon-iris|bookwhen|appointedd/gi;
+const BOOKING = /fresha|shedul\.com|treatwell|booksy|phorest|nearcut|gettimely|setmore|acuityscheduling|calendly|salonized|getslick|isalonsoftware|simplybook|squareup\.com\/(?:appointments|book)|book\.squareup|ovatu|vagaro|mindbody|salonlite|premiersoftware|salon-iris|bookwhen|appointedd/gi;
 const booking = (text) => [...new Set((text.match(BOOKING) || []).map((x) => x.toLowerCase().replace(/^(squareup|book\.squareup).*/, "square").replace("shedul.com", "fresha")))].join("+");
 
 const sites = new Map(), bookingOnly = new Map();
