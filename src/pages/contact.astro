@@ -42,8 +42,8 @@ import Breadcrumb from "../components/Breadcrumb.astro";
             </div>
             <div>
               <p class="text-xs font-bold uppercase tracking-[0.2em] text-gray-400">Email</p>
-              <a href="mailto:craig@doticrosst.com" class="mt-2 block text-lg font-semibold text-charcoal transition-colors duration-200 hover:text-charcoal-light">
-                craig@doticrosst.com
+              <a href="mailto:hello@doticrosst.com" class="mt-2 block text-lg font-semibold text-charcoal transition-colors duration-200 hover:text-charcoal-light">
+                hello@doticrosst.com
               </a>
             </div>
             <div>
@@ -191,7 +191,7 @@ import Breadcrumb from "../components/Breadcrumb.astro";
       await sendForm("contact", fields);
       form.innerHTML = '<p class="text-lg font-semibold text-charcoal">Thanks, your message is with us.</p><p class="mt-2 text-sm text-gray-500">We reply within one working day.</p>';
     } catch {
-      err.textContent = "Your message did not send. Please email craig@doticrosst.com instead.";
+      err.textContent = "Your message did not send. Please email hello@doticrosst.com instead.";
       err.classList.remove("hidden");
       btn.disabled = false;
       btn.textContent = "Send Message";
