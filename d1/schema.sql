@@ -32,6 +32,8 @@ create table if not exists leads (
   contacted_on text,                   -- YYYY-MM-DD, the day we first got in touch
   contacted_by text,                   -- Phone, Email, Visit and so on
   shops      integer,                  -- places of business, when we know
+  legal      text,                     -- Limited company, Probably limited, Sole trader; empty = not known
+  company    text,                     -- name and number at Companies House
   domain     text,                     -- for a site that does not work: 'lapsed', or the day its registration ends
   checked_on text,                     -- when the score was last worked out
   notes      text not null default '',
@@ -111,3 +113,9 @@ create trigger if not exists leads_score after update of score on leads when old
 end;
 -- How many Google lookups were made each month, so the free allowance is never passed. No Google data is kept.
 create table if not exists google_lookups (month text primary key, n integer not null);
+create trigger if not exists leads_legal after update of legal on leads when old.legal is not new.legal begin
+  insert into lead_history (lead_id, field, old, new) values (new.id, 'legal', old.legal, new.legal);
+end;
+create trigger if not exists leads_company after update of company on leads when old.company is not new.company begin
+  insert into lead_history (lead_id, field, old, new) values (new.id, 'company', old.company, new.company);
+end;

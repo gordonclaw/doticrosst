@@ -45,11 +45,13 @@ const label = "block text-sm font-semibold text-charcoal";
         <button id="as-board" class="rounded-l-[7px] w-32 px-5 text-lg font-semibold aria-pressed:bg-charcoal aria-pressed:text-white">Pipeline</button>
         <button id="as-list" class="rounded-r-[7px] w-32 border-l border-gray-300 px-5 text-lg font-semibold aria-pressed:bg-charcoal aria-pressed:text-white">List</button>
       </div>
-      <div class="grid w-full min-w-0 items-end gap-3 sm:grid-cols-[repeat(3,minmax(0,17rem))_minmax(max-content,1fr)]">
+      <div class="grid w-full min-w-0 items-end gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,14rem))_minmax(max-content,1fr)]">
         <div><label for="search" class={label}>Search</label><input id="search" type="search" class={field} /></div>
         <div><label for="city" class={label}>City</label><select id="city" class={field}></select></div>
         <div><label for="booking-filter" class={label}>Booking system</label>
           <select id="booking-filter" class={field}><option value="">Any</option></select></div>
+        <div><label for="legal-filter" class={label}>Can I email?</label>
+          <select id="legal-filter" class={field}><option value="">Any</option><option value="yes">Yes, limited company</option><option value="ask">Ask first</option></select></div>
         <div class="flex items-center justify-between gap-4"><p id="count" role="status" class="py-3 font-semibold"></p><button id="lost" class="h-12 shrink-0 rounded-lg border border-gray-500 px-4 font-semibold hover:bg-gray-100"></button></div>
       </div>
       </div>
@@ -82,7 +84,7 @@ const label = "block text-sm font-semibold text-charcoal";
           <div><label for="f-contacted_by" class={label}>Contacted by</label><select id="f-contacted_by" name="contacted_by" class={field}></select></div>
           <div><label for="f-follow_up" class={label}>Follow up on</label><input id="f-follow_up" name="follow_up" type="date" class={field} /></div>
           </div>
-          <div class="sm:col-span-2"><label for="f-notes" class={label}>Notes</label><textarea id="f-notes" name="notes" rows="8" class={`${area} lg:h-[max(6.5rem,calc(100dvh-38.5rem))]`}></textarea></div>
+          <div class="sm:col-span-2"><label for="f-notes" class={label}>Notes</label><textarea id="f-notes" name="notes" rows="8" class={`${area} lg:h-[max(6.5rem,calc(100dvh-44rem))]`}></textarea></div>
           <div class="grid gap-4 sm:col-span-2 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-5">
           <div class="sm:col-span-2 lg:col-span-1"><label for="f-business" class={label}>Business</label><input id="f-business" name="business" class={field} /></div>
           <div class="sm:col-span-2"><label for="f-website" class={label}>Website</label><input id="f-website" name="website" inputmode="url" autocapitalize="none" class={field} /></div>
@@ -96,8 +98,10 @@ const label = "block text-sm font-semibold text-charcoal";
             <div class="sm:col-span-2 lg:col-span-1"><label for={`f-${k}`} class={label}>{n}</label><input id={`f-${k}`} name={k} autocapitalize="none" spellcheck="false" placeholder="@name or a link" class={field} /></div>
           ))}
           <div><label for="f-booking" class={label}>Booking system</label><select id="f-booking" name="booking" class={field}></select><input id="f-booking-other" aria-label="Name of the booking system" placeholder="Type its name" maxlength="100" class={field} hidden /></div>
-          <div id="google-box" class="sm:col-span-2 lg:col-span-1 lg:col-start-4 lg:row-start-3" hidden><h3 class={label}>Google Maps</h3><div id="google" role="status" class="mt-1 rounded-lg border border-gray-300 px-3 py-2 text-base lg:h-[max(6.5rem,calc(100dvh-38.5rem))] lg:overflow-y-auto"></div></div>
-          <div id="history-box" class="sm:col-span-2 lg:col-start-3 lg:row-start-3"><h3 class={label}>History</h3><ol id="history" tabindex="0" aria-label="History" class="mt-1 rounded-lg border border-gray-300 px-3 lg:h-[max(6.5rem,calc(100dvh-38.5rem))] lg:overflow-y-auto"></ol></div>
+          <div><label for="f-legal" class={label}>Company type</label><select id="f-legal" name="legal" class={field}><option value="">Not known</option><option>Limited company</option><option>Probably limited</option><option>Sole trader</option></select></div>
+          <div class="sm:col-span-2 lg:col-span-3"><label for="f-company" class={label}>Registered company</label><input id="f-company" name="company" autocomplete="off" class={field} /></div>
+          <div id="google-box" class="sm:col-span-2 lg:col-span-1 lg:col-start-4 lg:row-start-3" hidden><h3 class={label}>Google Maps</h3><div id="google" role="status" class="mt-1 rounded-lg border border-gray-300 px-3 py-2 text-base lg:h-[max(6.5rem,calc(100dvh-44rem))] lg:overflow-y-auto"></div></div>
+          <div id="history-box" class="sm:col-span-2 lg:col-start-3 lg:row-start-3"><h3 class={label}>History</h3><ol id="history" tabindex="0" aria-label="History" class="mt-1 rounded-lg border border-gray-300 px-3 lg:h-[max(6.5rem,calc(100dvh-44rem))] lg:overflow-y-auto"></ol></div>
         </div>
         <div class="sticky bottom-0 border-t border-gray-300 bg-white px-5 py-4 lg:border-0 lg:py-0">
           <p id="edit-msg" role="alert" class="mb-2 font-semibold text-pen empty:hidden lg:py-3"></p>
@@ -112,7 +116,7 @@ const label = "block text-sm font-semibold text-charcoal";
       type Lead = Record<string, any>;
       const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
       const STAGES = ["New", "WIP", "Contacted", "Estimate sent", "Won", "Lost"];
-      const FIELDS = ["stage", "price", "monthly", "contacted_on", "contacted_by", "follow_up", "notes", "business", "website", "contact", "phone", "email", "instagram", "facebook", "tiktok", "city", "shops", "booking"];
+      const FIELDS = ["stage", "price", "monthly", "contacted_on", "contacted_by", "follow_up", "notes", "business", "website", "contact", "phone", "email", "instagram", "facebook", "tiktok", "city", "shops", "booking", "legal", "company"];
       const WAYS = ["Phone", "Email", "Visit", "WhatsApp or text", "Instagram", "Facebook", "Their website form"];
       const SYSTEMS = ["Acuity", "Booksy", "Fresha", "Kitomba", "Nearcut", "Ovatu", "Phorest", "Resurva", "Salon IQ", "Slick", "Square", "Timely", "Treatwell"];
       const OTHER = "another";
@@ -125,6 +129,7 @@ const label = "block text-sm font-semibold text-charcoal";
       const day = (d: string) => new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
       const owned = (l: Lead) => !l.domain ? "" : l.domain === "lapsed" ? "Domain lapsed, nobody owns it" : l.domain < today() ? "Domain expired " + day(l.domain) : "Domain registered until " + day(l.domain);
       const about = (l: Lead) => [["other", "?"].includes(l.platform) || l.why?.startsWith(l.platform) ? "" : l.platform, l.why].filter(Boolean).join(", ");
+      const mail = (l: Lead) => l.legal === "Limited company" ? "Limited company, OK to email" : `${l.legal || "Type not known"}, ask first`;
       const due = (l: Lead) => l.follow_up && l.follow_up <= today() && !["Won", "Lost"].includes(l.stage);
       // Text from website forms is never trusted: everything is added as text, not HTML.
       const el = (tag: string, cls = "", text = "") => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
@@ -196,6 +201,7 @@ const label = "block text-sm font-semibold text-charcoal";
             if (l.shops > 1) li.append(el("span", "block text-base font-bold", l.shops + " shops"));
             if (l.domain) li.append(el("span", "block text-base text-gray-700", owned(l)));
             if (l.booking) li.append(el("span", "block text-base", "Books with " + l.booking));
+            li.append(el("span", `block text-base ${l.legal === "Limited company" ? "font-bold" : "text-gray-700"}`, mail(l)));
             const f = fees(l.price, l.monthly); if (f) li.append(el("span", "block text-lg font-bold", f));
             if (l.contacted_on) li.append(el("span", "block text-base text-gray-700", contacted(l)));
             if (l.follow_up) li.append(el("span", `block text-base ${due(l) ? "font-bold text-pen" : "text-gray-700"}`, "Follow up " + day(l.follow_up)));
@@ -222,7 +228,7 @@ const label = "block text-sm font-semibold text-charcoal";
       const shown = () => STAGES.filter((s) => s !== "Lost" || showLost);
       const inView = (l: Lead, v: string) => (v === "Follow up due" ? due(l) : l.stage === v);
       function draw() {
-        const q = $<HTMLInputElement>("search").value.trim().toLowerCase(), city = $<HTMLSelectElement>("city"), pick = $<HTMLSelectElement>("booking-filter"), b = pick.value;
+        const q = $<HTMLInputElement>("search").value.trim().toLowerCase(), city = $<HTMLSelectElement>("city"), pick = $<HTMLSelectElement>("booking-filter"), b = pick.value, m = $<HTMLSelectElement>("legal-filter").value;
         const cities = [...new Set(leads.map((l) => l.city).filter(Boolean))].sort(), chosen = city.value;
         city.replaceChildren(new Option("Any", ""), ...cities.map((c) => new Option(c, c))); city.value = cities.includes(chosen) ? chosen : "";
         pick.replaceChildren(new Option("Any", ""), new Option("Has one (offer apptmint)", "yes"), new Option("None found", "no"), ...[...new Set(leads.map((l) => l.booking).filter(Boolean))].sort().map((s) => new Option(s, "=" + s))); pick.value = b;
@@ -241,8 +247,8 @@ const label = "block text-sm font-semibold text-charcoal";
         $("as-board").setAttribute("aria-pressed", String(as === "board")); $("as-list").setAttribute("aria-pressed", String(as === "list"));
         $("stages").hidden = board; $("list").hidden = board; $("board").hidden = !board;
         // A search looks through every stage, and shows as a list.
-        const rows = leads.filter((l) => (q ? [l.business, l.website, l.email, l.contact, l.phone, l.notes, l.booking].join(" ").toLowerCase().includes(q) : board ? l.stage !== "Lost" || showLost : inView(l, view))
-          && (!city.value || l.city === city.value) && (!b || (b[0] === "=" ? l.booking === b.slice(1) : (b === "yes") === Boolean(l.booking))));
+        const rows = leads.filter((l) => (q ? [l.business, l.website, l.email, l.contact, l.phone, l.notes, l.booking, l.company].join(" ").toLowerCase().includes(q) : board ? l.stage !== "Lost" || showLost : inView(l, view))
+          && (!city.value || l.city === city.value) && (!m || (m === "yes") === (l.legal === "Limited company")) && (!b || (b[0] === "=" ? l.booking === b.slice(1) : (b === "yes") === Boolean(l.booking))));
         $("count").textContent = `${rows.length} ${rows.length === 1 ? "business" : "businesses"}`;
         if (board) return drawBoard(rows);
         $("list").replaceChildren(...rows.map((l) => {
@@ -252,7 +258,7 @@ const label = "block text-sm font-semibold text-charcoal";
           const name = el("button", "block text-left text-lg font-bold hover:underline", l.business); name.onclick = () => openLead(l);
           a.append(name, el("span", "block text-base text-gray-700", [l.city, l.source === "Website form" ? "came in through the website" : ""].filter(Boolean).join(", ")));
           c.append(l.website ? siteLink(l.website, l.site || "Booking page") : el("span", "block text-base", l.email || "No website"), el("span", "block text-base text-gray-700", about(l)), el("span", "block text-base font-bold empty:hidden", owned(l)), socialLinks(l));
-          d.append(el("span", "block text-base text-gray-700", "Booking"), el("span", `block text-base ${l.booking ? "font-bold" : ""}`, l.booking || "None found"));
+          d.append(el("span", "block text-base text-gray-700", "Booking"), el("span", `block text-base ${l.booking ? "font-bold" : ""}`, l.booking || "None found"), el("span", `block text-base ${l.legal === "Limited company" ? "font-bold" : "text-gray-700"}`, mail(l)));
           if (l.contacted_on) e.append(el("span", "block text-base font-bold", contacted(l)));
           else if (["New", "WIP"].includes(l.stage)) e.append(nextButton(l));
           if (q) e.append(el("span", "block text-base text-gray-700", l.stage));
@@ -284,7 +290,7 @@ const label = "block text-sm font-semibold text-charcoal";
         if (l) { history(l); lookUp(l); }
         drawer.showModal(); drawer.scrollTop = 0;
       }
-      const LABEL: Record<string, string> = { contacted_on: "Contacted on", contacted_by: "Contacted by", follow_up: "Follow up", price: "Upfront fee", monthly: "Monthly fee", stage: "Stage", notes: "Notes", business: "Business", website: "Website", contact: "Contact name", phone: "Phone", email: "Email", instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", city: "City", booking: "Booking system", shops: "Shops", score: "Website score" };
+      const LABEL: Record<string, string> = { contacted_on: "Contacted on", contacted_by: "Contacted by", follow_up: "Follow up", price: "Upfront fee", monthly: "Monthly fee", stage: "Stage", notes: "Notes", business: "Business", website: "Website", contact: "Contact name", phone: "Phone", email: "Email", instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", city: "City", booking: "Booking system", legal: "Company type", company: "Registered company", shops: "Shops", score: "Website score" };
       /** Live from Google each time, never kept: its rules. Stays hidden until a Google key is set. */
       async function lookUp(l: Lead) {
         const g = await api("GET", `/leads/${l.id}/google`).catch(() => ({ error: "Google did not answer" }));
@@ -355,7 +361,7 @@ const label = "block text-sm font-semibold text-charcoal";
       });
 
       $("export").onclick = () => {
-        const cols = ["business", "city", "website", "platform", "score", "booking", "why", "domain", "shops", "contact", "email", "phone", "instagram", "facebook", "tiktok", "stage", "price", "monthly", "contacted_on", "contacted_by", "follow_up", "notes", "source", "created_at"];
+        const cols = ["business", "city", "website", "platform", "score", "booking", "why", "domain", "shops", "legal", "company", "contact", "email", "phone", "instagram", "facebook", "tiktok", "stage", "price", "monthly", "contacted_on", "contacted_by", "follow_up", "notes", "source", "created_at"];
         const cell = (v: any) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replaceAll('"', '""')}"`; }; // Excel must not run text from a form
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob(["\ufeff" + [cols, ...leads.map((l) => cols.map((c) => l[c]))].map((r) => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" }));
@@ -365,7 +371,7 @@ const label = "block text-sm font-semibold text-charcoal";
       $("lost").onclick = () => { showLost = !showLost; view = showLost ? "Lost" : view === "Lost" ? "New" : view; draw(); };
       $("add").onclick = () => openLead(null);
       $("logout").onclick = async () => { await api("POST", "/logout", {}); show(false); };
-      for (const id of ["search", "city", "booking-filter"]) $(id).addEventListener("input", draw);
+      for (const id of ["search", "city", "booking-filter", "legal-filter"]) $(id).addEventListener("input", draw);
       $("login").addEventListener("submit", async (e) => {
         e.preventDefault(); const p = $<HTMLInputElement>("password"); $("login-msg").textContent = "";
         try { await api("POST", "/login", { password: p.value }); p.value = ""; await load(); } catch (err) { $("login-msg").textContent = (err as Error).message; }

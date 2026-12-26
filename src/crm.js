@@ -2,8 +2,9 @@
 import { google } from "./google.js";
 import { siteAddress } from "./lib/siteAddress.js";
 
+export const LEGAL = ["Limited company", "Probably limited", "Sole trader"]; // empty = not known. Only the first may be emailed without asking (PECR).
 export const STAGES = ["New", "WIP", "Contacted", "Estimate sent", "Won", "Lost"];
-const TEXT = { business: 200, city: 100, platform: 50, booking: 100, why: 500, contact: 200, email: 200, phone: 50, contacted_by: 50, notes: 20000 };
+const TEXT = { business: 200, city: 100, platform: 50, booking: 100, why: 500, company: 200, contact: 200, email: 200, phone: 50, contacted_by: 50, notes: 20000 };
 const SOCIAL = { instagram: "instagram.com", facebook: "facebook.com", tiktok: "tiktok.com" };
 const DAYS = 30;
 const reply = (body, status = 200, headers = {}) => Response.json(body, { status, headers: { "Cache-Control": "no-store", ...headers } });
@@ -37,6 +38,7 @@ export function cleanLead(body) {
     if (!out[k] || !new RegExp(`(^|\\.)${host.replace(".", "\\.")}$`).test(new URL(out[k]).hostname)) throw new Error(`That is not a ${k} link or @name`);
   }
   if ("stage" in body) { if (!STAGES.includes(body.stage)) throw new Error("Unknown stage"); out.stage = body.stage; }
+  if ("legal" in body) { out.legal = body.legal || null; if (out.legal && !LEGAL.includes(out.legal)) throw new Error("Unknown company type"); }
   for (const k of ["price", "monthly"]) if (k in body) {
     out[k] = body[k] === "" || body[k] == null ? null : Number(body[k]);
     if (out[k] !== null && !(out[k] >= 0 && out[k] < 1e7)) throw new Error("A fee must be a number");
