@@ -40,18 +40,20 @@ const label = "block text-sm font-semibold text-charcoal";
 
     <main id="app" class="mx-auto max-w-[1600px] px-4 py-6 sm:px-6" hidden>
       <h1 class="sr-only">Leads</h1>
-      <div class="mb-5 inline-flex rounded-lg border border-gray-500" role="group" aria-label="View">
-        <button id="as-board" class="rounded-l-[7px] w-32 px-5 py-2.5 text-lg font-semibold aria-pressed:bg-charcoal aria-pressed:text-white">Pipeline</button>
-        <button id="as-list" class="rounded-r-[7px] w-32 border-l border-gray-300 px-5 py-2.5 text-lg font-semibold aria-pressed:bg-charcoal aria-pressed:text-white">List</button>
+      <div class="flex flex-wrap items-end gap-3 lg:flex-nowrap">
+      <div class="inline-flex h-12 shrink-0 rounded-lg border border-gray-500" role="group" aria-label="View">
+        <button id="as-board" class="rounded-l-[7px] w-32 px-5 text-lg font-semibold aria-pressed:bg-charcoal aria-pressed:text-white">Pipeline</button>
+        <button id="as-list" class="rounded-r-[7px] w-32 border-l border-gray-300 px-5 text-lg font-semibold aria-pressed:bg-charcoal aria-pressed:text-white">List</button>
       </div>
-      <div id="stages" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6"></div>
-      <div class="mt-5 grid items-end gap-3 sm:grid-cols-[repeat(3,minmax(0,17rem))_auto]">
+      <div class="grid w-full min-w-0 items-end gap-3 sm:grid-cols-[repeat(3,minmax(0,17rem))_auto]">
         <div><label for="search" class={label}>Search</label><input id="search" type="search" class={field} /></div>
         <div><label for="city" class={label}>City</label><select id="city" class={field}></select></div>
         <div><label for="booking-filter" class={label}>Booking system</label>
           <select id="booking-filter" class={field}><option value="">Any</option></select></div>
         <p id="count" role="status" class="py-3 font-semibold"></p>
       </div>
+      </div>
+      <div id="stages" class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6"></div>
       <p id="msg" role="status" class="mt-3 font-semibold empty:hidden"></p>
       <ul id="list" class="mt-3 border-t border-gray-300"></ul>
       <div id="board" class="mt-3 grid snap-x auto-cols-[82vw] grid-flow-col gap-3 overflow-x-auto pb-3 sm:auto-cols-[18rem] xl:auto-cols-fr"></div>
@@ -167,7 +169,7 @@ const label = "block text-sm font-semibold text-charcoal";
       function drawBoard(rows: Lead[]) {
         const at = Object.fromEntries([...$("board").querySelectorAll<HTMLElement>("[data-stage]")].map((c) => [c.dataset.stage, c.lastElementChild!.scrollTop])), left = $("board").scrollLeft;
         $("board").replaceChildren(...STAGES.map((s) => {
-          const mine = rows.filter((l) => l.stage === s), col = el("section", "flex h-[72vh] min-w-0 snap-start flex-col overflow-hidden rounded-2xl border border-gray-300 bg-gray-100");
+          const mine = rows.filter((l) => l.stage === s), col = el("section", "flex h-[72vh] min-w-0 lg:h-[max(24rem,calc(100dvh-13.25rem))] snap-start flex-col overflow-hidden rounded-2xl border border-gray-300 bg-gray-100");
           col.dataset.stage = s; col.setAttribute("aria-label", s);
           const head = el("div", "border-b border-gray-300 bg-white px-4 py-3");
           head.append(el("h2", "text-lg font-bold", `${s} (${mine.length})`), el("p", "text-base tabular-nums", fees(sum(mine, "price"), sum(mine, "monthly")) || "No fees yet"));
