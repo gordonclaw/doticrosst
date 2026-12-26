@@ -4,7 +4,21 @@ import { siteAddress } from "./lib/siteAddress.js";
 // POST /api/enquiry saves a form to D1, the rest is ./dist.
 const FORMS = new Set(["contact", "website-scoping", "site-check"]);
 
-async function enquiry(req, env) {
+// Tells Craig a lead has arrived. Reply goes straight to the customer. The lead is already saved, so a failed email only gets logged.
+async function notify(env, form, clean) {
+  const lines = Object.entries(clean).filter(([k, v]) => v && k !== "botcheck").map(([k, v]) => `${k.replaceAll("_", " ")}: ${v}`);
+  try {
+    await env.LEADS.send({
+      from: { email: "leads@notify.doticrosst.com", name: "doticrosst website" },
+      to: "hello@doticrosst.com",
+      replyTo: clean.email,
+      subject: form === "site-check" ? `New lead: ${new URL(clean.website_url).hostname}` : `New enquiry (${form})`,
+      text: lines.join("\n"),
+    });
+  } catch (e) { console.error("lead email failed", e?.code, e?.message); }
+}
+
+async function enquiry(req, env, ctx) {
   if (Number(req.headers.get("content-length") || 0) > 20000) return new Response("Too large", { status: 413 });
   let body;
   try { body = await req.json(); } catch { return new Response("Bad request", { status: 400 }); }
@@ -19,17 +33,18 @@ async function enquiry(req, env) {
   }
   await env.DB.prepare("insert into enquiries (form, name, email, fields) values (?, ?, ?, ?)")
     .bind(body.form, clean.name ?? null, clean.email, JSON.stringify(clean)).run();
+  ctx.waitUntil(notify(env, body.form, clean));
   return Response.json({ ok: true });
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.hostname === "www.doticrosst.com" || (url.protocol === "http:" && url.hostname === "doticrosst.com")) {
       url.protocol = "https:"; url.hostname = "doticrosst.com";
       return Response.redirect(url.toString(), 301);
     }
-    if (url.pathname === "/api/enquiry") return req.method === "POST" ? enquiry(req, env) : new Response("Method not allowed", { status: 405 });
+    if (url.pathname === "/api/enquiry") return req.method === "POST" ? enquiry(req, env, ctx) : new Response("Method not allowed", { status: 405 });
     return env.ASSETS.fetch(req);
   },
 };

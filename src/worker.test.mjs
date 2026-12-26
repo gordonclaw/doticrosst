@@ -13,10 +13,16 @@ test("siteAddress", () => {
 test("site-check saves a clean address and refuses a bad one", async () => {
   const saved = [];
   const DB = { prepare: () => ({ bind: (...v) => ({ run: async () => saved.push(v) }) }) };
-  const send = (fields) => worker.fetch(new Request("https://doticrosst.com/api/enquiry", { method: "POST", body: JSON.stringify({ form: "site-check", fields }) }), { DB });
+  const mails = [];
+  const LEADS = { send: async (m) => { mails.push(m); throw new Error("mail is down"); } }; // a lead still saves when the email fails
+  const ctx = { waitUntil: (p) => p };
+  const send = (fields) => worker.fetch(new Request("https://doticrosst.com/api/enquiry", { method: "POST", body: JSON.stringify({ form: "site-check", fields }) }), { DB, LEADS }, ctx);
   assert.equal((await send({ website_url: "mysite.co.uk", email: "a@b.com" })).status, 200);
   assert.equal(JSON.parse(saved[0][3]).website_url, "https://mysite.co.uk/");
   assert.equal((await send({ website_url: "nope", email: "a@b.com" })).status, 400);
   assert.equal((await send({ website_url: "mysite.co.uk", email: "nope" })).status, 400);
   assert.equal(saved.length, 1);
+  assert.equal(mails.length, 1);
+  assert.equal(mails[0].subject, "New lead: mysite.co.uk");
+  assert.equal(mails[0].replyTo, "a@b.com");
 });
