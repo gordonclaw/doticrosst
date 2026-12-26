@@ -34,6 +34,7 @@ create table if not exists leads (
   shops      integer,                  -- places of business, when we know
   legal      text,                     -- Limited company, Probably limited, Sole trader; empty = not known
   company    text,                     -- name and number at Companies House
+  address    text,                     -- the main shop, for posting letters
   domain     text,                     -- for a site that does not work: 'lapsed', or the day its registration ends
   checked_on text,                     -- when the score was last worked out
   notes      text not null default '',
@@ -118,4 +119,7 @@ create trigger if not exists leads_legal after update of legal on leads when old
 end;
 create trigger if not exists leads_company after update of company on leads when old.company is not new.company begin
   insert into lead_history (lead_id, field, old, new) values (new.id, 'company', old.company, new.company);
+end;
+create trigger if not exists leads_address after update of address on leads when old.address is not new.address begin
+  insert into lead_history (lead_id, field, old, new) values (new.id, 'address', old.address, new.address);
 end;

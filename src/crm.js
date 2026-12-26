@@ -4,7 +4,7 @@ import { siteAddress } from "./lib/siteAddress.js";
 
 export const LEGAL = ["Limited company", "Probably limited", "Sole trader"]; // empty = not known. Only the first may be emailed without asking (PECR).
 export const STAGES = ["New", "WIP", "Contacted", "Estimate sent", "Won", "Lost"];
-const TEXT = { business: 200, city: 100, platform: 50, booking: 100, why: 500, company: 200, contact: 200, email: 200, phone: 50, contacted_by: 50, notes: 20000 };
+const TEXT = { business: 200, city: 100, platform: 50, booking: 100, why: 500, company: 200, address: 300, contact: 200, email: 200, phone: 50, contacted_by: 50, notes: 20000 };
 const SOCIAL = { instagram: "instagram.com", facebook: "facebook.com", tiktok: "tiktok.com" };
 const DAYS = 30;
 const reply = (body, status = 200, headers = {}) => Response.json(body, { status, headers: { "Cache-Control": "no-store", ...headers } });
