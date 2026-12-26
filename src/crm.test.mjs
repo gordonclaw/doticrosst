@@ -34,6 +34,7 @@ test("add, change, refuse nonsense", async () => {
   const soc = await (await call("POST", "/api/crm/leads", { business: "S", instagram: "@hely.hair", facebook: "https://m.facebook.com/hely", tiktok: "hely" }, c)).json();
   assert.deepEqual([soc.instagram, soc.facebook, soc.tiktok], ["https://www.instagram.com/hely.hair", "https://m.facebook.com/hely", "https://www.tiktok.com/@hely"]);
   db.exec("delete from lead_history where lead_id = 2; delete from leads where id = 2");
+  assert.equal((await (await p({ stage: "Closed" })).json()).stage, "Closed"); await p({ stage: "Estimate sent" });
   assert.equal((await (await p({ stage: "WIP" })).json()).stage, "WIP"); await p({ stage: "Estimate sent" });
   assert.equal((await (await p({ contacted_by: "Phone" })).json()).contacted_by, "Phone");
   const co = await (await p({ legal: "Limited company", company: "HELY LTD SC1" })).json(); assert.deepEqual([co.legal, co.company], ["Limited company", "HELY LTD SC1"]);
@@ -41,7 +42,7 @@ test("add, change, refuse nonsense", async () => {
   assert.equal((await (await p({ address: " 25 Clarence Drive, Glasgow G12 9QN " })).json()).address, "25 Clarence Drive, Glasgow G12 9QN");
   await p({ stage: "Estimate sent" }); // no change, so no new line
   const h = await (await call("GET", `/api/crm/leads/${lead.id}/history`, null, c)).json();
-  assert.deepEqual(h.map((x) => [x.field, x.old, x.new].join("|")).sort(), ["added||Added by hand", "address||25 Clarence Drive, Glasgow G12 9QN", "company|HELY LTD SC1|", "company||HELY LTD SC1", "contacted_by||Phone", "follow_up||2027-01-05", "legal|Limited company|", "legal||Limited company", "monthly||25.0", "price||750.0", "stage|Estimate sent|WIP", "stage|New|Estimate sent", "stage|WIP|Estimate sent"]);
+  assert.deepEqual(h.map((x) => [x.field, x.old, x.new].join("|")).sort(), ["added||Added by hand", "address||25 Clarence Drive, Glasgow G12 9QN", "company|HELY LTD SC1|", "company||HELY LTD SC1", "contacted_by||Phone", "follow_up||2027-01-05", "legal|Limited company|", "legal||Limited company", "monthly||25.0", "price||750.0", "stage|Closed|Estimate sent", "stage|Estimate sent|Closed", "stage|Estimate sent|WIP", "stage|New|Estimate sent", "stage|WIP|Estimate sent"]);
   assert.equal((await call("GET", `/api/crm/leads/${lead.id}/history`)).status, 401);
   assert.equal((await call("POST", "/api/crm/leads", { business: "Twin", website: "https://helyhairstudio.co.uk/x" }, c)).status, 409);
   assert.equal((await call("PATCH", "/api/crm/leads/12345", { notes: "x" }, c)).status, 404);

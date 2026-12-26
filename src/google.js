@@ -21,7 +21,7 @@ export async function google(env, lead) {
   const r = await fetch("https://places.googleapis.com/v1/places:searchText", {
     method: "POST", signal: AbortSignal.timeout(10000),
     headers: { "Content-Type": "application/json", "X-Goog-Api-Key": env.GOOGLE_PLACES_KEY, "X-Goog-FieldMask": FIELDS },
-    body: JSON.stringify({ textQuery: [lead.business, lead.city].filter(Boolean).join(" "), regionCode: "GB", languageCode: "en-GB" }),
+    body: JSON.stringify({ textQuery: [lead.business, lead.shops > 1 ? lead.city : lead.address || lead.city].filter(Boolean).join(" "), regionCode: "GB", languageCode: "en-GB" }),
   }).catch(() => null);
   if (!r?.ok) { console.error("google places", r?.status, (await r?.text())?.slice(0, 300)); return { error: "Google did not answer" }; }
   return { places: readPlaces((await r.json()).places ?? [], lead.business) };

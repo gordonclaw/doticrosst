@@ -3,7 +3,7 @@ import { google } from "./google.js";
 import { siteAddress } from "./lib/siteAddress.js";
 
 export const LEGAL = ["Limited company", "Probably limited", "Sole trader"]; // empty = not known. Only the first may be emailed without asking (PECR).
-export const STAGES = ["New", "WIP", "Contacted", "Estimate sent", "Won", "Lost"];
+export const STAGES = ["New", "WIP", "Contacted", "Estimate sent", "Won", "Lost", "Closed"]; // Closed = the business has shut, we did not lose it
 const TEXT = { business: 200, city: 100, platform: 50, booking: 100, why: 500, company: 200, address: 300, contact: 200, email: 200, phone: 50, contacted_by: 50, notes: 20000 };
 const SOCIAL = { instagram: "instagram.com", facebook: "facebook.com", tiktok: "tiktok.com" };
 const DAYS = 30;
@@ -81,7 +81,7 @@ export async function crm(req, env, path) {
 
   const look = path.match(/^\/leads\/(\d+)\/google$/)?.[1];
   if (look && req.method === "GET") {
-    const lead = await env.DB.prepare("select business, city from leads where id = ?").bind(Number(look)).first();
+    const lead = await env.DB.prepare("select business, city, address, shops from leads where id = ?").bind(Number(look)).first();
     return lead ? reply(await google(env, lead)) : reply({ error: "Not found" }, 404);
   }
 
