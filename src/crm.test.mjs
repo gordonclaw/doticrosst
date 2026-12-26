@@ -15,6 +15,7 @@ const signIn = async () => (await call("POST", "/api/crm/login", { password: "ri
 test("nothing without the password", async () => {
   assert.equal((await call("GET", "/api/crm/leads")).status, 401);
   assert.equal((await call("PATCH", "/api/crm/leads/1", { stage: "Won" })).status, 401);
+  assert.equal((await call("GET", "/api/crm/leads/1/google")).status, 401);
   assert.equal((await call("POST", "/api/crm/login", { password: "wrong" })).status, 401);
   assert.equal((await call("GET", "/api/crm/leads", null, `crm=${Date.now() + 1e9}.${"0".repeat(64)}`)).status, 401);
   const old = (await signIn()).replace(/=\d+/, "=" + (Date.now() + 9e12));
@@ -29,7 +30,7 @@ test("add, change, refuse nonsense", async () => {
   const p = (b) => call("PATCH", `/api/crm/leads/${lead.id}`, b, c);
   const won = await (await p({ stage: "Estimate sent", price: "750", monthly: 25, follow_up: "2027-01-05" })).json();
   assert.equal(won.price, 750); assert.equal(won.business, "Hely");
-  for (const bad of [{ stage: "Nope" }, { price: "abc" }, { price: -1 }, { monthly: "x" }, { instagram: "https://evil.com/instagram.com" }, { facebook: "javascript:alert(1)" }, { follow_up: "soon" }, { business: " " }, { website: "nope" }, { nothing: 1 }]) assert.equal((await p(bad)).status, 400, JSON.stringify(bad));
+  for (const bad of [{ stage: "Nope" }, { price: "abc" }, { price: -1 }, { shops: "two" }, { shops: 0 }, { monthly: "x" }, { instagram: "https://evil.com/instagram.com" }, { facebook: "javascript:alert(1)" }, { follow_up: "soon" }, { business: " " }, { website: "nope" }, { nothing: 1 }]) assert.equal((await p(bad)).status, 400, JSON.stringify(bad));
   const soc = await (await call("POST", "/api/crm/leads", { business: "S", instagram: "@hely.hair", facebook: "https://m.facebook.com/hely", tiktok: "hely" }, c)).json();
   assert.deepEqual([soc.instagram, soc.facebook, soc.tiktok], ["https://www.instagram.com/hely.hair", "https://m.facebook.com/hely", "https://www.tiktok.com/@hely"]);
   db.exec("delete from lead_history where lead_id = 2; delete from leads where id = 2");

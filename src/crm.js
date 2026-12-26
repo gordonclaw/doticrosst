@@ -1,4 +1,5 @@
 // The private CRM's API: /api/crm/*. One password (secret CRM_PASSWORD), then a signed cookie for 30 days.
+import { google } from "./google.js";
 import { siteAddress } from "./lib/siteAddress.js";
 
 export const STAGES = ["New", "WIP", "Contacted", "Estimate sent", "Won", "Lost"];
@@ -40,6 +41,10 @@ export function cleanLead(body) {
     out[k] = body[k] === "" || body[k] == null ? null : Number(body[k]);
     if (out[k] !== null && !(out[k] >= 0 && out[k] < 1e7)) throw new Error("A fee must be a number");
   }
+  if ("shops" in body) {
+    out.shops = body.shops === "" || body.shops == null ? null : Number(body.shops);
+    if (out.shops !== null && !(Number.isInteger(out.shops) && out.shops > 0 && out.shops < 1000)) throw new Error("Shops must be a whole number");
+  }
   for (const k of ["follow_up", "contacted_on"]) if (k in body) {
     out[k] = body[k] || null;
     if (out[k] && !/^\d{4}-\d{2}-\d{2}$/.test(out[k])) throw new Error("That is not a date");
@@ -71,6 +76,12 @@ export async function crm(req, env, path) {
 
   const of = path.match(/^\/leads\/(\d+)\/history$/)?.[1];
   if (of && req.method === "GET") return reply((await env.DB.prepare("select at, field, old, new from lead_history where lead_id = ? order by id desc limit 200").bind(Number(of)).all()).results);
+
+  const look = path.match(/^\/leads\/(\d+)\/google$/)?.[1];
+  if (look && req.method === "GET") {
+    const lead = await env.DB.prepare("select business, city from leads where id = ?").bind(Number(look)).first();
+    return lead ? reply(await google(env, lead)) : reply({ error: "Not found" }, 404);
+  }
 
   const id = path.match(/^\/leads\/(\d+)$/)?.[1];
   if ((path === "/leads" && req.method === "POST") || (id && req.method === "PATCH")) {

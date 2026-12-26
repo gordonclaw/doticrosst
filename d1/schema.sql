@@ -31,6 +31,7 @@ create table if not exists leads (
   follow_up  text,                     -- YYYY-MM-DD
   contacted_on text,                   -- YYYY-MM-DD, the day we first got in touch
   contacted_by text,                   -- Phone, Email, Visit and so on
+  shops      integer,                  -- places of business, when we know
   domain     text,                     -- for a site that does not work: 'lapsed', or the day its registration ends
   checked_on text,                     -- when the score was last worked out
   notes      text not null default '',
@@ -56,6 +57,9 @@ create trigger if not exists leads_stage after update of stage on leads when old
 end;
 create trigger if not exists leads_contacted_by after update of contacted_by on leads when old.contacted_by is not new.contacted_by begin
   insert into lead_history (lead_id, field, old, new) values (new.id, 'contacted_by', old.contacted_by, new.contacted_by);
+end;
+create trigger if not exists leads_shops after update of shops on leads when old.shops is not new.shops begin
+  insert into lead_history (lead_id, field, old, new) values (new.id, 'shops', old.shops, new.shops);
 end;
 create trigger if not exists leads_contacted_on after update of contacted_on on leads when old.contacted_on is not new.contacted_on begin
   insert into lead_history (lead_id, field, old, new) values (new.id, 'contacted_on', old.contacted_on, new.contacted_on);
@@ -105,3 +109,5 @@ end;
 create trigger if not exists leads_score after update of score on leads when old.score is not new.score begin
   insert into lead_history (lead_id, field, old, new) values (new.id, 'score', old.score, new.score);
 end;
+-- How many Google lookups were made each month, so the free allowance is never passed. No Google data is kept.
+create table if not exists google_lookups (month text primary key, n integer not null);

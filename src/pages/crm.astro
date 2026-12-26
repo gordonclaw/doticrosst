@@ -83,9 +83,12 @@ const label = "block text-sm font-semibold text-charcoal";
           <div><label for="f-follow_up" class={label}>Follow up on</label><input id="f-follow_up" name="follow_up" type="date" class={field} /></div>
           </div>
           <div class="sm:col-span-2"><label for="f-notes" class={label}>Notes</label><textarea id="f-notes" name="notes" rows="8" class={`${area} lg:h-[max(6.5rem,calc(100dvh-38.5rem))]`}></textarea></div>
+          <div class="grid gap-4 sm:col-span-2 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-5">
           <div class="sm:col-span-2 lg:col-span-1"><label for="f-business" class={label}>Business</label><input id="f-business" name="business" class={field} /></div>
           <div class="sm:col-span-2"><label for="f-website" class={label}>Website</label><input id="f-website" name="website" inputmode="url" autocapitalize="none" class={field} /></div>
           <div><label for="f-city" class={label}>City</label><input id="f-city" name="city" class={field} /></div>
+          <div><label for="f-shops" class={label}>Shops</label><input id="f-shops" name="shops" inputmode="numeric" autocomplete="off" class={field} /></div>
+          </div>
           <div><label for="f-contact" class={label}>Contact name</label><input id="f-contact" name="contact" class={field} /></div>
           <div><label for="f-phone" class={label}>Phone</label><input id="f-phone" name="phone" type="tel" class={field} /></div>
           <div class="sm:col-span-2"><label for="f-email" class={label}>Email</label><input id="f-email" name="email" type="email" autocapitalize="none" class={field} /></div>
@@ -93,7 +96,8 @@ const label = "block text-sm font-semibold text-charcoal";
             <div class="sm:col-span-2 lg:col-span-1"><label for={`f-${k}`} class={label}>{n}</label><input id={`f-${k}`} name={k} autocapitalize="none" spellcheck="false" placeholder="@name or a link" class={field} /></div>
           ))}
           <div><label for="f-booking" class={label}>Booking system</label><select id="f-booking" name="booking" class={field}></select><input id="f-booking-other" aria-label="Name of the booking system" placeholder="Type its name" maxlength="100" class={field} hidden /></div>
-          <div class="sm:col-span-2 lg:col-start-3 lg:row-start-3"><h3 class={label}>History</h3><ol id="history" tabindex="0" aria-label="History" class="mt-1 rounded-lg border border-gray-300 px-3 lg:h-[max(6.5rem,calc(100dvh-38.5rem))] lg:overflow-y-auto"></ol></div>
+          <div id="google-box" class="sm:col-span-2 lg:col-span-1 lg:col-start-4 lg:row-start-3" hidden><h3 class={label}>Google Maps</h3><div id="google" role="status" class="mt-1 rounded-lg border border-gray-300 px-3 py-2 text-base lg:h-[max(6.5rem,calc(100dvh-38.5rem))] lg:overflow-y-auto"></div></div>
+          <div id="history-box" class="sm:col-span-2 lg:col-start-3 lg:row-start-3"><h3 class={label}>History</h3><ol id="history" tabindex="0" aria-label="History" class="mt-1 rounded-lg border border-gray-300 px-3 lg:h-[max(6.5rem,calc(100dvh-38.5rem))] lg:overflow-y-auto"></ol></div>
         </div>
         <div class="sticky bottom-0 border-t border-gray-300 bg-white px-5 py-4 lg:border-0 lg:py-0">
           <p id="edit-msg" role="alert" class="mb-2 font-semibold text-pen empty:hidden lg:py-3"></p>
@@ -104,10 +108,11 @@ const label = "block text-sm font-semibold text-charcoal";
     </dialog>
 
     <script>
+      import { presence, gap } from "../lib/presence.js";
       type Lead = Record<string, any>;
       const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
       const STAGES = ["New", "WIP", "Contacted", "Estimate sent", "Won", "Lost"];
-      const FIELDS = ["stage", "price", "monthly", "contacted_on", "contacted_by", "follow_up", "notes", "business", "website", "contact", "phone", "email", "instagram", "facebook", "tiktok", "city", "booking"];
+      const FIELDS = ["stage", "price", "monthly", "contacted_on", "contacted_by", "follow_up", "notes", "business", "website", "contact", "phone", "email", "instagram", "facebook", "tiktok", "city", "shops", "booking"];
       const WAYS = ["Phone", "Email", "Visit", "WhatsApp or text", "Instagram", "Facebook", "Their website form"];
       const SYSTEMS = ["Acuity", "Booksy", "Fresha", "Kitomba", "Nearcut", "Ovatu", "Phorest", "Resurva", "Salon IQ", "Slick", "Square", "Timely", "Treatwell"];
       const OTHER = "another";
@@ -119,7 +124,7 @@ const label = "block text-sm font-semibold text-charcoal";
       const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD, local time
       const day = (d: string) => new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
       const owned = (l: Lead) => !l.domain ? "" : l.domain === "lapsed" ? "Domain lapsed, nobody owns it" : l.domain < today() ? "Domain expired " + day(l.domain) : "Domain registered until " + day(l.domain);
-      const about = (l: Lead) => [l.platform === "other" || l.why?.startsWith(l.platform) ? "" : l.platform, l.why].filter(Boolean).join(", ");
+      const about = (l: Lead) => [["other", "?"].includes(l.platform) || l.why?.startsWith(l.platform) ? "" : l.platform, l.why].filter(Boolean).join(", ");
       const due = (l: Lead) => l.follow_up && l.follow_up <= today() && !["Won", "Lost"].includes(l.stage);
       // Text from website forms is never trusted: everything is added as text, not HTML.
       const el = (tag: string, cls = "", text = "") => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
@@ -135,7 +140,7 @@ const label = "block text-sm font-semibold text-charcoal";
         $("login").hidden = signedIn; $("app").hidden = !signedIn; $("tools").hidden = !signedIn;
         if (!signedIn) { leads = []; if (drawer.open) drawer.close(); $("password").focus(); }
       }
-      async function load() { leads = await api("GET", "/leads"); show(true); draw(); }
+      async function load() { leads = await api("GET", "/leads"); leads.sort((a, b) => gap(b) - gap(a)); show(true); draw(); }
 
       const siteLink = (href: string, text: string) => { const a = el("a", "text-base font-semibold underline underline-offset-4 [overflow-wrap:anywhere] hover:text-pen", text) as HTMLAnchorElement; a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
       async function move(l: Lead, stage: string, by = "") {
@@ -178,7 +183,7 @@ const label = "block text-sm font-semibold text-charcoal";
           const mine = rows.filter((l) => l.stage === s), col = el("section", "flex h-[72vh] min-w-0 lg:h-[max(24rem,calc(100dvh-13.25rem))] snap-start flex-col overflow-hidden rounded-2xl border border-gray-300 bg-gray-100");
           col.dataset.stage = s; col.setAttribute("aria-label", s);
           const head = el("div", "border-b border-gray-300 bg-white px-4 py-3");
-          head.append(el("h2", "text-lg font-bold", `${s} (${mine.length})`), el("p", "text-base tabular-nums", fees(sum(mine, "price"), sum(mine, "monthly")) || "No fees yet"));
+          head.append(el("h2", "text-lg font-bold", `${s} (${mine.length})`), el("p", "text-base", fees(sum(mine, "price"), sum(mine, "monthly")) || "No fees yet"));
           const cards = el("ul", "min-h-0 flex-1 space-y-2 overflow-y-auto p-2");
           cards.append(...mine.map((l) => {
             const li = el("li", "cursor-pointer rounded-lg border border-gray-400 bg-white p-3 hover:border-charcoal"); li.draggable = true;
@@ -188,9 +193,10 @@ const label = "block text-sm font-semibold text-charcoal";
             name.onclick = () => openLead(l); top.append(name, scoreTag(l)); li.append(top);
             if (l.website) li.append(siteLink(l.website, l.site || "Booking page"));
             li.append(socialLinks(l));
+            if (l.shops > 1) li.append(el("span", "block text-base font-bold", l.shops + " shops"));
             if (l.domain) li.append(el("span", "block text-base text-gray-700", owned(l)));
             if (l.booking) li.append(el("span", "block text-base", "Books with " + l.booking));
-            const f = fees(l.price, l.monthly); if (f) li.append(el("span", "block text-lg font-bold tabular-nums", f));
+            const f = fees(l.price, l.monthly); if (f) li.append(el("span", "block text-lg font-bold", f));
             if (l.contacted_on) li.append(el("span", "block text-base text-gray-700", contacted(l)));
             if (l.follow_up) li.append(el("span", `block text-base ${due(l) ? "font-bold text-pen" : "text-gray-700"}`, "Follow up " + day(l.follow_up)));
             if (NEXT[l.stage]) { const b = nextButton(l); b.classList.add("mt-2"); li.append(b); }
@@ -206,10 +212,12 @@ const label = "block text-sm font-semibold text-charcoal";
       }
 
       function scoreTag(l: Lead) {
-        const t = el("span", `shrink-0 text-2xl font-bold leading-none tabular-nums ${l.score != null && l.score <= 3 ? "text-pen" : ""}`, l.score != null ? String(l.score) : "?");
+        const t = el("span", `text-lg font-bold tabular-nums ${l.score != null && l.score <= 3 ? "text-pen" : ""}`, l.score != null ? String(l.score) : "?");
         t.title = l.score != null ? "Website score: 0 not working, 1 poor or old, 10 current" : "Website not scored";
-        if (l.score != null) t.append(el("span", "text-base font-normal text-gray-700", "/10"));
-        return t;
+        if (l.score != null) t.append(el("span", "text-sm font-normal text-gray-700", "/10"));
+        const p = presence(l), both = el("div", "shrink-0 text-right leading-tight"), row = (name: string, e: HTMLElement) => { const r = el("div", "whitespace-nowrap"); r.append(el("span", "mr-1.5 text-sm text-gray-700", name), e); return r; };
+        const alive = el("span", "text-lg font-bold tabular-nums", String(p.score)); alive.append(el("span", "text-sm font-normal text-gray-700", "/10")); alive.title = p.why;
+        both.append(row("Site", t), row("Presence", alive)); return both;
       }
       const shown = () => STAGES.filter((s) => s !== "Lost" || showLost);
       const inView = (l: Lead, v: string) => (v === "Follow up due" ? due(l) : l.stage === v);
@@ -223,7 +231,7 @@ const label = "block text-sm font-semibold text-charcoal";
           const rows = leads.filter((l) => inView(l, s)), worth = fees(sum(rows, "price"), sum(rows, "monthly")), on = s === view && !q;
           const btn = el("button", `rounded-2xl border border-gray-500 px-4 py-3 text-left ${on ? "bg-charcoal text-white" : "bg-white hover:bg-gray-100"}`);
           btn.setAttribute("aria-pressed", String(on));
-          btn.append(el("span", "block text-base font-semibold", s), el("span", "block text-3xl font-bold tabular-nums", String(rows.length)), el("span", "block text-base tabular-nums", worth || "No fees yet"));
+          btn.append(el("span", "block text-base font-semibold", s), el("span", "block text-3xl font-bold tabular-nums", String(rows.length)), el("span", "block text-base", worth || "No fees yet"));
           btn.onclick = () => { view = s; $<HTMLInputElement>("search").value = ""; draw(); };
           return btn;
         }));
@@ -238,7 +246,7 @@ const label = "block text-sm font-semibold text-charcoal";
         $("count").textContent = `${rows.length} ${rows.length === 1 ? "business" : "businesses"}`;
         if (board) return drawBoard(rows);
         $("list").replaceChildren(...rows.map((l) => {
-          const li = el("li", "grid cursor-pointer items-start gap-x-6 gap-y-2 border-b border-gray-300 px-1 py-4 hover:bg-gray-100 md:grid-cols-[4.5rem_1.2fr_1.6fr_0.8fr_1.1fr]");
+          const li = el("li", "grid cursor-pointer items-start gap-x-6 gap-y-2 border-b border-gray-300 px-1 py-4 hover:bg-gray-100 md:grid-cols-[7rem_1.2fr_1.6fr_0.8fr_1.1fr]");
           li.onclick = (e) => { if (!(e.target as HTMLElement).closest("a, button, select")) openLead(l); };
           const a = el("div"), c = el("div"), d = el("div"), e = el("div");
           const name = el("button", "block text-left text-lg font-bold hover:underline", l.business); name.onclick = () => openLead(l);
@@ -248,7 +256,7 @@ const label = "block text-sm font-semibold text-charcoal";
           if (l.contacted_on) e.append(el("span", "block text-base font-bold", contacted(l)));
           else if (["New", "WIP"].includes(l.stage)) e.append(nextButton(l));
           if (q) e.append(el("span", "block text-base text-gray-700", l.stage));
-          const f = fees(l.price, l.monthly); if (f) e.append(el("span", "block text-lg font-bold tabular-nums", f));
+          const f = fees(l.price, l.monthly); if (f) e.append(el("span", "block text-lg font-bold", f));
           if (l.follow_up) e.append(el("span", `block text-base ${due(l) ? "font-bold text-pen" : "text-gray-700"}`, "Follow up " + day(l.follow_up)));
           li.append(scoreTag(l), a, c, d, e); return li;
         }));
@@ -269,12 +277,35 @@ const label = "block text-sm font-semibold text-charcoal";
         if (l?.website) $("facts").append(siteLink(l.website, l.website));
         if (l) $("facts").append(socialLinks(l));
         if (l?.why) $("facts").append(el("span", "mt-2 block", about(l)));
+        if (l) { const p = presence(l); $("facts").append(el("span", "block", `Presence ${p.score}/10: ${p.why}`)); }
         if (l?.domain) $("facts").append(el("span", "block font-bold", owned(l)));
         $("history").replaceChildren();
-        if (l) history(l);
+        $("google-box").hidden = true; $("history-box").classList.remove("lg:col-span-1");
+        if (l) { history(l); lookUp(l); }
         drawer.showModal(); drawer.scrollTop = 0;
       }
-      const LABEL: Record<string, string> = { contacted_on: "Contacted on", contacted_by: "Contacted by", follow_up: "Follow up", price: "Upfront fee", monthly: "Monthly fee", stage: "Stage", notes: "Notes", business: "Business", website: "Website", contact: "Contact name", phone: "Phone", email: "Email", instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", city: "City", booking: "Booking system", score: "Score" };
+      const LABEL: Record<string, string> = { contacted_on: "Contacted on", contacted_by: "Contacted by", follow_up: "Follow up", price: "Upfront fee", monthly: "Monthly fee", stage: "Stage", notes: "Notes", business: "Business", website: "Website", contact: "Contact name", phone: "Phone", email: "Email", instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", city: "City", booking: "Booking system", shops: "Shops", score: "Website score" };
+      /** Live from Google each time, never kept: its rules. Stays hidden until a Google key is set. */
+      async function lookUp(l: Lead) {
+        const g = await api("GET", `/leads/${l.id}/google`).catch(() => ({ error: "Google did not answer" }));
+        if (open !== l || g.off) return;
+        const out: HTMLElement[] = [], line = (t: string, bold = false) => out.push(el("p", bold ? "font-bold" : "", t));
+        if (g.error) line(g.error + ".");
+        else if (!g.places.length) line("No clear match on Google.");
+        else {
+          const total = g.places.reduce((n: number, p: Lead) => n + p.reviews, 0), newest = g.places.map((p: Lead) => p.newest).filter(Boolean).sort().pop();
+          if (g.places.length > 1) line(`${g.places.length} shops, ${total.toLocaleString("en-GB")} reviews`, true);
+          if (newest) line("Newest review shown: " + day(newest));
+          for (const p of g.places) {
+            const shut = p.status === "CLOSED_PERMANENTLY" ? "Closed for good" : p.status === "CLOSED_TEMPORARILY" ? "Closed for now" : "";
+            const box = el("div", "mt-1"); box.append(p.link ? siteLink(p.link, p.name) : el("span", "font-semibold", p.name));
+            if (shut) box.append(el("p", "font-bold text-pen", shut));
+            box.append(el("p", "", p.rating ? `${p.rating} from ${p.reviews.toLocaleString("en-GB")} reviews` : "No reviews"), el("p", "text-gray-700", [p.phone, p.address].filter(Boolean).join(", ")));
+            out.push(box);
+          }
+        }
+        $("google").replaceChildren(...out); $("google-box").hidden = false; $("history-box").classList.add("lg:col-span-1");
+      }
       async function history(l: Lead) {
         try {
           const rows = await api("GET", `/leads/${l.id}/history`);
@@ -323,7 +354,7 @@ const label = "block text-sm font-semibold text-charcoal";
       });
 
       $("export").onclick = () => {
-        const cols = ["business", "city", "website", "platform", "score", "booking", "why", "domain", "contact", "email", "phone", "instagram", "facebook", "tiktok", "stage", "price", "monthly", "contacted_on", "contacted_by", "follow_up", "notes", "source", "created_at"];
+        const cols = ["business", "city", "website", "platform", "score", "booking", "why", "domain", "shops", "contact", "email", "phone", "instagram", "facebook", "tiktok", "stage", "price", "monthly", "contacted_on", "contacted_by", "follow_up", "notes", "source", "created_at"];
         const cell = (v: any) => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return `"${s.replaceAll('"', '""')}"`; }; // Excel must not run text from a form
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob(["\ufeff" + [cols, ...leads.map((l) => cols.map((c) => l[c]))].map((r) => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" }));
