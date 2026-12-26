@@ -34,7 +34,7 @@ h1, h2, h3, h4 {
 .mark-i, .mark-t { position: relative; display: inline-block; line-height: 1; }
 .draw .mark-i, .draw .mark-t { margin-inline: 0.07em; }
 .mark-i::before, .mark-t::before { content: ""; position: absolute; background: var(--color-pen); }
-.mark-i::before { width: 0.23em; height: 0.23em; left: 0.142em; top: 0.13em; margin-left: -0.115em; border-radius: 50%; }
+.mark-i::before { width: 0.24em; height: 0.24em; left: 0.142em; top: 0.052em; margin-left: -0.12em; border-radius: 50%; }
 .mark-t::before { width: 0.6em; height: 0.165em; left: 0.181em; top: 0.31em; margin-left: -0.3em; border-radius: 0.0825em; transform: rotate(-5deg); }
 
 @media (prefers-reduced-motion: no-preference) {

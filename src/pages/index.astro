@@ -6,16 +6,12 @@ import FAQ from "../components/FAQ.astro";
 import Marked from "../components/Marked.astro";
 import SiteCheck from "../components/SiteCheck.astro";
 import hairbydom from "../assets/hairbydom.webp";
-import noodlecrawl from "../assets/noodlecrawl.webp";
 import fitnesslife from "../assets/fitnesslife.webp";
-import coffee from "../assets/coffee.webp";
 
 // The name is the pitch (Craig, 26 Dec 2026): dot the i's = what customers see, cross the t's = what they don't.
 const work = [
   { img: hairbydom, name: "Hair by Dom", what: "A hairdresser in Dunfermline", href: "https://hairbydom.co.uk/" },
   { img: fitnesslife, name: "Fitness Life", what: "A family gym in Bangkok", href: "https://fitnesslifebangkok.com/" },
-  { img: noodlecrawl, name: "Noodle Crawl", what: "A map of noodle bars", href: "https://noodlecrawl.com/" },
-  { img: coffee, name: "Coffee Machine Map", what: "Coffee shops, by the machine they use", href: "https://coffeemachinemap.com/" },
 ];
 const is = ["Reads properly on a phone", "Opening hours and prices up to date", "Phone number and address easy to find", "Photos that load quickly", "A contact form that reaches you"];
 const ts = ["Every old address sent to its new page", "Titles and descriptions Google can use", "No plugins waiting to be updated", "No login page to attack", "Your email left exactly as it is"];
@@ -42,11 +38,10 @@ const faqItems = [
   <section class="pb-14 pt-12 sm:pt-16">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <h1 class="draw text-[clamp(2.6rem,9.4vw,7.6rem)] font-bold leading-[1.02] text-charcoal">
-        <span class="sr-only">We dot the i's and cross the t's on your website</span>
-        <span aria-hidden="true">We dot the <Marked letter="i" />'s<br />and cross the <Marked letter="t" />'s</span>
+        We dot the <Marked letter="i" />'s<br /> and cross the <Marked letter="t" />'s
       </h1>
       <p class="mb-8 mt-6 max-w-3xl text-xl leading-snug text-charcoal sm:text-2xl">
-        Got a tired old website? Send us the address. We'll go through it and tell you what a proper rebuild would cost.
+        Website rebuilds for small businesses. Send us your tired old site and we'll tell you what a proper one would cost.
       </p>
       <SiteCheck id="hero" />
     </div>

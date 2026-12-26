@@ -1,6 +1,7 @@
 ---
+// The red covers the letter's own dot or bar, so the text stays a real letter for Google and screen readers.
 // Our name is "dot the i's, cross the t's": draws one letter with its dot or cross in red pen.
 interface Props { letter: "i" | "t"; }
 const { letter } = Astro.props;
 ---
-<span class={`mark-${letter}`} aria-hidden="true">{letter === "i" ? "ı" : "t"}</span>
+<span class={`mark-${letter}`}>{letter}</span>
