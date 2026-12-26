@@ -10,7 +10,9 @@
     "build": "astro build",
     "check": "astro check",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "node --test src/worker.test.mjs",
+    "leads": "wrangler d1 execute doticrosst --remote --command \"select id, created_at, form, email, fields from enquiries order by id desc limit 20\""
   },
   "dependencies": {
     "@astrojs/react": "^5.0.0",

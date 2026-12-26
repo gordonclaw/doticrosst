@@ -1,30 +1,16 @@
 ---
-interface Props {
-  heading?: string;
-  text?: string;
-  buttonText?: string;
-  buttonHref?: string;
-}
-
+import SiteCheck from "./SiteCheck.astro";
+interface Props { heading?: string; text?: string; }
 const {
-  heading = "Ready to grow your business?",
-  text = "Book a free discovery call and let's talk about what doticrosst can do for you.",
-  buttonText = "Start a Project",
-  buttonHref = "/get-started/",
+  heading = "Send us your website",
+  text = "We go through it, then send you a cost estimate to put it right.",
 } = Astro.props;
 ---
 
-<section class="border-t border-gray-100 py-32">
-  <div class="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
-    <h2 class="text-3xl font-bold text-charcoal sm:text-4xl lg:text-5xl">{heading}</h2>
-    <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-gray-500">
-      {text}
-    </p>
-    <a
-      href={buttonHref}
-      class="mt-10 inline-block bg-charcoal px-8 py-4 text-sm font-medium text-white transition-all duration-200 hover:bg-charcoal-light"
-    >
-      {buttonText}
-    </a>
+<section id="estimate" class="on-red bg-pen py-20 text-white sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <h2 class="max-w-4xl text-4xl font-bold leading-[1.05] sm:text-6xl">{heading}</h2>
+    <p class="mb-10 mt-5 max-w-2xl text-xl">{text}</p>
+    <SiteCheck id="end" />
   </div>
 </section>

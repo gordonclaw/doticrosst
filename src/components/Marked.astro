@@ -1,0 +1,6 @@
+---
+// Our name is "dot the i's, cross the t's": draws one letter with its dot or cross in red pen.
+interface Props { letter: "i" | "t"; }
+const { letter } = Astro.props;
+---
+<span class={`mark-${letter}`} aria-hidden="true">{letter === "i" ? "ı" : "t"}</span>

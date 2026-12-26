@@ -1,53 +1,21 @@
 ---
-const year = new Date().getFullYear();
+import Wordmark from "./Wordmark.astro";
+const links = [
+  ["/services/website-design/", "Website rebuilds"], ["/about/", "About"], ["/contact/", "Contact"],
+  ["/privacy/", "Privacy"], ["/terms/", "Terms"], ["https://www.instagram.com/dottheicrosst", "Instagram"],
+];
 ---
 
-<footer class="border-t border-gray-100 py-20">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-    <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-5">
-      <div class="lg:col-span-2">
-        <span class="text-lg tracking-[-0.03em] text-charcoal">dot<span class="font-semibold">icrosst</span></span>
-        <p class="mt-4 max-w-xs text-sm leading-relaxed text-gray-400">
-          Fast, simple websites for small businesses moving off old WordPress sites.
-        </p>
-      </div>
-
-      <div>
-        <p class="mb-4 text-xs font-medium text-gray-400">Services</p>
-        <ul class="space-y-3">
-          <li><a href="/services/website-design/" class="text-sm text-gray-500 transition-colors duration-200 hover:text-charcoal">WordPress rebuild</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <p class="mb-4 text-xs font-medium text-gray-400">Company</p>
-        <ul class="space-y-3">
-          <li><a href="/about/" class="text-sm text-gray-500 transition-colors duration-200 hover:text-charcoal">About</a></li>
-          <li><a href="/contact/" class="text-sm text-gray-500 transition-colors duration-200 hover:text-charcoal">Contact</a></li>
-          <li><a href="/privacy/" class="text-sm text-gray-500 transition-colors duration-200 hover:text-charcoal">Privacy</a></li>
-          <li><a href="/terms/" class="text-sm text-gray-500 transition-colors duration-200 hover:text-charcoal">Terms</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <p class="mb-4 text-xs font-medium text-gray-400">Get in touch</p>
-        <ul class="space-y-3">
-          <li>
-            <a href="mailto:craig@doticrosst.com" class="text-sm text-gray-500 transition-colors duration-200 hover:text-charcoal">
-              craig@doticrosst.com
-            </a>
-          </li>
-          <li>
-            <a href="https://www.instagram.com/dottheicrosst" target="_blank" rel="noopener noreferrer" class="text-sm text-gray-500 transition-colors duration-200 hover:text-charcoal">
-              Instagram
-            </a>
-          </li>
-        </ul>
-      </div>
+<footer class="on-red bg-charcoal py-14 text-white">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-[1fr_auto] lg:px-8">
+    <div>
+      <p class="text-5xl sm:text-6xl"><Wordmark /></p>
+      <p class="mt-4 text-lg text-gray-300">Say it slowly: dot the i, cross the t.</p>
+      <a href="mailto:craig@doticrosst.com" class="mt-4 inline-block text-lg underline underline-offset-4">craig@doticrosst.com</a>
     </div>
-
-    <div class="mt-16 border-t border-gray-100 pt-8">
-      <p class="text-xs text-gray-400">&copy; {year} doticrosst</p>
-    </div>
+    <ul class="grid grid-cols-2 content-start gap-x-12 gap-y-3">
+      {links.map(([href, label]) => <li><a href={href} class="text-base text-gray-300 hover:text-white hover:underline">{label}</a></li>)}
+    </ul>
+    <p class="text-sm text-gray-400">&copy; {new Date().getFullYear()} doticrosst</p>
   </div>
 </footer>

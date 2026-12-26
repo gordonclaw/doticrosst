@@ -24,11 +24,11 @@ const schema = {
 };
 ---
 
-<div class="mx-auto max-w-2xl">
+<div class="w-full">
   {
     items.map((item) => (
       <details class="group border-b border-gray-200">
-        <summary class="flex cursor-pointer items-center justify-between gap-4 py-5 text-base font-semibold text-charcoal transition-colors duration-200 hover:text-gray-500 [&::-webkit-details-marker]:hidden">
+        <summary class="flex cursor-pointer items-center justify-between gap-4 py-5 text-xl font-semibold text-charcoal transition-colors duration-200 hover:text-gray-500 [&::-webkit-details-marker]:hidden">
           <span>{item.question}</span>
           <svg
             class="h-5 w-5 flex-shrink-0 text-gray-400 transition-transform duration-200 group-open:rotate-180"
@@ -40,7 +40,7 @@ const schema = {
           </svg>
         </summary>
         <div class="pb-5">
-          <p class="leading-relaxed text-gray-500">{item.answer}</p>
+          <p class="text-lg leading-relaxed text-gray-700">{item.answer}</p>
         </div>
       </details>
     ))
