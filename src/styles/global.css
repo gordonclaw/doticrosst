@@ -47,16 +47,14 @@ h1, h2, h3, h4 {
 @keyframes dot { from { transform: scale(0); } }
 @keyframes cross { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 
-/* Buttons and boxes: the hard shadow that grows on hover and flattens on press is from Uiverse.io by adamgiebl (giant-donkey-36), MIT licence, in our colours. */
-.press, .lift { --shadow: var(--color-pen); transition: transform 0.15s ease-out, box-shadow 0.15s ease-out; }
-.bg-pen.press, .bg-pen.lift, .bg-gray-200.lift { --shadow: var(--color-charcoal); }
-.bg-charcoal .lift { --shadow: #fff; }
+/* Buttons and boxes: a small lift with a soft shadow. No solid offset shadow (Craig, 27 Dec 2026: "looks terrible"). */
+.press, .lift { transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, background-color 0.2s ease-out; }
 @media (hover: hover) {
-  .press:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 4px 4px var(--shadow); }
-  .lift:hover, .group:hover .lift { transform: translate(-4px, -4px); box-shadow: 8px 8px var(--shadow); }
+  .press:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.35); }
+  .lift:hover, .group:hover .lift { transform: translateY(-4px); box-shadow: 0 18px 32px -16px rgb(0 0 0 / 0.4); }
 }
-.press:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: 1px 1px var(--shadow); }
-.lift:active, .group:active .lift { transform: none; box-shadow: 2px 2px var(--shadow); }
+.press:active:not(:disabled) { transform: scale(0.98); box-shadow: none; }
+.lift:active, .group:active .lift { transform: none; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .press, .lift { transition: none; transform: none !important; } }
 
 /* The big i and t draw themselves as they scroll into view. Browsers without scroll timelines show them drawn. */
