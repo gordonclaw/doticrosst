@@ -1,0 +1,101 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import CTAStrip from "../../components/CTAStrip.astro";
+
+const title = "Edinburgh Hair Salon Websites: What We Found | doticrosst";
+const description = "We checked 84 hair salon and barber websites in Edinburgh. 13 don't open, 58% have no tap-to-call link and 74% show no price on the front page.";
+const image = "/og-edinburgh-hair-salon-websites.png", url = new URL(Astro.url.pathname, Astro.site).toString(), home = "https://doticrosst.com";
+const schema = {
+  "@context": "https://schema.org", "@type": "BlogPosting", headline: "We checked 84 Edinburgh salon and barber websites", description, image: home + image, url, mainEntityOfPage: url,
+  datePublished: "2026-12-27", dateModified: "2026-12-27", inLanguage: "en-GB",
+  author: { "@type": "Organization", name: "doticrosst", url: home }, publisher: { "@type": "Organization", name: "doticrosst", url: home, logo: { "@type": "ImageObject", url: home + "/apple-touch-icon.png" } },
+};
+// Counted 27 Dec 2026 on the front page as a phone shows it. 84 checked = 13 dead + 71 that answered, 65 of which could be fully read; the percentages are of those 65.
+const missing = [
+  ["74%", "don't show a single price on the front page"],
+  ["58%", "have no link to tap and call"],
+  ["46%", "don't show their opening hours on the front page"],
+  ["33%", "give Google no description to show"],
+  ["25%", "have an old year at the bottom of the page"],
+];
+const good = [["82%", "link to their Instagram or Facebook"], ["78%", "have a link to book"]];
+const steps = [
+  ["Turn off your wifi and open your website on your phone.", "If you see an error or a warning, so do your customers."],
+  ["Tap your phone number.", "Your phone should offer to call it. If nothing happens, it is only text."],
+  ["Look for a price and today's opening hours.", "If it takes you more than a few seconds, a new customer will give up sooner."],
+  ["Scroll to the very bottom.", "Check the year, and look for old notices on the way down."],
+  ["Search for your salon's name on Google.", "Read the two lines under your name. They should say what you do and where you are."],
+  ["Find out when your web name runs out.", "Make sure the reminder goes to an email address you still read."],
+];
+const h2 = "text-3xl font-bold leading-tight text-charcoal sm:text-4xl", p = "mt-5 text-xl leading-relaxed text-gray-700";
+---
+
+<BaseLayout title={title} description={description} ogImage={image} ogType="article">
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  <article>
+    <header class="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 lg:px-8">
+      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog/" }, { label: "Edinburgh hair salon websites" }]} />
+      <h1 class="mt-6 max-w-5xl text-[clamp(2.4rem,6vw,5rem)] font-bold leading-[1.03] text-charcoal">We checked 84 Edinburgh salon and barber websites</h1>
+      <p class="mt-6 max-w-3xl text-xl leading-snug text-charcoal sm:text-2xl">Thirteen don't open at all. Of the rest, most make it harder than it should be to call, find a price or see when the salon is open.</p>
+      <p class="mt-5 text-base text-gray-600">By doticrosst, <time datetime="2026-12-27">27 December 2026</time></p>
+    </header>
+
+    <section class="border-y-2 border-charcoal py-14 sm:py-20">
+      <div class="mx-auto grid max-w-6xl gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        {([["What's missing", missing, "text-pen"], ["What's good", good, "text-charcoal"]] as const).map(([head, rows, colour]) => (
+          <div>
+            <h2 class={h2}>{head}</h2>
+            <ul class="mt-6 border-t-2 border-charcoal">
+              {rows.map(([n, what]) => <li class="flex items-center gap-5 border-b border-gray-300 py-4"><strong class:list={["w-24 shrink-0 text-4xl font-bold tabular-nums sm:w-28 sm:text-5xl", colour]}>{n}</strong><span class="text-lg text-charcoal">{what}</span></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-3xl space-y-14 px-4 py-16 sm:px-6 sm:py-20">
+      <section>
+        <h2 class={h2}>13 hair salon websites don't open</h2>
+        <p class={p}>These salons and barbers are still listed as open on Google. Their website isn't. Anyone who follows an old link, a business card or a map gets an error page.</p>
+        <p class={p}>Nine of the 13 let their web name run out. It is an easy thing to miss: the name may have been bought years ago by someone who has since moved on, and the reminder can go to an email address nobody reads. Once it lapses, anyone can buy it.</p>
+      </section>
+      <section>
+        <h2 class={h2}>You can't tap the phone number</h2>
+        <p class={p}>On 58% of the sites there is no link to tap and call. Some phones work it out for themselves, but many people are left copying a number down by hand.</p>
+        <p class={p}>It is one of the quickest things to fix on any website.</p>
+      </section>
+      <section>
+        <h2 class={h2}>Prices and opening hours are hard to find</h2>
+        <p class={p}>Somebody choosing a new hairdresser wants to know what it costs and whether you're open. Three in four front pages don't show a single price, and nearly half don't show opening hours. One salon's prices link leads to a page that no longer exists.</p>
+        <p class={p}>You don't need the full price list on the front page. A cut and finish "from" price, today's hours and a clear link to the rest will do.</p>
+      </section>
+      <section>
+        <h2 class={h2}>Some look like nobody's home</h2>
+        <p class={p}>Sixteen sites have an old year at the bottom. The oldest says 2011. One still has a Covid notice at the top of its front page. The salon may be busy every day, but the website makes a new customer wonder.</p>
+        <p class={p}>Three aren't secure either, so a browser can warn people before they get to the page.</p>
+      </section>
+      <section>
+        <h2 class={h2}>Google has to guess</h2>
+        <p class={p}>A third of the sites have no description written for Google. That is the short text under your name in the search results. Leave it out and Google picks something from the page, which could be your cookie notice.</p>
+      </section>
+      <section>
+        <h2 class={h2}>What Edinburgh salons do well</h2>
+        <p class={p}>Booking is in good shape: 78% have a link to book. And 82% link to their Instagram or Facebook. The website is the part that needs the attention.</p>
+      </section>
+      <section>
+        <h2 class={h2}>Check your own salon website in two minutes</h2>
+        <ol class="mt-6 border-t-2 border-charcoal">
+          {steps.map(([a, b], i) => <li class="flex gap-5 border-b border-gray-300 py-5"><span class="w-8 shrink-0 text-3xl font-bold leading-none text-pen">{i + 1}</span><span class="text-lg leading-relaxed text-gray-700"><strong class="block text-xl font-bold text-charcoal">{a}</strong>{b}</span></li>)}
+        </ol>
+        <p class={p}>If yours needs more than a tidy-up, see <a href="/services/website-design/" class="font-semibold text-charcoal underline decoration-pen decoration-2 underline-offset-4">how our website rebuilds work</a>.</p>
+      </section>
+      <section class="border-t-2 border-charcoal pt-8">
+        <h2 class="text-2xl font-bold text-charcoal">How we checked</h2>
+        <p class="mt-4 text-lg leading-relaxed text-gray-700">We looked at 84 websites belonging to hair salons and barbers in Edinburgh on 26 and 27 December 2026. Thirteen didn't open. We could read 65 of the others in full, and most of the percentages are of those 65. The Google description figure is of the 57 sites where we could check it. A program read each front page as a phone shows it, so words inside a picture weren't counted, and neither were prices or hours on other pages.</p>
+        <p class="mt-4 text-lg leading-relaxed text-gray-700">We haven't named anyone. If you run a salon in Edinburgh and want to know how yours did, send us the address and we'll tell you.</p>
+      </section>
+    </div>
+  </article>
+  <CTAStrip heading="Want us to check yours?" text="Send us your website address. We go through it, then send you a cost estimate to put it right." />
+</BaseLayout>
