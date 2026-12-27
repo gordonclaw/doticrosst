@@ -16,13 +16,6 @@ const work = [
   { img: hairbydom, phone: hairbydomPhone, ground: "bg-[#7ec8c6]", name: "Hair by Dom", what: "A hairdresser in Dunfermline", href: "https://hairbydom.co.uk/" },
   { img: fitnesslife, phone: fitnesslifePhone, ground: "bg-[#a91457]", name: "Fitness Life", what: "A family gym in Bangkok", href: "https://fitnesslifebangkok.com/" },
 ];
-// Every figure here is real: 84 = the Edinburgh check of 27 Dec 2026, Gold = Estate Agency of the Year Awards 2015.
-const numbers = [
-  ["84", "Edinburgh salon websites checked by us"],
-  ["2 to 3 weeks", "for most rebuilds, start to finish"],
-  ["30 days", "notice to cancel, with no long contract"],
-  ["Gold", "award in 2015 for Craig's own business"],
-];
 const services = [
   { title: "Website rebuild", text: "Your tired old site rebuilt so it is quick, clear and easy to use on a phone.", tags: ["Design", "Words and photos moved", "Contact form"], href: "/services/website-design/", more: "See what's included", box: "on-red bg-pen text-white", tag: "border-white" },
   { title: "Getting found", text: "Set up so Google can read it, and joined to your Google Maps listing and reviews.", tags: ["Google Maps", "Reviews", "Page titles"], href: "/blog/edinburgh-hair-salon-websites/", more: "See what others get wrong", box: "on-red bg-charcoal text-white", tag: "border-white" },
@@ -60,17 +53,6 @@ const faqItems = [
       </p>
       <SiteCheck id="hero" />
     </div>
-  </section>
-
-  <section class="border-t-2 border-charcoal" aria-label="doticrosst in numbers">
-    <dl class="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 px-4 py-10 sm:px-6 lg:grid-cols-4 lg:px-8">
-      {numbers.map(([n, what]) => (
-        <div class="flex flex-col">
-          <dt class="order-2 mt-1 text-lg leading-snug text-gray-700">{what}</dt>
-          <dd class="order-1 text-3xl font-bold text-charcoal sm:text-4xl">{n}</dd>
-        </div>
-      ))}
-    </dl>
   </section>
 
   <section id="work" class="scroll-mt-16 bg-charcoal py-20 text-white">
