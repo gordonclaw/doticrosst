@@ -68,10 +68,10 @@ export default function ScopingForm() {
     setLoading(false);
   };
 
-  const inputClass = "w-full border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 transition-all duration-200 placeholder:text-gray-400 focus:border-charcoal focus:outline-none focus:ring-2 focus:ring-charcoal/20";
+  const inputClass = "w-full rounded-control border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 transition-all duration-200 placeholder:text-gray-400 focus:border-charcoal focus:outline-none focus:ring-2 focus:ring-charcoal/20";
 
   const optionBtn = (selected: boolean) =>
-    `flex-1 min-w-0 border-2 px-3 py-3 text-center text-sm font-medium transition-all duration-200 cursor-pointer ${
+    `flex-1 min-w-0 rounded-control border-2 px-3 py-3 text-center text-sm font-medium transition-all duration-200 cursor-pointer ${
       selected ? "border-charcoal bg-gray-100 text-charcoal" : "border-gray-200 bg-white text-gray-500 hover:border-gray-300"
     }`;
 
@@ -84,7 +84,7 @@ export default function ScopingForm() {
 
   if (submitted) {
     return (
-      <div className="mx-auto max-w-lg border border-charcoal bg-white p-8 text-center">
+      <div className="mx-auto max-w-lg rounded-box border border-charcoal bg-white p-8 text-center">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-charcoal">
           <svg className="h-7 w-7 text-white" viewBox="0 0 20 20" fill="currentColor">
             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
@@ -283,7 +283,7 @@ export default function ScopingForm() {
               <input type="tel" value={data.phone} onChange={(e) => update("phone", e.target.value)} className={inputClass} />
             </div>
           </div>
-          <div className="border border-gray-200 bg-gray-50 p-4">
+          <div className="rounded-control border border-gray-200 bg-gray-50 p-4">
             <label className="flex items-start gap-3 text-sm text-gray-600">
               <input type="checkbox" required className="mt-0.5 h-4 w-4 rounded border-gray-300 text-charcoal focus:ring-charcoal/20" />
               <span>
@@ -306,9 +306,9 @@ export default function ScopingForm() {
           </button>
         ) : <div />}
         {step < 3 ? (
-          <button onClick={() => canProceed() && setStep(step + 1)} disabled={!canProceed()} className="bg-charcoal px-8 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-charcoal-light disabled:opacity-40">Continue</button>
+          <button onClick={() => canProceed() && setStep(step + 1)} disabled={!canProceed()} className="rounded-control bg-charcoal px-8 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-charcoal-light disabled:opacity-40">Continue</button>
         ) : (
-          <button onClick={handleSubmit} disabled={!canProceed() || loading} className="bg-charcoal px-8 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-charcoal-light disabled:opacity-40">
+          <button onClick={handleSubmit} disabled={!canProceed() || loading} className="rounded-control bg-charcoal px-8 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-charcoal-light disabled:opacity-40">
             {loading ? "Sending..." : "Get My Quote"}
           </button>
         )}

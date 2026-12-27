@@ -13,6 +13,9 @@
   --color-warm: #faf9f7;
   --color-pen: #d6001c;
   --color-pen-dark: #a80016;
+  /* Two sizes only: control = buttons, fields, tags; box = panels and pictures. */
+  --radius-control: 0.625rem;
+  --radius-box: 1.25rem;
   --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-heading: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
 }

@@ -34,7 +34,7 @@ const h2 = "text-3xl font-bold leading-tight text-charcoal sm:text-4xl", p = "te
     <div class="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2">
       {awards.map((a) => (
         <figure>
-          <Image src={a.img} alt={a.alt} widths={[640, 1000]} sizes="(min-width: 640px) 540px, 100vw" loading="eager" class="w-full" />
+          <Image src={a.img} alt={a.alt} widths={[640, 1000]} sizes="(min-width: 640px) 540px, 100vw" loading="eager" class="w-full rounded-box" />
           <figcaption class="mt-4 text-lg text-gray-700"><strong class="block text-xl font-bold text-charcoal">{a.name}</strong>{a.what}</figcaption>
         </figure>
       ))}

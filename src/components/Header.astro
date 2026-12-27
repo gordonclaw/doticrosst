@@ -17,13 +17,13 @@ const links = [
       {links.map((l) => (
         <a href={l.href} aria-current={path === l.href || (l.href === "/blog/" && path.startsWith(l.href)) ? "page" : undefined} class="text-base font-medium text-charcoal decoration-pen decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline">{l.label}</a>
       ))}
-      <a href="/#estimate" class="bg-charcoal px-5 py-2.5 text-base font-semibold text-white transition-colors duration-150 hover:bg-pen">Send us your site</a>
+      <a href="/#estimate" class="rounded-control bg-charcoal px-5 py-2.5 text-base font-semibold text-white transition-colors duration-150 hover:bg-pen">Send us your site</a>
     </nav>
     <details class="group lg:hidden">
       <summary class="cursor-pointer list-none py-3 text-base font-semibold text-charcoal [&::-webkit-details-marker]:hidden">Menu</summary>
       <nav class="absolute inset-x-0 top-full border-b-2 border-charcoal bg-white px-4 py-3" aria-label="Mobile navigation">
         {links.map((l) => <a href={l.href} class="block py-3 text-lg font-medium text-charcoal">{l.label}</a>)}
-        <a href="/#estimate" class="my-3 block bg-pen px-5 py-3.5 text-center text-lg font-semibold text-white">Send us your site</a>
+        <a href="/#estimate" class="my-3 block rounded-control bg-pen px-5 py-3.5 text-center text-lg font-semibold text-white">Send us your site</a>
       </nav>
     </details>
   </div>

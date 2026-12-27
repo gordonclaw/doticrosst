@@ -4,7 +4,7 @@ interface Props { id: string; }
 const { id } = Astro.props;
 ---
 <form class="site-check" data-site-check novalidate>
-  <div class="grid border-2 border-charcoal bg-white text-charcoal md:grid-cols-[1.2fr_1fr_auto]">
+  <div class="grid rounded-box border-2 border-charcoal bg-white text-charcoal md:grid-cols-[1.2fr_1fr_auto]">
     <div class="border-b-2 border-charcoal px-5 py-3 md:border-b-0 md:border-r-2">
       <label for={`${id}-url`} class="block text-sm font-semibold">Your website address</label>
       <input id={`${id}-url`} name="website_url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="300" required placeholder="yourbusiness.co.uk" aria-describedby={`${id}-msg`} class="w-full bg-transparent py-1 text-lg placeholder:text-gray-500" />
@@ -13,7 +13,7 @@ const { id } = Astro.props;
       <label for={`${id}-email`} class="block text-sm font-semibold">Email for the estimate</label>
       <input id={`${id}-email`} name="email" type="email" autocomplete="email" maxlength="200" required placeholder="you@yourbusiness.co.uk" aria-describedby={`${id}-msg`} class="w-full bg-transparent py-1 text-lg placeholder:text-gray-500" />
     </div>
-    <button type="submit" class="bg-pen px-8 py-5 text-lg font-bold text-white transition-colors duration-150 hover:bg-pen-dark disabled:opacity-60">Get my estimate</button>
+    <button type="submit" class="rounded-b-[calc(var(--radius-box)-2px)] bg-pen px-8 py-5 text-lg font-bold text-white transition-colors duration-150 hover:bg-pen-dark disabled:opacity-60 md:rounded-bl-none md:rounded-tr-[calc(var(--radius-box)-2px)]">Get my estimate</button>
   </div>
   <input type="text" name="botcheck" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
   <p id={`${id}-msg`} data-msg role="status" class="mt-3 min-h-6 text-base">Free, no obligation. WordPress, Wix, Squarespace or anything else.</p>
@@ -49,7 +49,7 @@ const { id } = Astro.props;
       try {
         await sendForm("site-check", { website_url: site, email: email.value.trim(), botcheck: bot.value });
         const done = document.createElement("p");
-        done.className = "border-2 border-charcoal bg-white px-6 py-6 text-xl font-semibold text-charcoal";
+        done.className = "rounded-box border-2 border-charcoal bg-white px-6 py-6 text-xl font-semibold text-charcoal";
         done.tabIndex = -1;
         done.textContent = `Got it. We'll go through ${new URL(site).hostname} and send your estimate to ${email.value.trim()}.`;
         form.replaceWith(done);
