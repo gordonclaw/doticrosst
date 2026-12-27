@@ -3,14 +3,14 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import CTAStrip from "../../components/CTAStrip.astro";
 const posts = [
-  { href: "/blog/edinburgh-hair-salon-websites/", title: "We checked 84 Edinburgh salon and barber websites", text: "Thirteen don't open at all. Here is what the rest get wrong, what they do well, and how to check your own.", iso: "2026-12-27", date: "27 December 2026" },
+  { href: "/blog/edinburgh-hair-salon-websites/", title: "Edinburgh hair salon websites, checked", text: "We went through 84 of them. Thirteen don't open at all. Here is what the rest get wrong, what they do well, and how to check your own.", iso: "2026-12-27", date: "27 December 2026" },
 ];
 ---
 
 <BaseLayout title="Blog: Small Business Websites, Checked | doticrosst" description="What we find when we go through small business websites: what's broken, what's missing, what works, and how to check your own site in a few minutes.">
   <section class="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
     <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Blog" }]} />
-    <h1 class="mt-6 text-5xl font-bold text-charcoal sm:text-6xl">Blog</h1>
+    <h1 class="mt-6 text-5xl font-bold text-charcoal sm:text-6xl">Small business website blog</h1>
     <ul class="mt-10 border-t-2 border-charcoal">
       {posts.map((x) => (
         <li class="border-b border-gray-300 py-8">

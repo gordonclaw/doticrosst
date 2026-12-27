@@ -1,13 +1,15 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import CTAStrip from "../../components/CTAStrip.astro";
+import siteError from "../../assets/salon-website-error.webp";
 
 const title = "Edinburgh Hair Salon Websites: What We Found | doticrosst";
 const description = "We checked 84 hair salon and barber websites in Edinburgh. 13 don't open, 58% have no tap-to-call link and 74% show no price on the front page.";
 const image = "/og-edinburgh-hair-salon-websites.png", url = new URL(Astro.url.pathname, Astro.site).toString(), home = "https://doticrosst.com";
 const schema = {
-  "@context": "https://schema.org", "@type": "BlogPosting", headline: "We checked 84 Edinburgh salon and barber websites", description, image: home + image, url, mainEntityOfPage: url,
+  "@context": "https://schema.org", "@type": "BlogPosting", headline: "Edinburgh hair salon websites, checked", description, image: home + image, url, mainEntityOfPage: url,
   datePublished: "2026-12-27", dateModified: "2026-12-27", inLanguage: "en-GB",
   author: { "@type": "Organization", name: "doticrosst", url: home }, publisher: { "@type": "Organization", name: "doticrosst", url: home, logo: { "@type": "ImageObject", url: home + "/apple-touch-icon.png" } },
 };
@@ -36,8 +38,8 @@ const h2 = "text-3xl font-bold leading-tight text-charcoal sm:text-4xl", p = "mt
   <article>
     <header class="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 lg:px-8">
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog/" }, { label: "Edinburgh hair salon websites" }]} />
-      <h1 class="mt-6 max-w-5xl text-[clamp(2.4rem,6vw,5rem)] font-bold leading-[1.03] text-charcoal">We checked 84 Edinburgh salon and barber websites</h1>
-      <p class="mt-6 max-w-3xl text-xl leading-snug text-charcoal sm:text-2xl">Thirteen don't open at all. Of the rest, most make it harder than it should be to call, find a price or see when the salon is open.</p>
+      <h1 class="mt-6 max-w-5xl text-[clamp(2.4rem,6vw,5rem)] font-bold leading-[1.03] text-charcoal">Edinburgh hair salon websites, checked</h1>
+      <p class="mt-6 max-w-3xl text-xl leading-snug text-charcoal sm:text-2xl">We went through 84 hair salon and barber websites in Edinburgh. Thirteen don't open at all. Of the rest, most make it harder than it should be to call, find a price or see when the salon is open.</p>
       <p class="mt-5 text-base text-gray-600">By doticrosst, <time datetime="2026-12-27">27 December 2026</time></p>
     </header>
 
@@ -57,6 +59,7 @@ const h2 = "text-3xl font-bold leading-tight text-charcoal sm:text-4xl", p = "mt
     <div class="mx-auto max-w-3xl space-y-14 px-4 py-16 sm:px-6 sm:py-20">
       <section>
         <h2 class={h2}>13 hair salon websites don't open</h2>
+        <Image src={siteError} alt="A phone showing the message This site can't be reached, beside the words 13 Edinburgh hair salon websites don't open at all" widths={[640, 1000, 1536]} sizes="(min-width: 768px) 720px, 100vw" class="mt-6 w-full" />
         <p class={p}>These salons and barbers are still listed as open on Google. Their website isn't. Anyone who follows an old link, a business card or a map gets an error page.</p>
         <p class={p}>Nine of the 13 let their web name run out. It is an easy thing to miss: the name may have been bought years ago by someone who has since moved on, and the reminder can go to an email address nobody reads. Once it lapses, anyone can buy it.</p>
       </section>
@@ -76,8 +79,8 @@ const h2 = "text-3xl font-bold leading-tight text-charcoal sm:text-4xl", p = "mt
         <p class={p}>Three aren't secure either, so a browser can warn people before they get to the page.</p>
       </section>
       <section>
-        <h2 class={h2}>Google has to guess</h2>
-        <p class={p}>A third of the sites have no description written for Google. That is the short text under your name in the search results. Leave it out and Google picks something from the page, which could be your cookie notice.</p>
+        <h2 class={h2}>Google has to guess what your salon does</h2>
+        <p class={p}>A third of the sites have no description written for Google. That is the short text under your name in the search results. Leave it out and <a href="https://developers.google.com/search/docs/appearance/snippet" rel="noopener" class="font-semibold text-charcoal underline decoration-pen decoration-2 underline-offset-4">Google picks something from the page</a> instead.</p>
       </section>
       <section>
         <h2 class={h2}>What Edinburgh salons do well</h2>
