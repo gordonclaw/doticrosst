@@ -1,49 +1,60 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import CTAStrip from "../components/CTAStrip.astro";
+import gold from "../assets/award-gold.webp";
+import bronze from "../assets/award-bronze.webp";
+
+const awards = [
+  { img: gold, alt: "Craig Ferguson, second from left, on stage with the Gold award for Best Innovation in 2015", name: "Gold, Best Innovation", what: "Estate Agency of the Year Awards 2015" },
+  { img: bronze, alt: "Craig Ferguson, second from left, on stage with the Bronze award for Best Newcomer in 2016", name: "Bronze, Best Newcomer", what: "Estate Agency of the Year Awards 2016" },
+];
+const how = [
+  ["No nonsense", "Plain English and straight answers. If you don't need something, I'll tell you."],
+  ["Clear pricing", "One setup fee, then a monthly plan. You agree the price before I start."],
+  ["Cancel any time", "Just give me 30 days' notice. Your code, your domain and your content stay yours."],
+  ["Ready sooner", "Technology has moved on. Jobs that took me days in 2015 now take hours."],
+  ["Everything joined up", "Your website links your shop, or all your shops, to Google Maps, your Google reviews and your booking page."],
+  ["Meet Sergio", "Sergio is the search helper I built. He checks your website and finds what to fix, to help you get seen on Google."],
+];
+const schema = { "@context": "https://schema.org", "@type": "AboutPage", url: "https://doticrosst.com/about/", mainEntity: { "@type": "Person", name: "Craig Ferguson", worksFor: { "@type": "Organization", name: "doticrosst", url: "https://doticrosst.com" }, award: ["Gold, Best Innovation, Estate Agency of the Year Awards 2015", "Bronze, Best Newcomer, Estate Agency of the Year Awards 2016"] } };
+const h2 = "text-3xl font-bold leading-tight text-charcoal sm:text-4xl", p = "text-xl leading-relaxed text-gray-700";
 ---
 
 <BaseLayout
   title="About doticrosst | Website Rebuilds for Small Businesses"
-  description="doticrosst is a small UK web agency that rebuilds old WordPress sites for small businesses: fast, simple websites you own, with free hosting and no lock-in."
+  description="I'm Craig. I ran my own award-winning estate agency and built its website myself. Now I rebuild tired old websites for other small businesses."
 >
-  <section class="pt-12 pb-24">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "About" }]} />
-      <h1 class="mt-10 max-w-3xl text-4xl font-bold leading-tight text-charcoal sm:text-5xl lg:text-6xl">About doticrosst</h1>
-      <p class="mt-8 max-w-2xl text-xl leading-relaxed text-gray-600">
-        The name is a play on "dot the i's and cross the t's". The details are what make a website work.
-      </p>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  <section class="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 lg:px-8">
+    <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "About" }]} />
+    <h1 class="mt-6 max-w-5xl text-balance text-[clamp(2.4rem,6vw,5rem)] font-bold leading-[1.03] text-charcoal">I'm Craig. I'm not a website designer.</h1>
+    <p class="mt-6 max-w-3xl text-xl leading-snug text-charcoal sm:text-2xl">I used to run my own estate agency. We needed a website, so I taught myself WordPress by watching YouTube videos, and built it myself.</p>
+    <div class="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2">
+      {awards.map((a) => (
+        <figure>
+          <Image src={a.img} alt={a.alt} widths={[640, 1000]} sizes="(min-width: 640px) 540px, 100vw" loading="eager" class="w-full" />
+          <figcaption class="mt-4 text-lg text-gray-700"><strong class="block text-xl font-bold text-charcoal">{a.name}</strong>{a.what}</figcaption>
+        </figure>
+      ))}
     </div>
   </section>
 
-  <section class="border-t border-charcoal py-24">
-    <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-      <h2 class="text-3xl font-bold text-charcoal sm:text-4xl">What we do</h2>
-      <div class="space-y-6 text-lg leading-relaxed text-gray-600">
-        <p>doticrosst is a small web agency in the UK. We rebuild old WordPress sites for small businesses as fast, simple websites they own outright.</p>
-        <p>A lot of small businesses are on a WordPress site someone set up years ago. It still works, just about, but it needs constant updates, it is slow on a phone and it costs money every year. We replace it with something that needs none of that.</p>
-      </div>
+  <section class="border-t-2 border-charcoal py-16 sm:py-20">
+    <div class="mx-auto grid max-w-6xl gap-x-16 gap-y-12 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
+      <div><h2 class={h2}>Gold at six months old</h2><p class:list={["mt-5", p]}>In 2015 I started my estate agency. Six months later we won a coveted Sunday Times Gold award, up against big national names. In 2016 we won again, this time Bronze for Best Newcomer.</p></div>
+      <div><h2 class={h2}>An easier way</h2><p class:list={["mt-5", p]}>Selling a house meant missed calls and lost emails. We put each seller in a group chat, on an app called Slack, and sold over 30 homes that way in a year. Slack wrote <a href="https://slack.com/intl/en-gb/blog/collaboration/sealing-the-sale-with-slack" rel="noopener" class="font-semibold text-charcoal underline decoration-pen decoration-2 underline-offset-4">a story about us</a>.</p></div>
+      <div><h2 class={h2}>You run your business</h2><p class:list={["mt-5", p]}>I know what it's like to own a business and not fully understand the web. API, DNS, SSL, SEO, CMS, hosting, plugins: leave it all to me.</p></div>
+      <div><h2 class={h2}>What doticrosst does</h2><p class:list={["mt-5", p]}>I rebuild tired old websites for small businesses. The name means dot the i's and cross the t's, because the details are what make a website work. <a href="/services/website-design/" class="font-semibold text-charcoal underline decoration-pen decoration-2 underline-offset-4">See what a rebuild includes</a>.</p></div>
     </div>
   </section>
 
-  <section class="border-t border-gray-200 py-24">
+  <section class="border-t-2 border-charcoal py-16 sm:py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-bold text-charcoal sm:text-4xl">How we work</h2>
-      <dl class="mt-12 divide-y divide-gray-200 border-y border-gray-200">
-        <div class="grid gap-2 py-6 sm:grid-cols-[14rem_1fr]">
-          <dt class="font-semibold text-charcoal">No bloat</dt>
-          <dd class="text-gray-600">Every page and feature has to earn its place. If you do not need it, we do not build it.</dd>
-        </div>
-        <div class="grid gap-2 py-6 sm:grid-cols-[14rem_1fr]">
-          <dt class="font-semibold text-charcoal">No lock-in</dt>
-          <dd class="text-gray-600">Your code, your domain and your content. We build on open tools, so you are never tied to us.</dd>
-        </div>
-        <div class="grid gap-2 py-6 sm:grid-cols-[14rem_1fr]">
-          <dt class="font-semibold text-charcoal">No jargon</dt>
-          <dd class="text-gray-600">Plain English. You always know what we are building, why, and what it costs.</dd>
-        </div>
+      <h2 class={h2}>How I work</h2>
+      <dl class="mt-8 border-t-2 border-charcoal">
+        {how.map(([a, b]) => <div class="grid gap-1 border-b border-gray-300 py-5 sm:grid-cols-[16rem_1fr] sm:gap-6"><dt class="text-xl font-bold text-charcoal">{a}</dt><dd class="text-lg text-gray-700">{b}</dd></div>)}
       </dl>
     </div>
   </section>
