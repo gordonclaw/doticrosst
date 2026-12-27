@@ -27,11 +27,11 @@ const steps = [
   ["You send the address", "That and an email is all we need."],
   ["We go through it", "Every page, on a phone and a computer."],
   ["You get an estimate", "What needs doing and what it costs, in plain English."],
-  ["We rebuild it", "Most take 2 to 3 weeks. You check every page before it goes live."],
+  ["We rebuild it", "You check every page before it goes live."],
 ];
 
 const faqItems = [
-  { question: "What does it cost?", answer: "It depends on how big your site is, which is why we look at it first. You get an estimate, and nothing starts until you have agreed a price. There is one setup fee, then a monthly plan you can cancel any time." },
+  { question: "What does it cost?", answer: "It depends on how big your site is, which is why we look at it first. You get an estimate, and nothing starts until you have agreed a price. There is one setup fee, then a monthly plan." },
   { question: "Will I lose my Google rankings?", answer: "Not if the move is done properly. We list every page address on your old site and point each one at its new page, so old links and search results still land in the right place." },
   { question: "Can you move my content across?", answer: "Yes. We bring over your pages, text and images, and tidy them up on the way. If something is out of date, we will ask you before we change it." },
   { question: "What happens to my email?", answer: "Nothing. We only replace the website. Your email stays exactly where it is." },
@@ -62,7 +62,7 @@ const faqItems = [
         {work.map((w) => (
           <li>
             <a href={w.href} target="_blank" rel="noopener" class="group block">
-              <span class:list={["relative block rounded-box px-[6%] pb-[14%] pt-[8%]", w.ground]}>
+              <span class:list={["lift relative block rounded-box px-[6%] pb-[14%] pt-[8%]", w.ground]}>
                 <Image src={w.img} alt={`${w.name} website on a computer`} widths={[640, 1000]} sizes="(min-width: 640px) 480px, 90vw" class="w-[88%] rounded-control" />
                 <Image src={w.phone} alt={`${w.name} website on a phone`} widths={[240, 480]} sizes="150px" class="absolute bottom-[5%] right-[5%] w-[24%] rounded-xl border-4 border-charcoal" />
               </span>
@@ -80,13 +80,13 @@ const faqItems = [
       <h2 class="text-4xl font-bold text-charcoal sm:text-5xl">What we do for you</h2>
       <ul class="mt-10 grid auto-rows-fr gap-6 lg:grid-cols-3">
         {services.map((s) => (
-          <li class:list={["flex flex-col rounded-box p-7", s.box]}>
+          <li class:list={["lift relative flex flex-col rounded-box p-7", s.box]}>
             <h3 class="text-3xl font-bold">{s.title}</h3>
             <p class="mt-4 text-lg leading-snug">{s.text}</p>
             <ul class="mb-8 mt-6 flex flex-wrap gap-2">
               {s.tags.map((t) => <li class:list={["rounded-control border px-3 py-1 text-base", s.tag]}>{t}</li>)}
             </ul>
-            <a href={s.href} class="mt-auto self-start text-lg font-bold underline decoration-2 underline-offset-4">{s.more}</a>
+            <a href={s.href} class="mt-auto self-start text-lg font-bold underline decoration-2 underline-offset-4 after:absolute after:inset-0 after:rounded-box">{s.more}</a>
           </li>
         ))}
       </ul>
@@ -97,7 +97,7 @@ const faqItems = [
     <div class="mx-auto grid max-w-6xl gap-16 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
       {([["i", "The i's", "What your customers see", is], ["t", "The t's", "What they never see", ts]] as const).map(([letter, title, sub, items]) => (
         <div>
-          <p class:list={["text-[13rem] font-bold leading-none text-charcoal", letter === "t" && "pl-8"]} aria-hidden="true"><Marked letter={letter} /></p>
+          <p class:list={["draw-scroll text-[13rem] font-bold leading-none text-charcoal", letter === "t" && "pl-8"]} aria-hidden="true"><Marked letter={letter} /></p>
           <h2 class="mt-4 text-4xl font-bold text-charcoal"><span class="sr-only">{title}: </span>{sub}</h2>
           <ul class="mt-6 border-t-2 border-charcoal">
             {items.map((x) => <li class="border-b border-gray-300 py-4 text-lg text-charcoal">{x}</li>)}

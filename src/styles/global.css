@@ -47,6 +47,26 @@ h1, h2, h3, h4 {
 @keyframes dot { from { transform: scale(0); } }
 @keyframes cross { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 
+/* Buttons and boxes: the hard shadow that grows on hover and flattens on press is from Uiverse.io by adamgiebl (giant-donkey-36), MIT licence, in our colours. */
+.press, .lift { --shadow: var(--color-pen); transition: transform 0.15s ease-out, box-shadow 0.15s ease-out; }
+.bg-pen.press, .bg-pen.lift, .bg-gray-200.lift { --shadow: var(--color-charcoal); }
+.bg-charcoal .lift { --shadow: #fff; }
+@media (hover: hover) {
+  .press:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 4px 4px var(--shadow); }
+  .lift:hover, .group:hover .lift { transform: translate(-4px, -4px); box-shadow: 8px 8px var(--shadow); }
+}
+.press:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: 1px 1px var(--shadow); }
+.lift:active, .group:active .lift { transform: none; box-shadow: 2px 2px var(--shadow); }
+@media (prefers-reduced-motion: reduce) { .press, .lift { transition: none; transform: none !important; } }
+
+/* The big i and t draw themselves as they scroll into view. Browsers without scroll timelines show them drawn. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .draw-scroll .mark-i::before { animation: dot linear both; animation-timeline: view(); animation-range: cover 12% cover 32%; }
+    .draw-scroll .mark-t::before { animation: cross linear both; animation-timeline: view(); animation-range: cover 18% cover 40%; }
+  }
+}
+
 :focus-visible { outline: 3px solid var(--color-pen); outline-offset: 3px; }
 .on-red .site-check button { background: var(--color-charcoal); }
 .on-red .site-check button:hover { background: #000; }

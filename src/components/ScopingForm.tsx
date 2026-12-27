@@ -92,7 +92,7 @@ export default function ScopingForm() {
         </div>
         <h3 className="mt-4 text-lg font-bold text-gray-900">Got it</h3>
         <p className="mt-2 text-sm text-gray-500">
-          We'll review your answers and come back to you within one working day with a clear scope and quote. No surprises.
+          We'll review your answers and come back to you with a clear scope and quote. No surprises.
         </p>
       </div>
     );
@@ -268,7 +268,7 @@ export default function ScopingForm() {
       {/* Step 4: Contact */}
       {step === 3 && (
         <div className="space-y-5">
-          <p className="text-sm text-gray-500">Last step. We'll come back to you within one working day.</p>
+          <p className="text-sm text-gray-500">Last step. How do we reach you?</p>
           <div>
             <label className="mb-1.5 block text-sm font-semibold text-gray-900">Your name</label>
             <input type="text" value={data.name} onChange={(e) => update("name", e.target.value)} required className={inputClass} />
@@ -306,9 +306,9 @@ export default function ScopingForm() {
           </button>
         ) : <div />}
         {step < 3 ? (
-          <button onClick={() => canProceed() && setStep(step + 1)} disabled={!canProceed()} className="rounded-control bg-charcoal px-8 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-charcoal-light disabled:opacity-40">Continue</button>
+          <button onClick={() => canProceed() && setStep(step + 1)} disabled={!canProceed()} className="press rounded-control bg-charcoal px-8 py-3 text-sm font-semibold text-white hover:bg-charcoal-light disabled:opacity-40">Continue</button>
         ) : (
-          <button onClick={handleSubmit} disabled={!canProceed() || loading} className="rounded-control bg-charcoal px-8 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-charcoal-light disabled:opacity-40">
+          <button onClick={handleSubmit} disabled={!canProceed() || loading} className="press rounded-control bg-charcoal px-8 py-3 text-sm font-semibold text-white hover:bg-charcoal-light disabled:opacity-40">
             {loading ? "Sending..." : "Get My Quote"}
           </button>
         )}

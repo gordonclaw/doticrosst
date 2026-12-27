@@ -5,7 +5,7 @@ import Breadcrumb from "../components/Breadcrumb.astro";
 
 <BaseLayout
   title="Contact doticrosst | Website Rebuild Quote"
-  description="Ask about replacing your old WordPress website. Send us a message and we reply within one working day with a fixed, no-obligation quote for your rebuild."
+  description="Ask about replacing your old WordPress website. Send us a message and we reply with a fixed, no-obligation quote for your rebuild."
 >
   <!-- Page header -->
   <section class="pt-12 pb-32">
@@ -35,8 +35,7 @@ import Breadcrumb from "../components/Breadcrumb.astro";
               <h2 class="text-xl font-bold text-charcoal">Get your free website quote</h2>
               <p class="mt-2 text-sm leading-relaxed text-gray-500">
                 Use the form on this page to tell us about your project, or email us directly.
-                We respond to every enquiry within one working day with a clear, no-obligation
-                quote. No chasing, no hard sell. Just an honest conversation about what your
+                We come back to you with a clear, no-obligation quote. No chasing, no hard sell. Just an honest conversation about what your
                 business needs and what it will cost.
               </p>
             </div>
@@ -45,10 +44,6 @@ import Breadcrumb from "../components/Breadcrumb.astro";
               <a href="mailto:hello@doticrosst.com" class="mt-2 block text-lg font-semibold text-charcoal transition-colors duration-200 hover:text-charcoal-light">
                 hello@doticrosst.com
               </a>
-            </div>
-            <div>
-              <p class="text-xs font-bold uppercase tracking-[0.2em] text-gray-400">Response time</p>
-              <p class="mt-2 text-gray-600">Usually within 24 hours</p>
             </div>
             <div>
               <p class="text-xs font-bold uppercase tracking-[0.2em] text-gray-400">No obligation</p>
@@ -136,7 +131,7 @@ import Breadcrumb from "../components/Breadcrumb.astro";
 
               <button
                 type="submit"
-                class="w-full rounded-control bg-charcoal px-6 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-charcoal-light"
+                class="press w-full rounded-control bg-charcoal px-6 py-3.5 text-sm font-semibold text-white hover:bg-charcoal-light"
               >
                 Send Message
               </button>
@@ -154,7 +149,7 @@ import Breadcrumb from "../components/Breadcrumb.astro";
         <h2 class="text-2xl font-bold text-charcoal">What happens after you contact us</h2>
         <p class="mt-4 leading-relaxed text-gray-500">
           Once you send your message or fill in our scoping form, here is what to expect.
-          We will review your enquiry and come back to you within one working day. That
+          We will review your enquiry and come back to you. That
           response will include our initial thoughts on scope, a ballpark quote if we have
           enough information, and any questions we need answered before moving forward.
         </p>
@@ -165,8 +160,7 @@ import Breadcrumb from "../components/Breadcrumb.astro";
         <p class="mt-4 leading-relaxed text-gray-500">
           After that call, you will receive a clear written quote with a fixed price. No
           hidden extras, no hourly billing that spirals. You know exactly what you are
-          getting and what it costs before any work begins. If you decide to go ahead,
-          your website is typically live within two to three weeks.
+          getting and what it costs before any work begins.
         </p>
 
       </div>
@@ -189,7 +183,7 @@ import Breadcrumb from "../components/Breadcrumb.astro";
     err.classList.add("hidden");
     try {
       await sendForm("contact", fields);
-      form.innerHTML = '<p class="text-lg font-semibold text-charcoal">Thanks, your message is with us.</p><p class="mt-2 text-sm text-gray-500">We reply within one working day.</p>';
+      form.innerHTML = '<p class="text-lg font-semibold text-charcoal">Thanks, your message is with us.</p><p class="mt-2 text-sm text-gray-500">We will reply by email.</p>';
     } catch {
       err.textContent = "Your message did not send. Please email hello@doticrosst.com instead.";
       err.classList.remove("hidden");
