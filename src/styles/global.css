@@ -41,8 +41,8 @@ h1, h2, h3, h4 {
 .mark-t::before { width: 0.6em; height: 0.165em; left: 0.181em; top: 0.31em; margin-left: -0.3em; border-radius: 0.0825em; transform: rotate(-5deg); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .draw .mark-i::before { animation: dot 0.28s 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards; }
-  .draw .mark-t::before { animation: cross 0.32s 0.75s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+  .draw .mark-i::before { animation: dot 0.6s 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards; }
+  .draw .mark-t::before { animation: cross 0.9s 1s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
 }
 @keyframes dot { from { transform: scale(0); } }
 @keyframes cross { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
@@ -57,13 +57,10 @@ h1, h2, h3, h4 {
 .lift:active, .group:active .lift { transform: none; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .press, .lift { transition: none; transform: none !important; } }
 
-/* The big i and t draw themselves as they scroll into view. Browsers without scroll timelines show them drawn. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .draw-scroll .mark-i::before { animation: dot linear both; animation-timeline: view(); animation-range: cover 12% cover 32%; }
-    .draw-scroll .mark-t::before { animation: cross linear both; animation-timeline: view(); animation-range: cover 18% cover 40%; }
-  }
-}
+/* The big i and t: index.astro adds .wait (mark hidden) then .go once the letter is well in view. No script = drawn. */
+.wait .mark-i::before, .wait .mark-t::before { visibility: hidden; }
+.go .mark-i::before { animation: dot 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards; }
+.go .mark-t::before { animation: cross 0.9s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
 
 :focus-visible { outline: 3px solid var(--color-pen); outline-offset: 3px; }
 .on-red .site-check button { background: var(--color-charcoal); }

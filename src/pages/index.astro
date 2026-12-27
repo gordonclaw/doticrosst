@@ -154,3 +154,17 @@ const faqItems = [
 
   <CTAStrip />
 </BaseLayout>
+
+<script>
+  // Draw each big letter's mark when it is in the middle of the screen: the i first, then the t.
+  const letters = document.querySelectorAll<HTMLElement>(".draw-scroll");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const seen = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting).forEach((e, n) => {
+        seen.unobserve(e.target);
+        setTimeout(() => e.target.classList.replace("wait", "go"), 300 + n * 700);
+      });
+    }, { rootMargin: "0px 0px -30% 0px", threshold: 0.9 });
+    letters.forEach((l) => { l.classList.add("wait"); seen.observe(l); });
+  }
+</script>
