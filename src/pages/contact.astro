@@ -66,47 +66,46 @@ import Breadcrumb from "../components/Breadcrumb.astro";
               <label>Don't fill this out: <input type="checkbox" name="botcheck" tabindex="-1" /></label>
             </p>
 
-            <div class="space-y-5">
-              <div>
-                <label for="name" class="mb-1.5 block text-sm font-medium text-charcoal">Name</label>
+            <div class="space-y-6">
+              <div class="field">
+                <label for="name">Name</label>
                 <input
                   type="text"
                   id="name"
                   name="name"
                   required
                   autocomplete="name"
-                  class="w-full rounded-control border border-gray-200 bg-white px-4 py-3 text-sm text-charcoal transition-all duration-200 placeholder:text-gray-400 focus:border-charcoal focus:outline-none focus:ring-2 focus:ring-charcoal/20"
+                  placeholder=" "
                 />
               </div>
 
-              <div>
-                <label for="email" class="mb-1.5 block text-sm font-medium text-charcoal">Email</label>
+              <div class="field">
+                <label for="email">Email</label>
                 <input
                   type="email"
                   id="email"
                   name="email"
                   required
                   autocomplete="email"
-                  class="w-full rounded-control border border-gray-200 bg-white px-4 py-3 text-sm text-charcoal transition-all duration-200 placeholder:text-gray-400 focus:border-charcoal focus:outline-none focus:ring-2 focus:ring-charcoal/20"
+                  placeholder=" "
                 />
               </div>
 
-              <div>
-                <label for="business" class="mb-1.5 block text-sm font-medium text-charcoal">Business name (optional)</label>
+              <div class="field">
+                <label for="business">Business name (optional)</label>
                 <input
                   type="text"
                   id="business"
                   name="business"
-                  class="w-full rounded-control border border-gray-200 bg-white px-4 py-3 text-sm text-charcoal transition-all duration-200 placeholder:text-gray-400 focus:border-charcoal focus:outline-none focus:ring-2 focus:ring-charcoal/20"
+                  placeholder=" "
                 />
               </div>
 
-              <div>
-                <label for="service" class="mb-1.5 block text-sm font-medium text-charcoal">What are you interested in?</label>
+              <div class="field">
+                <label for="service">What are you interested in?</label>
                 <select
                   id="service"
                   name="service"
-                  class="w-full rounded-control border border-gray-200 bg-white px-4 py-3 text-sm text-charcoal transition-all duration-200 focus:border-charcoal focus:outline-none focus:ring-2 focus:ring-charcoal/20"
                 >
                   <option value="">Select a service...</option>
                   <option value="wordpress-rebuild">WordPress rebuild</option>
@@ -116,14 +115,14 @@ import Breadcrumb from "../components/Breadcrumb.astro";
                 </select>
               </div>
 
-              <div>
-                <label for="message" class="mb-1.5 block text-sm font-medium text-charcoal">Tell us about your project</label>
+              <div class="field">
+                <label for="message">Tell us about your project</label>
                 <textarea
                   id="message"
                   name="message"
                   rows="5"
                   required
-                  class="w-full resize-y rounded-control border border-gray-200 bg-white px-4 py-3 text-sm text-charcoal transition-all duration-200 placeholder:text-gray-400 focus:border-charcoal focus:outline-none focus:ring-2 focus:ring-charcoal/20"
+                  placeholder=" "
                 ></textarea>
               </div>
 

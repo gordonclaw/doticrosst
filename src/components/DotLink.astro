@@ -1,0 +1,6 @@
+---
+// The red dot stretches out to become the button.
+interface Props { href: string; class?: string; }
+const { href, class: cls } = Astro.props;
+---
+<a href={href} class:list={["dot-link", cls]}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg><span><slot /></span></a>

@@ -68,8 +68,6 @@ export default function ScopingForm() {
     setLoading(false);
   };
 
-  const inputClass = "w-full rounded-control border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 transition-all duration-200 placeholder:text-gray-400 focus:border-charcoal focus:outline-none focus:ring-2 focus:ring-charcoal/20";
-
   const optionBtn = (selected: boolean) =>
     `flex-1 min-w-0 rounded-control border-2 px-3 py-3 text-center text-sm font-medium transition-all duration-200 cursor-pointer ${
       selected ? "border-charcoal bg-gray-100 text-charcoal" : "border-gray-200 bg-white text-gray-500 hover:border-gray-300"
@@ -121,10 +119,10 @@ export default function ScopingForm() {
 
       {/* Step 1: Business */}
       {step === 0 && (
-        <div className="space-y-5">
-          <div>
-            <label className="mb-1.5 block text-sm font-semibold text-gray-900">Business name</label>
-            <input type="text" value={data.business_name} onChange={(e) => update("business_name", e.target.value)} className={inputClass} />
+        <div className="space-y-6">
+          <div className="field">
+            <label htmlFor="business_name">Business name</label>
+            <input id="business_name" type="text" value={data.business_name} onChange={(e) => update("business_name", e.target.value)} placeholder=" " />
           </div>
           <div>
             <label className="mb-3 block text-sm font-semibold text-gray-900">What industry are you in?</label>
@@ -134,10 +132,10 @@ export default function ScopingForm() {
               ))}
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="mb-1.5 block text-sm font-semibold text-gray-900">Locations</label>
-              <input type="number" min="1" value={data.locations} onChange={(e) => update("locations", e.target.value)} className={inputClass} />
+          <div className="grid grid-cols-2 items-end gap-4">
+            <div className="field">
+              <label htmlFor="locations">Locations</label>
+              <input id="locations" type="number" min="1" value={data.locations} onChange={(e) => update("locations", e.target.value)} placeholder=" " />
             </div>
             <div>
               <label className="mb-3 block text-sm font-semibold text-gray-900">Years trading</label>
@@ -153,16 +151,16 @@ export default function ScopingForm() {
 
       {/* Step 2: Current setup */}
       {step === 1 && (
-        <div className="space-y-5">
+        <div className="space-y-6">
           <div>
             <label className="mb-3 block text-sm font-semibold text-gray-900">Do you have a website?</label>
             {yesNo("has_website", data.has_website)}
           </div>
           {data.has_website === "yes" && (
             <>
-              <div>
-                <label className="mb-1.5 block text-sm font-semibold text-gray-900">Website URL</label>
-                <input type="url" value={data.website_url} onChange={(e) => update("website_url", e.target.value)} placeholder="https://..." className={inputClass} />
+              <div className="field">
+                <label htmlFor="website_url">Website URL</label>
+                <input id="website_url" type="url" value={data.website_url} onChange={(e) => update("website_url", e.target.value)} placeholder="https://..." />
               </div>
               <div>
                 <label className="mb-3 block text-sm font-semibold text-gray-900">What's it built on?</label>
@@ -179,28 +177,25 @@ export default function ScopingForm() {
             {yesNo("has_google_business", data.has_google_business)}
           </div>
           {data.has_google_business === "yes" && (
-            <div>
-              <label className="mb-1.5 block text-sm font-semibold text-gray-900">Google Maps link</label>
-              <input type="text" value={data.google_maps_url} onChange={(e) => update("google_maps_url", e.target.value)} placeholder="Paste your Google Maps link" className={inputClass} />
+            <div className="field">
+              <label htmlFor="google_maps_url">Google Maps link</label>
+              <input id="google_maps_url" type="text" value={data.google_maps_url} onChange={(e) => update("google_maps_url", e.target.value)} placeholder="Paste your Google Maps link" />
             </div>
           )}
-          <div>
-            <label className="mb-1.5 block text-sm font-semibold text-gray-900">Instagram handle</label>
-            <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-gray-400">@</span>
-              <input type="text" value={data.instagram} onChange={(e) => update("instagram", e.target.value)} className={`${inputClass} pl-8`} />
-            </div>
+          <div className="field">
+            <label htmlFor="instagram">Instagram handle</label>
+            <input id="instagram" type="text" value={data.instagram} onChange={(e) => update("instagram", e.target.value)} placeholder="@yourbusiness" />
           </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-semibold text-gray-900">Facebook page</label>
-            <input type="text" value={data.facebook} onChange={(e) => update("facebook", e.target.value)} placeholder="Page name or URL" className={inputClass} />
+          <div className="field">
+            <label htmlFor="facebook">Facebook page</label>
+            <input id="facebook" type="text" value={data.facebook} onChange={(e) => update("facebook", e.target.value)} placeholder="Page name or URL" />
           </div>
         </div>
       )}
 
       {/* Step 3: What you need */}
       {step === 2 && (
-        <div className="space-y-5">
+        <div className="space-y-6">
           <div>
             <label className="mb-3 block text-sm font-semibold text-gray-900">What do you need?</label>
             <div className="grid grid-cols-2 gap-3">
@@ -258,29 +253,29 @@ export default function ScopingForm() {
               ))}
             </div>
           </div>
-          <div>
-            <label className="mb-1.5 block text-sm font-semibold text-gray-900">Anything else we should know?</label>
-            <textarea value={data.anything_else} onChange={(e) => update("anything_else", e.target.value)} rows={3} placeholder="Specific features, design preferences, examples of sites you like..." className={`${inputClass} resize-y`} />
+          <div className="field">
+            <label htmlFor="anything_else">Anything else we should know?</label>
+            <textarea id="anything_else" value={data.anything_else} onChange={(e) => update("anything_else", e.target.value)} rows={3} placeholder="Specific features, design preferences, examples of sites you like..." />
           </div>
         </div>
       )}
 
       {/* Step 4: Contact */}
       {step === 3 && (
-        <div className="space-y-5">
+        <div className="space-y-6">
           <p className="text-sm text-gray-500">Last step. How do we reach you?</p>
-          <div>
-            <label className="mb-1.5 block text-sm font-semibold text-gray-900">Your name</label>
-            <input type="text" value={data.name} onChange={(e) => update("name", e.target.value)} required className={inputClass} />
+          <div className="field">
+            <label htmlFor="name">Your name</label>
+            <input id="name" type="text" value={data.name} onChange={(e) => update("name", e.target.value)} required placeholder=" " />
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="mb-1.5 block text-sm font-semibold text-gray-900">Email</label>
-              <input type="email" value={data.email} onChange={(e) => update("email", e.target.value)} required className={inputClass} />
+            <div className="field">
+              <label htmlFor="email">Email</label>
+              <input id="email" type="email" value={data.email} onChange={(e) => update("email", e.target.value)} required placeholder=" " />
             </div>
-            <div>
-              <label className="mb-1.5 block text-sm font-semibold text-gray-900">Phone (optional)</label>
-              <input type="tel" value={data.phone} onChange={(e) => update("phone", e.target.value)} className={inputClass} />
+            <div className="field">
+              <label htmlFor="phone">Phone (optional)</label>
+              <input id="phone" type="tel" value={data.phone} onChange={(e) => update("phone", e.target.value)} placeholder=" " />
             </div>
           </div>
           <div className="rounded-control border border-gray-200 bg-gray-50 p-4">
