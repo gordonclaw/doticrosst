@@ -5,6 +5,7 @@ import CornerArrow from "../components/CornerArrow.astro";
 import DotLink from "../components/DotLink.astro";
 import CTAStrip from "../components/CTAStrip.astro";
 import FAQ from "../components/FAQ.astro";
+import Prices from "../components/Prices.astro";
 import Marked from "../components/Marked.astro";
 import SiteCheck from "../components/SiteCheck.astro";
 import hairbydom from "../assets/hairbydom.webp";
@@ -33,7 +34,7 @@ const steps = [
 ];
 
 const faqItems = [
-  { question: "What does it cost?", answer: "It depends on how big your site is, which is why we look at it first. You get an estimate, and nothing starts until you have agreed a price. There is one setup fee, then a monthly plan." },
+  { question: "What does it cost?", answer: "One shop is £295 to set up, then £9 a month for each person who takes bookings. Each extra shop adds £95 to the setup. Google Maps and a contact form are included. Nothing starts until you have agreed the price." },
   { question: "Will I lose my Google rankings?", answer: "Not if the move is done properly. We list every page address on your old site and point each one at its new page, so old links and search results still land in the right place." },
   { question: "Can you move my content across?", answer: "Yes. We bring over your pages, text and images, and tidy them up on the way. If something is out of date, we will ask you before we change it." },
   { question: "What happens to my email?", answer: "Nothing. We only replace the website. Your email stays exactly where it is." },
@@ -122,6 +123,8 @@ const faqItems = [
       </ol>
     </div>
   </section>
+
+  <Prices />
 
   <section class="bg-charcoal py-20 text-white sm:py-28">
     <div class="on-red mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.4fr] lg:px-8">
