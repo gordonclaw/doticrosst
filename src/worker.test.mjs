@@ -19,10 +19,16 @@ test("site-check saves a clean address and refuses a bad one", async () => {
   const send = (fields) => worker.fetch(new Request("https://doticrosst.com/api/enquiry", { method: "POST", body: JSON.stringify({ form: "site-check", fields }) }), { DB, LEADS }, ctx);
   assert.equal((await send({ website_url: "mysite.co.uk", email: "a@b.com" })).status, 200);
   assert.equal(JSON.parse(saved[0][3]).website_url, "https://mysite.co.uk/");
-  assert.equal((await send({ website_url: "nope", email: "a@b.com" })).status, 400);
+  assert.equal((await send({ business: " ", email: "a@b.com" })).status, 400);
   assert.equal((await send({ website_url: "mysite.co.uk", email: "nope" })).status, 400);
   assert.equal(saved.length, 2); // the enquiry, and its lead in the CRM
   assert.equal(mails.length, 1);
   assert.equal(mails[0].subject, "New lead: mysite.co.uk");
   assert.equal(mails[0].replyTo, "a@b.com");
+  assert.equal((await send({ business: "www.mysite.co.uk", email: "a@b.com" })).status, 200);
+  assert.equal(JSON.parse(saved[2][3]).website_url, "https://www.mysite.co.uk/");
+  assert.equal((await send({ business: "St. Mary's Coffee, Leeds", email: "a@b.com" })).status, 200);
+  assert.equal(JSON.parse(saved[4][3]).business_name, "St. Mary's Coffee, Leeds");
+  assert.equal(JSON.parse(saved[4][3]).website_url, undefined);
+  assert.equal(mails[2].subject, "New lead: St. Mary's Coffee, Leeds");
 });

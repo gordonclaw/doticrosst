@@ -13,7 +13,7 @@ async function notify(env, form, clean) {
       from: { email: "leads@notify.doticrosst.com", name: "doticrosst website" },
       to: "hello@doticrosst.com",
       replyTo: clean.email,
-      subject: form === "site-check" ? `New lead: ${new URL(clean.website_url).hostname}` : `New enquiry (${form})`,
+      subject: form === "site-check" ? `New lead: ${clean.website_url ? new URL(clean.website_url).hostname : clean.business_name.replace(/\s+/g, " ").slice(0, 100)}` : `New enquiry (${form})`,
       text: lines.join("\n"),
     });
   } catch (e) { console.error("lead email failed", e?.code, e?.message); }
@@ -29,8 +29,12 @@ async function enquiry(req, env, ctx) {
   const clean = Object.fromEntries(Object.entries(f).filter(([k, v]) => typeof v === "string" && k.length < 40).map(([k, v]) => [k, v.slice(0, 4000)]));
   if (!clean.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean.email)) return new Response("Email needed", { status: 400 });
   if (body.form === "site-check") {
-    clean.website_url = siteAddress(clean.website_url);
-    if (!clean.website_url) return new Response("Website address needed", { status: 400 });
+    // One box takes either a website or a business name. Pages opened before 1 Jan 2027 still send website_url.
+    const said = (clean.business ?? clean.website_url ?? "").trim(), site = siteAddress(said);
+    delete clean.business; delete clean.website_url;
+    if (site) clean.website_url = site;
+    else if (said.length > 1) clean.business_name = said;
+    else return new Response("Business name or website needed", { status: 400 });
   }
   await env.DB.prepare("insert into enquiries (form, name, email, fields) values (?, ?, ?, ?)")
     .bind(body.form, clean.name ?? null, clean.email, JSON.stringify(clean)).run();

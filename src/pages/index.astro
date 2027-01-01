@@ -5,7 +5,7 @@ import CornerArrow from "../components/CornerArrow.astro";
 import DotLink from "../components/DotLink.astro";
 import CTAStrip from "../components/CTAStrip.astro";
 import FAQ from "../components/FAQ.astro";
-import Prices from "../components/Prices.astro";
+import Included from "../components/Included.astro";
 import Marked from "../components/Marked.astro";
 import SiteCheck from "../components/SiteCheck.astro";
 import hairbydom from "../assets/hairbydom.webp";
@@ -27,14 +27,14 @@ const services = [
 const is = ["Reads properly on a phone", "Opening hours and prices up to date", "Phone number and address easy to find", "Photos that load quickly", "A contact form that reaches you"];
 const ts = ["Every old address sent to its new page", "Titles and descriptions Google can use", "No plugins waiting to be updated", "No login page to attack", "Your email left exactly as it is"];
 const steps = [
-  ["You send the address", "That and an email is all we need."],
-  ["We go through it", "Every page, on a phone and a computer."],
-  ["You get an estimate", "What needs doing and what it costs, in plain English."],
-  ["We rebuild it", "You check every page before it goes live."],
+  ["You tell us who you are", "Your business name or website, and an email."],
+  ["We make a picture", "Your new home page, on a phone and a computer."],
+  ["You get a fixed price", "If you like it, we ask a few simple questions first."],
+  ["We build it", "You check every page before it goes live."],
 ];
 
 const faqItems = [
-  { question: "What does it cost?", answer: "One shop is £295 to set up, then £9 a month for each person who takes bookings. Each extra shop adds £95 to the setup. Google Maps and a contact form are included. Nothing starts until you have agreed the price." },
+  { question: "What does it cost?", answer: "It depends on what you need, so we ask first. A one-page site for a coffee shop is a smaller job than a shop that sells online. You see a picture of your new home page before you pay anything, then you get one fixed price. Nothing starts until you agree it." },
   { question: "Will I lose my Google rankings?", answer: "Not if the move is done properly. We list every page address on your old site and point each one at its new page, so old links and search results still land in the right place." },
   { question: "Can you move my content across?", answer: "Yes. We bring over your pages, text and images, and tidy them up on the way. If something is out of date, we will ask you before we change it." },
   { question: "What happens to my email?", answer: "Nothing. We only replace the website. Your email stays exactly where it is." },
@@ -43,8 +43,8 @@ const faqItems = [
 ---
 
 <BaseLayout
-  title="Website Rebuilds for Small Businesses | doticrosst"
-  description="Got a tired old website? Send us the address. We go through it, dot the i's, cross the t's and send you a cost estimate to rebuild it."
+  title="New Websites for Small Businesses | doticrosst"
+  description="Old WordPress or Wix website, or none at all? Tell us your business name and we send you a picture of your new home page before you pay anything."
 >
   <section class="pb-14 pt-12 sm:pt-16">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -52,7 +52,7 @@ const faqItems = [
         We dot the <Marked letter="i" />'s<br /> and cross the <Marked letter="t" />'s
       </h1>
       <p class="mb-8 mt-6 max-w-3xl text-xl leading-snug text-charcoal sm:text-2xl">
-        Website rebuilds for small businesses. Send us your tired old site and we'll tell you what a proper one would cost.
+        See your new website before you pay anything. Old WordPress or Wix site, or no site at all, tell us who you are and we'll show you what yours could look like.
       </p>
       <SiteCheck id="hero" />
     </div>
@@ -124,7 +124,7 @@ const faqItems = [
     </div>
   </section>
 
-  <Prices />
+  <Included />
 
   <section class="bg-charcoal py-20 text-white sm:py-28">
     <div class="on-red mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.4fr] lg:px-8">

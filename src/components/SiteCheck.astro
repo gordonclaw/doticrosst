@@ -1,32 +1,31 @@
 ---
-// "Send us your site": the address and an email, saved to D1 by /api/enquiry as form "site-check".
+// "See yours first": a business name or a website, and an email. Saved to D1 by /api/enquiry as form "site-check".
 interface Props { id: string; }
 const { id } = Astro.props;
 ---
 <form class="site-check" data-site-check novalidate>
   <div class="grid rounded-box border-2 border-charcoal bg-white text-charcoal md:grid-cols-[1.2fr_1fr_auto]">
     <div class="border-b-2 border-charcoal px-5 py-3 md:border-b-0 md:border-r-2">
-      <label for={`${id}-url`} class="block text-sm font-semibold">Your website address</label>
-      <input id={`${id}-url`} name="website_url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="300" required placeholder="yourbusiness.co.uk" aria-describedby={`${id}-msg`} class="w-full bg-transparent py-1 text-lg placeholder:text-gray-500" />
+      <label for={`${id}-business`} class="block text-sm font-semibold">Business name and town, or your website</label>
+      <input id={`${id}-business`} name="business" type="text" autocomplete="organization" maxlength="300" required placeholder="Corner Coffee, Leeds" aria-describedby={`${id}-msg`} class="w-full bg-transparent py-1 text-lg placeholder:text-gray-500" />
     </div>
     <div class="border-b-2 border-charcoal px-5 py-3 md:border-b-0">
-      <label for={`${id}-email`} class="block text-sm font-semibold">Email for the estimate</label>
+      <label for={`${id}-email`} class="block text-sm font-semibold">Your email</label>
       <input id={`${id}-email`} name="email" type="email" autocomplete="email" maxlength="200" required placeholder="you@yourbusiness.co.uk" aria-describedby={`${id}-msg`} class="w-full bg-transparent py-1 text-lg placeholder:text-gray-500" />
     </div>
-    <button type="submit" class="rounded-b-[calc(var(--radius-box)-2px)] bg-pen px-8 py-5 text-lg font-bold text-white transition-colors duration-150 hover:bg-pen-dark disabled:opacity-60 md:rounded-bl-none md:rounded-tr-[calc(var(--radius-box)-2px)]">Get my estimate</button>
+    <button type="submit" class="rounded-b-[calc(var(--radius-box)-2px)] bg-pen px-8 py-5 text-lg font-bold text-white transition-colors duration-150 hover:bg-pen-dark disabled:opacity-60 md:rounded-bl-none md:rounded-tr-[calc(var(--radius-box)-2px)]">Show me mine</button>
   </div>
   <input type="text" name="botcheck" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-  <p id={`${id}-msg`} data-msg role="status" class="mt-3 min-h-6 text-base">Free, no obligation. WordPress, Wix, Squarespace or anything else.</p>
+  <p id={`${id}-msg`} data-msg role="status" class="mt-3 min-h-6 text-base">Free, with no obligation. No website yet? That is fine too.</p>
 </form>
 
 <script>
   import { sendForm } from "../lib/forms";
-  import { siteAddress } from "../lib/siteAddress.js";
 
   document.querySelectorAll<HTMLFormElement>("[data-site-check]").forEach((form) => {
     const msg = form.querySelector<HTMLElement>("[data-msg]")!;
     const button = form.querySelector("button")!;
-    const url = form.elements.namedItem("website_url") as HTMLInputElement;
+    const box = form.elements.namedItem("business") as HTMLInputElement;
     const email = form.elements.namedItem("email") as HTMLInputElement;
     const bot = form.elements.namedItem("botcheck") as HTMLInputElement;
 
@@ -39,19 +38,19 @@ const { id } = Astro.props;
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      url.removeAttribute("aria-invalid");
+      box.removeAttribute("aria-invalid");
       email.removeAttribute("aria-invalid");
-      const site = siteAddress(url.value);
-      if (!site) return refuse(url, "That doesn't look like a website address. Try yourbusiness.co.uk");
-      if (!email.value.trim() || !email.checkValidity()) return refuse(email, "We need an email address to send the estimate to.");
+      const business = box.value.trim();
+      if (business.length < 2) return refuse(box, "Tell us your business name and town, or your website address.");
+      if (!email.value.trim() || !email.checkValidity()) return refuse(email, "We need an email address to send it to.");
       button.disabled = true;
       msg.textContent = "Sending...";
       try {
-        await sendForm("site-check", { website_url: site, email: email.value.trim(), botcheck: bot.value });
+        await sendForm("site-check", { business, email: email.value.trim(), botcheck: bot.value });
         const done = document.createElement("p");
         done.className = "rounded-box border-2 border-charcoal bg-white px-6 py-6 text-xl font-semibold text-charcoal";
         done.tabIndex = -1;
-        done.textContent = `Got it. We'll go through ${new URL(site).hostname} and send your estimate to ${email.value.trim()}.`;
+        done.textContent = `Got it. We'll make a picture of your new home page and send it to ${email.value.trim()}.`;
         form.replaceWith(done);
         done.focus();
       } catch {

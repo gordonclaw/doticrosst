@@ -33,7 +33,6 @@ export default function ScopingForm() {
     needs_gallery: "",
     needs_blog: "",
     needs_seo: "",
-    budget_range: "",
     timeline: "",
     anything_else: "",
 
@@ -50,7 +49,7 @@ export default function ScopingForm() {
   const canProceed = () => {
     if (step === 0) return data.business_name !== "" && data.industry !== "";
     if (step === 1) return data.has_website !== "";
-    if (step === 2) return data.project_type !== "" && data.budget_range !== "";
+    if (step === 2) return data.project_type !== "";
     if (step === 3) return data.name !== "" && data.email !== "";
     return true;
   };
@@ -235,14 +234,6 @@ export default function ScopingForm() {
             <div>
               <label className="mb-3 block text-sm font-semibold text-gray-900">Need SEO work?</label>
               {yesNo("needs_seo", data.needs_seo)}
-            </div>
-          </div>
-          <div>
-            <label className="mb-3 block text-sm font-semibold text-gray-900">Budget range</label>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {["Under £500", "£500-£1k", "£1k-£2k", "£2k+"].map((opt) => (
-                <button key={opt} type="button" onClick={() => update("budget_range", opt)} className={optionBtn(data.budget_range === opt)}>{opt}</button>
-              ))}
             </div>
           </div>
           <div>

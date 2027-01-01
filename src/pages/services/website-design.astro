@@ -6,7 +6,7 @@ import CTAStrip from "../../components/CTAStrip.astro";
 
 const included = [
   ["Your content moved across", "Every page, its text and its images, tidied on the way. Anything out of date, we ask you about first."],
-  ["Every old address redirected", "We list the addresses on your WordPress site and point each one at its new page, so links and Google results keep working."],
+  ["Every old address redirected", "We list every page address on your old site and point each one at its new page, so links and Google results keep working."],
   ["Mobile-first design", "Built for the phone first, then the desktop."],
   ["Local SEO", "Page titles, descriptions, headings and structured data set up for the searches your customers make, and your Google Business Profile linked."],
   ["Contact form", "Enquiries saved straight away, with spam protection. No form plugin to keep updated."],
@@ -17,21 +17,24 @@ const included = [
 const faqItems = [
   { question: "Will I lose my Google rankings?", answer: "Not if the move is done properly. Every old address is redirected to its new page, so search results and links still work." },
   { question: "Do I need to write new content?", answer: "No. We move what you have and tidy it. If you want new text or photos, send them and we put them in." },
-  { question: "What about my WordPress hosting and plugins?", answer: "Once the new site is live you can cancel the WordPress hosting and any theme or plugin licences. We tell you what can go." },
-  { question: "What does it cost?", answer: "One shop is £295 to set up, then £9 a month for each person who takes bookings. Each extra shop adds £95 to the setup. Google Maps and a contact form are included. Nothing starts until you have agreed the price." },
+  { question: "What about what I pay now?", answer: "Once the new site is live you can cancel the old one: your Wix, Squarespace or Shopify plan, or your WordPress hosting and plugins. We tell you what can go, and what to keep, like your domain and your email." },
+  { question: "What does it cost?", answer: "It depends on what you need, so we ask first. A one-page site for a cafe is a smaller job than a shop that sells online. You see a picture of your new home page before you pay anything, then you get one fixed price. Nothing starts until you agree it." },
 ];
 ---
 
 <BaseLayout
-  title="WordPress Website Rebuild | doticrosst"
-  description="We rebuild old WordPress websites as fast, simple sites: content moved, every old address redirected, local SEO set up and free hosting. Fixed quote."
+  title="WordPress, Wix and Squarespace Rebuilds | doticrosst"
+  description="We rebuild old WordPress, Wix, Squarespace and Shopify websites as fast, simple sites. Content moved, old addresses redirected and Google set up."
 >
   <section class="pt-12 pb-24">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Services", href: "/services/" }, { label: "WordPress rebuild" }]} />
-      <h1 class="mt-10 max-w-3xl text-4xl font-bold leading-tight text-charcoal sm:text-5xl lg:text-6xl">WordPress website rebuild</h1>
+      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Services", href: "/services/" }, { label: "Website rebuild" }]} />
+      <h1 class="mt-10 max-w-3xl text-4xl font-bold leading-tight text-charcoal sm:text-5xl lg:text-6xl">
+        <span class="sr-only">WordPress, Squarespace, Wix and Shopify website rebuild</span>
+        <span aria-hidden="true"><span id="builder" class="block text-pen">WordPress</span>website rebuild</span>
+      </h1>
       <p class="mt-8 max-w-2xl text-xl leading-relaxed text-gray-600">
-        We take your old WordPress site and rebuild it as a fast, simple website with nothing to update. Your content, your domain and your Google rankings come with it.
+        We take your tired old site, whatever it was made with, and rebuild it as a fast, simple website with nothing for you to update. Your content, your domain and your Google rankings come with it.
       </p>
     </div>
   </section>
@@ -71,4 +74,19 @@ const faqItems = [
   <CTAStrip />
 </BaseLayout>
 
-<script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Service","name":"WordPress website rebuild","serviceType":"Website design","description":"Old WordPress websites rebuilt as fast, simple sites with content moved, old addresses redirected and local SEO set up.","url":"https://doticrosst.com/services/website-design/","areaServed":"GB","provider":{"@type":"Organization","name":"doticrosst","url":"https://doticrosst.com"}})} />
+<script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Service","name":"Website rebuild","serviceType":"Website design","description":"Old WordPress, Wix, Squarespace and Shopify websites rebuilt as fast, simple sites with content moved, old addresses redirected and local SEO set up.","url":"https://doticrosst.com/services/website-design/","areaServed":"GB","provider":{"@type":"Organization","name":"doticrosst","url":"https://doticrosst.com"}})} />
+
+<script>
+  // The old site's maker changes in the heading. It stays still for anyone who asks for less motion.
+  const names = ["WordPress", "Squarespace", "Wix", "Shopify", "GoDaddy", "Weebly"];
+  const word = document.getElementById("builder");
+  if (word && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let n = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      n = (n + 1) % names.length;
+      word.textContent = names[n];
+      word.animate([{ opacity: 0, transform: "translateY(0.25em)" }, { opacity: 1, transform: "none" }], { duration: 250, easing: "ease-out" });
+    }, 2000);
+  }
+</script>
