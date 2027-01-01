@@ -24,7 +24,7 @@ const label = "block text-sm font-semibold text-charcoal";
         <a href="/crm/" class="text-2xl"><Wordmark /></a>
         <div id="tools" class="flex gap-2" hidden>
           <button id="export" class="hidden rounded-lg border border-gray-500 px-4 py-2 font-semibold hover:bg-gray-100 sm:block">Download list</button>
-          <button id="add" class="rounded-lg bg-charcoal px-4 py-2 font-semibold text-white hover:bg-pen">Add business</button>
+          <button id="add" class="rounded-lg bg-charcoal px-4 py-2 font-semibold text-white hover:bg-pen hover:text-charcoal">Add business</button>
           <button id="logout" class="px-2 py-2 font-semibold underline underline-offset-4">Sign out</button>
         </div>
       </div>
@@ -34,7 +34,7 @@ const label = "block text-sm font-semibold text-charcoal";
       <h1 class="text-4xl font-bold">Sign in</h1>
       <label for="password" class={`${label} mt-8`}>Password</label>
       <input id="password" type="password" autocomplete="current-password" required class={field} />
-      <button class="mt-4 w-full rounded-lg bg-pen px-6 py-3.5 text-lg font-bold text-white hover:bg-pen-dark">Open the CRM</button>
+      <button class="mt-4 w-full rounded-lg bg-pen px-6 py-3.5 text-lg font-bold text-charcoal hover:bg-pen-dark">Open the CRM</button>
       <p id="login-msg" role="alert" class="mt-4 font-semibold"></p>
     </form>
 
@@ -65,7 +65,7 @@ const label = "block text-sm font-semibold text-charcoal";
       <form id="edit" novalidate>
         <div class="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-gray-300 bg-white px-5 py-4">
           <h2 id="drawer-title" class="min-w-0 text-2xl font-bold [overflow-wrap:anywhere]"></h2>
-          <button type="button" id="close" class="shrink-0 font-semibold underline underline-offset-4 rounded-lg lg:bg-pen lg:px-5 lg:py-2 lg:text-white lg:no-underline lg:hover:bg-pen-dark">Save and close</button>
+          <button type="button" id="close" class="shrink-0 font-semibold underline underline-offset-4 rounded-lg lg:bg-pen lg:px-5 lg:py-2 lg:text-charcoal lg:no-underline lg:hover:bg-pen-dark">Save and close</button>
         </div>
         <div class="grid gap-4 px-5 py-5 sm:grid-cols-2 lg:grid-cols-4">
           <p id="facts" class="text-base sm:col-span-2"></p>
@@ -73,7 +73,7 @@ const label = "block text-sm font-semibold text-charcoal";
             <legend class={label}>Stage</legend>
             <div class="mt-1 grid grid-cols-2 gap-1.5 sm:grid-cols-4 xl:grid-cols-7">
               {["New", "WIP", "Contacted", "Estimate sent", "Won", "Lost", "Closed"].map((s) => (
-                <label class="flex h-12 cursor-pointer items-center rounded-lg justify-center px-1 text-center leading-tight border border-gray-500 text-sm font-semibold xl:text-[0.8125rem] has-checked:bg-charcoal has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-pen"><input type="radio" name="stage" value={s} class="sr-only" />{s}</label>
+                <label class="flex h-12 cursor-pointer items-center rounded-lg justify-center px-1 text-center leading-tight border border-gray-500 text-sm font-semibold xl:text-[0.8125rem] has-checked:bg-charcoal has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-charcoal"><input type="radio" name="stage" value={s} class="sr-only" />{s}</label>
               ))}
             </div>
           </fieldset>
@@ -105,8 +105,8 @@ const label = "block text-sm font-semibold text-charcoal";
           <div id="history-box" class="sm:col-span-2 lg:col-start-3 lg:row-start-3"><h3 class={label}>History</h3><ol id="history" tabindex="0" aria-label="History" class="mt-1 rounded-lg border border-gray-300 px-3 lg:h-[max(6.5rem,calc(100dvh-44rem))] lg:overflow-y-auto"></ol></div>
         </div>
         <div class="sticky bottom-0 border-t border-gray-300 bg-white px-5 py-4 lg:border-0 lg:py-0">
-          <p id="edit-msg" role="alert" class="mb-2 font-semibold text-pen empty:hidden lg:py-3"></p>
-          <button id="save" class="w-full rounded-lg lg:hidden bg-pen px-6 py-3.5 text-lg font-bold text-white hover:bg-pen-dark">Save and close</button>
+          <p id="edit-msg" role="alert" class="mb-2 font-semibold text-alert empty:hidden lg:py-3"></p>
+          <button id="save" class="w-full rounded-lg lg:hidden bg-pen px-6 py-3.5 text-lg font-bold text-charcoal hover:bg-pen-dark">Save and close</button>
           <button type="button" id="discard" class="mt-3 w-full lg:mb-4 font-semibold underline underline-offset-4" hidden>Close without adding</button>
         </div>
       </form>
@@ -148,7 +148,7 @@ const label = "block text-sm font-semibold text-charcoal";
       }
       async function load() { leads = await api("GET", "/leads"); leads.sort((a, b) => gap(b) - gap(a)); show(true); draw(); }
 
-      const siteLink = (href: string, text: string) => { const a = el("a", "text-base font-semibold underline underline-offset-4 [overflow-wrap:anywhere] hover:text-pen", text) as HTMLAnchorElement; a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
+      const siteLink = (href: string, text: string) => { const a = el("a", "text-base font-semibold underline underline-offset-4 [overflow-wrap:anywhere] hover:underline", text) as HTMLAnchorElement; a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
       async function move(l: Lead, stage: string, by = "") {
         if (l.stage === stage) return;
         const body = { stage, ...(stage === "Contacted" && !l.contacted_on ? { contacted_on: today() } : {}), ...(by ? { contacted_by: by } : {}) };
@@ -205,7 +205,7 @@ const label = "block text-sm font-semibold text-charcoal";
             li.append(el("span", `block text-base ${l.legal === "Limited company" ? "font-bold" : "text-gray-700"}`, mail(l)));
             const f = fees(l.price, l.monthly); if (f) li.append(el("span", "block text-lg font-bold", f));
             if (l.contacted_on) li.append(el("span", "block text-base text-gray-700", contacted(l)));
-            if (l.follow_up) li.append(el("span", `block text-base ${due(l) ? "font-bold text-pen" : "text-gray-700"}`, "Follow up " + day(l.follow_up)));
+            if (l.follow_up) li.append(el("span", `block text-base ${due(l) ? "font-bold text-alert" : "text-gray-700"}`, "Follow up " + day(l.follow_up)));
             if (NEXT[l.stage]) { const b = nextButton(l); b.classList.add("mt-2"); li.append(b); }
             return li;
           }));
@@ -219,7 +219,7 @@ const label = "block text-sm font-semibold text-charcoal";
       }
 
       function scoreTag(l: Lead) {
-        const t = el("span", `text-lg font-bold tabular-nums ${l.score != null && l.score <= 3 ? "text-pen" : ""}`, l.score != null ? String(l.score) : "?");
+        const t = el("span", `text-lg font-bold tabular-nums ${l.score != null && l.score <= 3 ? "text-alert" : ""}`, l.score != null ? String(l.score) : "?");
         t.title = l.score != null ? "Website score: 0 not working, 1 poor or old, 10 current" : "Website not scored";
         if (l.score != null) t.append(el("span", "text-sm font-normal text-gray-700", "/10"));
         const p = presence(l), both = el("div", "shrink-0 text-right leading-tight"), row = (name: string, e: HTMLElement) => { const r = el("div", "whitespace-nowrap"); r.append(el("span", "mr-1.5 text-sm text-gray-700", name), e); return r; };
@@ -264,7 +264,7 @@ const label = "block text-sm font-semibold text-charcoal";
           else if (["New", "WIP"].includes(l.stage)) e.append(nextButton(l));
           if (q) e.append(el("span", "block text-base text-gray-700", l.stage));
           const f = fees(l.price, l.monthly); if (f) e.append(el("span", "block text-lg font-bold", f));
-          if (l.follow_up) e.append(el("span", `block text-base ${due(l) ? "font-bold text-pen" : "text-gray-700"}`, "Follow up " + day(l.follow_up)));
+          if (l.follow_up) e.append(el("span", `block text-base ${due(l) ? "font-bold text-alert" : "text-gray-700"}`, "Follow up " + day(l.follow_up)));
           li.append(scoreTag(l), a, c, d, e); return li;
         }));
         if (!rows.length) $("list").append(el("li", "py-10 text-lg", "Nothing here."));
@@ -307,7 +307,7 @@ const label = "block text-sm font-semibold text-charcoal";
           for (const p of g.places) {
             const shut = p.status === "CLOSED_PERMANENTLY" ? "Closed for good" : p.status === "CLOSED_TEMPORARILY" ? "Closed for now" : "";
             const box = el("div", "mt-1"); box.append(p.link ? siteLink(p.link, p.name) : el("span", "font-semibold", p.name));
-            if (shut) box.append(el("p", "font-bold text-pen", shut));
+            if (shut) box.append(el("p", "font-bold text-alert", shut));
             box.append(el("p", "", p.rating ? `${p.rating} from ${p.reviews.toLocaleString("en-GB")} reviews` : "No reviews"), el("p", "text-gray-700", [p.phone, p.address].filter(Boolean).join(", ")));
             out.push(box);
           }

@@ -59,7 +59,7 @@ const faqItems = [
   </section>
 
   <section id="work" class="scroll-mt-16 bg-charcoal py-20 text-white">
-    <div class="on-red mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="on-dark mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <h2 class="text-4xl font-bold leading-[1.05] sm:text-5xl">Sites we've built</h2>
       <ul class="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2">
         {work.map((w) => (
@@ -83,11 +83,11 @@ const faqItems = [
       <h2 class="text-4xl font-bold text-charcoal sm:text-5xl">What we do for you</h2>
       <ul class="mt-10 grid auto-rows-fr gap-6 lg:grid-cols-3">
         {services.map((s) => (
-          <li class="on-red dot-box lift flex flex-col rounded-box p-7 pt-28">
+          <li class="dot-box lift flex flex-col rounded-box p-7 pt-28">
             <h3 class="text-3xl font-bold">{s.title}</h3>
             <p class="mt-4 text-lg leading-snug">{s.text}</p>
             <ul class="mb-8 mt-6 flex flex-wrap gap-2">
-              {s.tags.map((t) => <li class="rounded-control border border-white px-3 py-1 text-base">{t}</li>)}
+              {s.tags.map((t) => <li class="rounded-control border border-current px-3 py-1 text-base">{t}</li>)}
             </ul>
             <a href={s.href} class="mt-auto self-start text-lg font-bold underline decoration-2 underline-offset-4 after:absolute after:inset-0 after:rounded-box">{s.more}</a>
           </li>
@@ -103,7 +103,7 @@ const faqItems = [
           <p class:list={["draw-scroll text-[13rem] font-bold leading-none text-charcoal", letter === "t" && "pl-8"]} aria-hidden="true"><Marked letter={letter} /></p>
           <h2 class="mt-4 text-4xl font-bold text-charcoal"><span class="sr-only">{title}: </span>{sub}</h2>
           <ul class="mt-6 border-t-2 border-charcoal">
-            {items.map((x) => <li class="border-b border-gray-300 py-4 text-lg text-charcoal">{x}</li>)}
+            {items.map((x) => <li class="border-b border-charcoal/20 py-4 text-lg text-charcoal">{x}</li>)}
           </ul>
         </div>
       ))}
@@ -127,7 +127,7 @@ const faqItems = [
   <Included />
 
   <section class="bg-charcoal py-20 text-white sm:py-28">
-    <div class="on-red mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.4fr] lg:px-8">
+    <div class="on-dark mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.4fr] lg:px-8">
       <h2 class="self-start text-5xl font-bold sm:text-7xl">Meet Craig</h2>
       <div>
         <p class="text-xl leading-relaxed">I'm not a website designer. I ran my own estate agency, needed a website and taught myself to build it. Six months after opening, we won Gold.</p>

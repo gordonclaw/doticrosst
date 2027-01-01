@@ -59,6 +59,7 @@ const orgSchema = {
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
 
+    <meta name="theme-color" content="#f3f7ee" />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
@@ -80,7 +81,7 @@ const orgSchema = {
       gtag('config', 'G-71CFMFEQYE');
     </script>
   </head>
-  <body class="bg-white text-gray-800 font-sans">
+  <body class="bg-warm text-gray-800 font-sans">
     <Header />
     <main>
       <slot />

@@ -11,18 +11,18 @@ const asks = [
 ];
 ---
 
-<section id="included" class="scroll-mt-16 border-t-2 border-charcoal py-20 sm:py-28">
+<section id="included" class="scroll-mt-16 bg-blush py-20 sm:py-28">
   <div class="mx-auto grid max-w-6xl gap-16 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
     <div>
       <h2 class="text-4xl font-bold text-charcoal sm:text-5xl">What you always get</h2>
       <ul class="mt-8 border-t-2 border-charcoal">
-        {included.map((x) => <li class="border-b border-gray-300 py-4 text-lg text-charcoal">{x}</li>)}
+        {included.map((x) => <li class="border-b border-charcoal/30 py-4 text-lg text-charcoal">{x}</li>)}
       </ul>
     </div>
     <div>
       <h2 class="text-4xl font-bold text-charcoal sm:text-5xl">What we ask you</h2>
       <dl class="mt-8 border-t-2 border-charcoal">
-        {asks.map(([q, a]) => <div class="border-b border-gray-300 py-4"><dt class="text-lg font-bold text-charcoal">{q}</dt><dd class="text-lg text-gray-700">{a}</dd></div>)}
+        {asks.map(([q, a]) => <div class="border-b border-charcoal/30 py-4"><dt class="text-lg font-bold text-charcoal">{q}</dt><dd class="text-lg text-charcoal">{a}</dd></div>)}
       </dl>
       <p class="mt-6 text-xl leading-snug text-charcoal">Not sure? Say so and we find out for you. Then you get one fixed price, and nothing starts until you agree it.</p>
     </div>

@@ -69,7 +69,7 @@ export default function ScopingForm() {
 
   const optionBtn = (selected: boolean) =>
     `flex-1 min-w-0 rounded-control border-2 px-3 py-3 text-center text-sm font-medium transition-all duration-200 cursor-pointer ${
-      selected ? "border-charcoal bg-gray-100 text-charcoal" : "border-gray-200 bg-white text-gray-500 hover:border-gray-300"
+      selected ? "border-charcoal bg-gray-100 text-charcoal" : "border-charcoal/15 bg-white text-gray-600 hover:border-charcoal/20"
     }`;
 
   const yesNo = (field: string, value: string) => (
@@ -88,7 +88,7 @@ export default function ScopingForm() {
           </svg>
         </div>
         <h3 className="mt-4 text-lg font-bold text-gray-900">Got it</h3>
-        <p className="mt-2 text-sm text-gray-500">
+        <p className="mt-2 text-sm text-gray-600">
           We'll review your answers and come back to you with a clear scope and quote. No surprises.
         </p>
       </div>
@@ -102,12 +102,12 @@ export default function ScopingForm() {
         <div className="flex items-center justify-between">
           {STEPS.map((label, i) => (
             <div key={label} className="flex flex-col items-center">
-              <div className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-colors ${i <= step ? "bg-charcoal text-white" : "bg-gray-100 text-gray-400"}`}>
+              <div className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-colors ${i <= step ? "bg-charcoal text-white" : "bg-gray-100 text-gray-600"}`}>
                 {i < step ? (
                   <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd"/></svg>
                 ) : i + 1}
               </div>
-              <span className={`mt-2 hidden text-xs font-medium sm:block ${i <= step ? "text-charcoal" : "text-gray-400"}`}>{label}</span>
+              <span className={`mt-2 hidden text-xs font-medium sm:block ${i <= step ? "text-charcoal" : "text-gray-600"}`}>{label}</span>
             </div>
           ))}
         </div>
@@ -254,7 +254,7 @@ export default function ScopingForm() {
       {/* Step 4: Contact */}
       {step === 3 && (
         <div className="space-y-6">
-          <p className="text-sm text-gray-500">Last step. How do we reach you?</p>
+          <p className="text-sm text-gray-600">Last step. How do we reach you?</p>
           <div className="field">
             <label htmlFor="name">Your name</label>
             <input id="name" type="text" value={data.name} onChange={(e) => update("name", e.target.value)} required placeholder=" " />
@@ -269,9 +269,9 @@ export default function ScopingForm() {
               <input id="phone" type="tel" value={data.phone} onChange={(e) => update("phone", e.target.value)} placeholder=" " />
             </div>
           </div>
-          <div className="rounded-control border border-gray-200 bg-gray-50 p-4">
+          <div className="rounded-control border border-charcoal/15 bg-gray-50 p-4">
             <label className="flex items-start gap-3 text-sm text-gray-600">
-              <input type="checkbox" required className="mt-0.5 h-4 w-4 rounded border-gray-300 text-charcoal focus:ring-charcoal/20" />
+              <input type="checkbox" required className="mt-0.5 h-4 w-4 rounded border-charcoal/20 text-charcoal focus:ring-charcoal/20" />
               <span>
                 I consent to doticrosst storing my details to provide a quote and contact me about my project.
                 See our <a href="/privacy/" className="font-medium text-charcoal hover:underline">privacy policy</a>.
@@ -286,7 +286,7 @@ export default function ScopingForm() {
       {/* Navigation */}
       <div className="mt-10 flex items-center justify-between">
         {step > 0 ? (
-          <button onClick={() => setStep(step - 1)} className="flex items-center gap-1 text-sm font-medium text-gray-400 transition-colors hover:text-gray-600">
+          <button onClick={() => setStep(step - 1)} className="flex items-center gap-1 text-sm font-medium text-gray-600 transition-colors hover:text-gray-600">
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 18l-6-6 6-6" /></svg>
             Back
           </button>

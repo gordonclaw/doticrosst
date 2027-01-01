@@ -18,14 +18,14 @@ import Breadcrumb from "../components/Breadcrumb.astro";
       />
       <div class="mt-4 max-w-2xl">
         <h1 class="mt-3 text-4xl font-bold text-charcoal sm:text-5xl">Contact us</h1>
-        <p class="mt-6 text-lg leading-relaxed text-gray-500">
+        <p class="mt-6 text-lg leading-relaxed text-gray-600">
           Tell us about your current website and what you want from the new one.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="py-32 border-t border-gray-100">
+  <section class="py-32 border-t border-charcoal/15">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 gap-16 lg:grid-cols-5">
         <!-- Info -->
@@ -33,28 +33,28 @@ import Breadcrumb from "../components/Breadcrumb.astro";
           <div class="space-y-8">
             <div>
               <h2 class="text-xl font-bold text-charcoal">Get your free website quote</h2>
-              <p class="mt-2 text-sm leading-relaxed text-gray-500">
+              <p class="mt-2 text-sm leading-relaxed text-gray-600">
                 Use the form on this page to tell us about your project, or email us directly.
                 We come back to you with a clear, no-obligation quote. No chasing, no hard sell. Just an honest conversation about what your
                 business needs and what it will cost.
               </p>
             </div>
             <div>
-              <p class="text-xs font-bold uppercase tracking-[0.2em] text-gray-400">Email</p>
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-gray-600">Email</p>
               <a href="mailto:hello@doticrosst.com" class="mt-2 block text-lg font-semibold text-charcoal transition-colors duration-200 hover:text-charcoal-light">
                 hello@doticrosst.com
               </a>
             </div>
             <div>
-              <p class="text-xs font-bold uppercase tracking-[0.2em] text-gray-400">Follow us</p>
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-gray-600">Follow us</p>
               <p class="mt-2 flex gap-6 text-lg font-semibold text-charcoal">
                 <a href="https://www.facebook.com/profile.php?id=61597958887010" class="hover:underline">Facebook</a>
                 <a href="https://www.instagram.com/dottheicrosst" class="hover:underline">Instagram</a>
               </p>
             </div>
             <div>
-              <p class="text-xs font-bold uppercase tracking-[0.2em] text-gray-400">No obligation</p>
-              <p class="mt-2 text-sm leading-relaxed text-gray-500">
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-gray-600">No obligation</p>
+              <p class="mt-2 text-sm leading-relaxed text-gray-600">
                 Every conversation starts with listening. No hard sell, no pressure.
                 If we're not the right fit, we'll tell you.
               </p>
@@ -149,21 +149,21 @@ import Breadcrumb from "../components/Breadcrumb.astro";
   </section>
 
   <!-- What happens next -->
-  <section class="py-32 border-t border-gray-100">
+  <section class="py-32 border-t border-charcoal/15">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl">
         <h2 class="text-2xl font-bold text-charcoal">What happens after you contact us</h2>
-        <p class="mt-4 leading-relaxed text-gray-500">
+        <p class="mt-4 leading-relaxed text-gray-600">
           Once you send your message or fill in our scoping form, here is what to expect.
           We will review your enquiry and come back to you. That
           response will include our initial thoughts on scope, a ballpark quote if we have
           enough information, and any questions we need answered before moving forward.
         </p>
-        <p class="mt-4 leading-relaxed text-gray-500">
+        <p class="mt-4 leading-relaxed text-gray-600">
           If it helps, we arrange a short call to go through your current site and what
           the new one needs to do.
         </p>
-        <p class="mt-4 leading-relaxed text-gray-500">
+        <p class="mt-4 leading-relaxed text-gray-600">
           After that call, you will receive a clear written quote with a fixed price. No
           hidden extras, no hourly billing that spirals. You know exactly what you are
           getting and what it costs before any work begins.
@@ -189,7 +189,7 @@ import Breadcrumb from "../components/Breadcrumb.astro";
     err.classList.add("hidden");
     try {
       await sendForm("contact", fields);
-      form.innerHTML = '<p class="text-lg font-semibold text-charcoal">Thanks, your message is with us.</p><p class="mt-2 text-sm text-gray-500">We will reply by email.</p>';
+      form.innerHTML = '<p class="text-lg font-semibold text-charcoal">Thanks, your message is with us.</p><p class="mt-2 text-sm text-gray-600">We will reply by email.</p>';
     } catch {
       err.textContent = "Your message did not send. Please email hello@doticrosst.com instead.";
       err.classList.remove("hidden");
