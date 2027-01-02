@@ -1,0 +1,104 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import CTAStrip from "../../components/CTAStrip.astro";
+import lapsed from "../../assets/dentist-website-lapsed.webp";
+
+const title = "Dentist Websites in Leeds: What We Found | doticrosst";
+const description = "We checked 81 dental practice websites in Leeds. 40% don't mention complaints on the front page, 42% don't point to the GDC and 12 addresses are dead ends.";
+const image = "/og-leeds-dentist-websites.png", url = new URL(Astro.url.pathname, Astro.site).toString(), home = "https://doticrosst.com";
+const schema = {
+  "@context": "https://schema.org", "@type": "BlogPosting", headline: "Dentist websites in Leeds, checked", description, image: home + image, url, mainEntityOfPage: url,
+  datePublished: "2027-01-02", dateModified: "2027-01-02", inLanguage: "en-GB",
+  author: { "@type": "Organization", name: "doticrosst", url: home }, publisher: { "@type": "Organization", name: "doticrosst", url: home, logo: { "@type": "ImageObject", url: home + "/apple-touch-icon.png" } },
+};
+// Counted 2 Jan 2027 from the CQC directory of 23 Dec 2026, plus OpenStreetMap and postcode-matched sites. 99 addresses = 12 dead ends + 6 we couldn't use (misspelt, blocked, duplicate, coming soon x2, one line of text) + 81 practices. Percentages are of the 81. A practice is marked down only if two phone visits, and a third look at up to 30 pages where the point isn't about the front page, all found nothing.
+const missing = [
+  ["48%", "don't show a single price on the front page"],
+  ["42%", "don't give the GDC's address or a link to it"],
+  ["40%", "don't mention complaints on the front page"],
+  ["37%", "don't say when the site was last updated"],
+  ["28%", "don't show their opening hours on the front page"],
+  ["22%", "don't say NHS or private on the front page"],
+];
+const good = [["100%", "are secure"], ["96%", "fit a phone screen"], ["94%", "show prices somewhere"], ["84%", "have a link to tap and call"]];
+const steps = [
+  ["Open every web address your practice has ever used.", "Each one should lead to your current website."],
+  ["Look up your practice on the CQC website.", "Check that the web address it gives is there, spelt correctly and still yours."],
+  ["Find your complaints procedure.", "It should say who a patient can go to next: the NHS body for NHS treatment, or the Dental Complaints Service for private."],
+  ["Look for a link to the General Dental Council.", "The bottom of the page is a good place for it."],
+  ["Look for a date.", "The GDC wants the site to say when it was last updated. Then check the year at the very bottom."],
+  ["Read your front page as a new patient.", "Can you see whether you're NHS, private or both, and when you're open?"],
+];
+const h2 = "text-3xl font-bold leading-tight text-charcoal sm:text-4xl", p = "mt-5 text-xl leading-relaxed text-gray-700";
+---
+
+<BaseLayout title={title} description={description} ogImage={image} ogType="article">
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  <article>
+    <header class="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 lg:px-8">
+      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog/" }, { label: "Leeds dentist websites" }]} />
+      <h1 class="mt-6 max-w-5xl text-[clamp(2.4rem,6vw,5rem)] font-bold leading-[1.03] text-charcoal">Dentist websites in Leeds, checked</h1>
+      <p class="mt-6 max-w-3xl text-xl leading-snug text-charcoal sm:text-2xl">We went through the websites of 81 dental practices in Leeds. They are good on phones and on prices. But many leave out details their own regulator asks for, and 12 more addresses we tried are dead ends. Two of those are now gambling sites.</p>
+      <p class="mt-5 text-base text-gray-600">By doticrosst, <time datetime="2027-01-02">2 January 2027</time></p>
+    </header>
+
+    <section class="border-y-2 border-charcoal py-14 sm:py-20">
+      <div class="mx-auto grid max-w-6xl gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        {([["What's missing", missing, "text-charcoal"], ["What's good", good, "text-charcoal"]] as const).map(([head, rows, colour]) => (
+          <div>
+            <h2 class={h2}>{head}</h2>
+            <ul class="mt-6 border-t-2 border-charcoal">
+              {rows.map(([n, what]) => <li class="flex items-center gap-5 border-b border-charcoal/20 py-4"><strong class:list={["w-24 shrink-0 text-4xl font-bold tabular-nums sm:w-28 sm:text-5xl", colour]}>{n}</strong><span class="text-lg text-charcoal">{what}</span></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-3xl space-y-14 px-4 py-16 sm:px-6 sm:py-20">
+      <section>
+        <h2 class={h2}>12 dentist web addresses are dead ends</h2>
+        <Image src={lapsed} alt="A phone showing the message This name is for sale, beside the words 12 Leeds dentist web addresses are dead ends" widths={[640, 1000, 1600]} sizes="(min-width: 768px) 720px, 100vw" class="mt-6 w-full rounded-box" />
+        <p class={p}>Seven go nowhere at all. One is up for sale. Two show an error because the address isn't connected properly. And two that once belonged to Leeds practices are now gambling sites.</p>
+        <p class={p}>Ten of the 12 are the addresses given in the directory of the Care Quality Commission (CQC), which inspects dental practices. The practice may well have a newer website, but a patient who starts at the official listing won't find it.</p>
+      </section>
+      <section>
+        <h2 class={h2}>What the GDC asks for, and what's missing</h2>
+        <p class={p}>The General Dental Council (GDC) regulates dentists. Its <a href="https://www.gdc-uk.org/standards-guidance/standards-and-guidance/gdc-guidance-for-dental-professionals/guidance-on-advertising" rel="noopener" class="font-semibold text-charcoal underline decoration-charcoal decoration-2 underline-offset-4">guidance on advertising</a> lists what a practice website must show. That includes the complaints procedure and who to go to next, the GDC's contact details or a link to its website, and the date the site was last updated.</p>
+        <p class={p}>We looked beyond the front page for these. On 34 of the 81 sites we found neither the GDC's address nor a link to it. On 30 we found no sign of when anything was last updated. And on 16, one in five, we found no mention of complaints on any page we opened.</p>
+        <p class={p}>Most practices do have something about complaints. It is often a few taps away, as 40% don't mention it on the front page.</p>
+      </section>
+      <section>
+        <h2 class={h2}>NHS or private?</h2>
+        <p class={p}>It is one of the first things a new patient wants to know. The GDC says a practice must make it clear in its advertising. On 18 front pages we found neither word.</p>
+        <p class={p}>Twenty-three don't give their opening hours there either.</p>
+      </section>
+      <section>
+        <h2 class={h2}>Prices are easy to find</h2>
+        <p class={p}>Just over half show a price on the front page, and 94% show prices somewhere on the site. Most also have a phone number you can tap. That beats the <a href="/blog/edinburgh-hair-salon-websites/" class="font-semibold text-charcoal underline decoration-charcoal decoration-2 underline-offset-4">hair salons we checked in Edinburgh</a>, where 58% had no link to tap and call.</p>
+      </section>
+      <section>
+        <h2 class={h2}>Some look out of date</h2>
+        <p class={p}>Thirteen sites show 2025 or earlier at the bottom of the page. The oldest say 2017. We didn't count 2026, as the new year was a day old when we looked.</p>
+        <p class={p}>Sixteen have no description written for Google. That is the short text under your name in the search results. Leave it out and <a href="https://developers.google.com/search/docs/appearance/snippet" rel="noopener" class="font-semibold text-charcoal underline decoration-charcoal decoration-2 underline-offset-4">Google picks something from the page</a> instead.</p>
+      </section>
+      <section>
+        <h2 class={h2}>Check your own dental website in five minutes</h2>
+        <ol class="mt-6 border-t-2 border-charcoal">
+          {steps.map(([a, b], i) => <li class="flex gap-5 border-b border-charcoal/20 py-5"><span class="w-8 shrink-0 text-3xl font-bold leading-none text-charcoal">{i + 1}</span><span class="text-lg leading-relaxed text-gray-700"><strong class="block text-xl font-bold text-charcoal">{a}</strong>{b}</span></li>)}
+        </ol>
+        <p class={p}>If yours needs more than a tidy-up, see <a href="/services/website-design/" class="font-semibold text-charcoal underline decoration-charcoal decoration-2 underline-offset-4">how our website rebuilds work</a>.</p>
+      </section>
+      <section class="border-t-2 border-charcoal pt-8">
+        <h2 class="text-2xl font-bold text-charcoal">How we checked</h2>
+        <p class="mt-4 text-lg leading-relaxed text-gray-700">We started with the dental practices in Leeds in the <a href="https://www.cqc.org.uk/about-us/transparency/using-cqc-data" rel="noopener" class="font-semibold text-charcoal underline decoration-charcoal decoration-2 underline-offset-4">CQC directory of 23 December 2026</a>. Two in three have no website listed there, so we added the ones on OpenStreetMap, and others we found ourselves where the practice's own postcode was on the page. It isn't every practice. We left out hospitals, prisons and the two biggest chains, whose listings mostly lead to a national front page. Some of the 81 belong to smaller groups with practices elsewhere too.</p>
+        <p class="mt-4 text-lg leading-relaxed text-gray-700">That gave us 99 web addresses. Twelve were dead ends. We couldn't use six more: two practices opening soon, one page with a single line of text, one that refused our program, one duplicate and one misspelt in the directory. The percentages are of the 81 left.</p>
+        <p class="mt-4 text-lg leading-relaxed text-gray-700">A program opened each website as a phone on 2 January 2027 and read the front page and several others, then went back for a second look at anything that seemed to be missing. We can still miss things: words inside a picture or a PDF, pages nothing links to, or anything that appears only after you accept cookies. So "we didn't find it" is not the same as "it isn't there", and none of this says a practice has broken a rule.</p>
+        <p class="mt-4 text-lg leading-relaxed text-gray-700">We haven't named anyone. If you run a dental practice in Leeds and want to know how yours did, send us the address and we'll tell you.</p>
+      </section>
+    </div>
+  </article>
+  <CTAStrip heading="Want us to check yours?" text="Send us your website address. We go through it, then send you a cost estimate to put it right." />
+</BaseLayout>
