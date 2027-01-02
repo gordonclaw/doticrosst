@@ -1,0 +1,104 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import CTAStrip from "../../components/CTAStrip.astro";
+import pic from "../../assets/electrician-website-number.webp";
+
+const title = "Electrician Websites in Liverpool: What We Found | doticrosst";
+const description = "We checked 58 electricians' websites around Liverpool. 66% show no company number, 90% show no price on the front page and one sends phone visitors elsewhere.";
+const image = "/og-liverpool-electrician-websites.png", url = new URL(Astro.url.pathname, Astro.site).toString(), home = "https://doticrosst.com";
+const schema = {
+  "@context": "https://schema.org", "@type": "BlogPosting", headline: "Electrician websites in Liverpool, checked", description, image: home + image, url, mainEntityOfPage: url,
+  datePublished: "2027-01-02", dateModified: "2027-01-02", inLanguage: "en-GB",
+  author: { "@type": "Organization", name: "doticrosst", url: home }, publisher: { "@type": "Organization", name: "doticrosst", url: home, logo: { "@type": "ImageObject", url: home + "/apple-touch-icon.png" } },
+};
+// Counted 2 Jan 2027. 718 active Companies House firms with SIC 43210 and an L postcode; likely web names tried for each, plus OpenStreetMap. 101 sites = 42 left out (not electricians, same name elsewhere, second address, refused our program, one that couldn't be tied to the firm) + 1 that redirects phones + 58. Percentages are of the 58. Marked down only if two phone visits and a wider page check all found nothing; company number and trade body results had a third check, and the redirect was confirmed by eye.
+const missing = [
+  ["90%", "don't show a single price on the front page"],
+  ["66%", "don't show a company number"],
+  ["48%", "don't show their hours on the front page"],
+  ["36%", "give Google no description to show"],
+  ["24%", "have no link to tap and call"],
+  ["19%", "have an old year at the bottom of the page"],
+];
+const good = [["100%", "are secure"], ["91%", "fit a phone screen"], ["81%", "name a trade body or scheme"], ["74%", "mention reviews on the front page"]];
+const steps = [
+  ["Open your website on your phone, with the wifi off.", "Do it from a Google search too. If you land anywhere else, get help straight away."],
+  ["Tap your phone number.", "Your phone should offer to call it. If nothing happens, it is only text."],
+  ["Scroll to the very bottom.", "If you're a limited company, look for your full company name, number and registered office. Check the year too."],
+  ["Look for a price.", "A call-out charge or an hourly rate is enough to start with."],
+  ["Look for your trade body.", "Write the name in words as well as showing the logo, and link to your entry on its website."],
+  ["Read every page once.", "Look for anything that came with the template: a made-up number, an example email address, a sample page."],
+];
+const h2 = "text-3xl font-bold leading-tight text-charcoal sm:text-4xl", p = "mt-5 text-xl leading-relaxed text-gray-700";
+---
+
+<BaseLayout title={title} description={description} ogImage={image} ogType="article">
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  <article>
+    <header class="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 lg:px-8">
+      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog/" }, { label: "Liverpool electrician websites" }]} />
+      <h1 class="mt-6 max-w-5xl text-[clamp(2.4rem,6vw,5rem)] font-bold leading-[1.03] text-charcoal">Electrician websites in Liverpool, checked</h1>
+      <p class="mt-6 max-w-3xl text-xl leading-snug text-charcoal sm:text-2xl">We went through the websites of 58 electrical firms in and around Liverpool. Most say who they're registered with. But two in three don't show a company number, and nine in ten don't show a price on the front page. One more site sends anyone on a phone to a cryptocurrency page.</p>
+      <p class="mt-5 text-base text-gray-600">By doticrosst, <time datetime="2027-01-02">2 January 2027</time></p>
+    </header>
+
+    <section class="border-y-2 border-charcoal py-14 sm:py-20">
+      <div class="mx-auto grid max-w-6xl gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        {([["What's missing", missing, "text-charcoal"], ["What's good", good, "text-charcoal"]] as const).map(([head, rows, colour]) => (
+          <div>
+            <h2 class={h2}>{head}</h2>
+            <ul class="mt-6 border-t-2 border-charcoal">
+              {rows.map(([n, what]) => <li class="flex items-center gap-5 border-b border-charcoal/20 py-4"><strong class:list={["w-24 shrink-0 text-4xl font-bold tabular-nums sm:w-28 sm:text-5xl", colour]}>{n}</strong><span class="text-lg text-charcoal">{what}</span></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-3xl space-y-14 px-4 py-16 sm:px-6 sm:py-20">
+      <section>
+        <h2 class={h2}>One electrician's website sends phones somewhere else</h2>
+        <p class={p}>On a computer it looks normal. On a phone, all three of our visits ended up on somebody else's page about cryptocurrency. It looks as if the site has been hacked.</p>
+        <p class={p}>The owner may have no idea. If you only ever look at your website on the office computer, you would never see it, but your customers would.</p>
+      </section>
+      <section>
+        <h2 class={h2}>Two in three don't show a company number</h2>
+        <Image src={pic} alt="A phone showing the bottom of a website with the company number missing, beside the words 38 show no company number" widths={[640, 1000, 1600]} sizes="(min-width: 768px) 720px, 100vw" class="mt-6 w-full rounded-box" />
+        <p class={p}>If you run a limited company, <a href="https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material" rel="noopener" class="font-semibold text-charcoal underline decoration-charcoal decoration-2 underline-offset-4">GOV.UK says your website must show</a> its registered number, its registered office address and where it is registered. We couldn't find a company number on 38 of the 58 sites. One that does show it has left out a digit.</p>
+        <p class={p}>It is one line at the bottom of the page. It also lets a customer look you up and see that you're a real firm before they let you in.</p>
+      </section>
+      <section>
+        <h2 class={h2}>Hardly anyone mentions a price</h2>
+        <p class={p}>Six of the 58 front pages show a price. On 43 of the sites we found no price on any page we opened.</p>
+        <p class={p}>Every job is different, and a rewire needs a visit. But a call-out charge, an hourly rate or a "from" price for a safety check tells people whether to pick up the phone.</p>
+      </section>
+      <section>
+        <h2 class={h2}>Most say who they're registered with</h2>
+        <p class={p}>Eight in ten name a trade body or scheme, such as NICEIC or NAPIT, and three in four mention reviews on the front page. Those are two of the first things a careful customer looks for. On 11 sites we found no trade body at all.</p>
+      </section>
+      <section>
+        <h2 class={h2}>Some were never quite finished</h2>
+        <p class={p}>One site still has the made-up phone number and email address that came with its template. Another still has the "Hello world" post that every new WordPress site starts with.</p>
+        <p class={p}>Eleven show 2025 or earlier at the bottom of the page. The oldest says 2018. We didn't count 2026, as the new year was a day old when we looked.</p>
+        <p class={p}>And 21 have no description written for Google. That is the short text under your name in the search results. Leave it out and <a href="https://developers.google.com/search/docs/appearance/snippet" rel="noopener" class="font-semibold text-charcoal underline decoration-charcoal decoration-2 underline-offset-4">Google picks something from the page</a> instead.</p>
+      </section>
+      <section>
+        <h2 class={h2}>Check your own electrician website in five minutes</h2>
+        <ol class="mt-6 border-t-2 border-charcoal">
+          {steps.map(([a, b], i) => <li class="flex gap-5 border-b border-charcoal/20 py-5"><span class="w-8 shrink-0 text-3xl font-bold leading-none text-charcoal">{i + 1}</span><span class="text-lg leading-relaxed text-gray-700"><strong class="block text-xl font-bold text-charcoal">{a}</strong>{b}</span></li>)}
+        </ol>
+        <p class={p}>If yours needs more than a tidy-up, see <a href="/services/website-design/" class="font-semibold text-charcoal underline decoration-charcoal decoration-2 underline-offset-4">how our website rebuilds work</a>.</p>
+      </section>
+      <section class="border-t-2 border-charcoal pt-8">
+        <h2 class="text-2xl font-bold text-charcoal">How we checked</h2>
+        <p class="mt-4 text-lg leading-relaxed text-gray-700">There is no open list of electricians' websites, so we started with <a href="https://download.companieshouse.gov.uk/en_output.html" rel="noopener" class="font-semibold text-charcoal underline decoration-charcoal decoration-2 underline-offset-4">Companies House's free list of companies</a>. It has 718 active electrical firms with a Liverpool area postcode, which takes in places like Bootle, Kirkby, Prescot and Ormskirk. We tried the likely web names for each, kept the sites that matched, and added the ones on OpenStreetMap.</p>
+        <p class="mt-4 text-lg leading-relaxed text-gray-700">So this isn't every electrician. Sole traders are mostly missing, and so are firms whose web address is nothing like their company name. We left out solar, security and wholesale firms, and firms in other towns with the same name. The percentages are of the 58 left, not counting the one that sends phones elsewhere.</p>
+        <p class="mt-4 text-lg leading-relaxed text-gray-700">A program opened each website as a phone on 2 January 2027 and read the front page and several others, then went back for a second look. We ran a third check on the company numbers and trade bodies, and looked at the odd results ourselves. We can still miss things: words inside a picture, pages nothing links to, or anything that appears only after you accept cookies. So "we didn't find it" is not the same as "it isn't there", and none of this says a firm has broken a rule.</p>
+        <p class="mt-4 text-lg leading-relaxed text-gray-700">We haven't named anyone. If you're an electrician around Liverpool and want to know how yours did, send us the address and we'll tell you.</p>
+      </section>
+    </div>
+  </article>
+  <CTAStrip heading="Want us to check yours?" text="Send us your website address. We go through it, then send you a cost estimate to put it right." />
+</BaseLayout>
