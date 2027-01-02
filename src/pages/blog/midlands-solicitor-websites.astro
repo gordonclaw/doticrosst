@@ -1,0 +1,103 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import CTAStrip from "../../components/CTAStrip.astro";
+import lapsed from "../../assets/solicitor-website-lapsed.webp";
+
+const title = "Solicitor Websites in the Midlands: What We Found | doticrosst";
+const description = "We checked solicitors' websites across the Midlands. 23% have no SRA badge on the front page, 36% have no tap-to-call link and 10 addresses are dead ends.";
+const image = "/og-midlands-solicitor-websites.png", url = new URL(Astro.url.pathname, Astro.site).toString(), home = "https://doticrosst.com";
+const schema = {
+  "@context": "https://schema.org", "@type": "BlogPosting", headline: "Solicitor websites in the Midlands, checked", description, image: home + image, url, mainEntityOfPage: url,
+  datePublished: "2027-01-02", dateModified: "2027-01-02", inLanguage: "en-GB",
+  author: { "@type": "Organization", name: "doticrosst", url: home }, publisher: { "@type": "Organization", name: "doticrosst", url: home, logo: { "@type": "ImageObject", url: home + "/apple-touch-icon.png" } },
+};
+// Counted 2 Jan 2027 from OpenStreetMap listings in the East and West Midlands. 117 addresses = 10 dead ends + 2 that refused our program + 6 that lead to a firm already counted or to its new address + 99 firms. Percentages are of the 99. A firm is marked down only if a first visit and a second, scrolling visit both found nothing.
+const missing = [
+  ["69%", "don't show their opening hours on the front page"],
+  ["36%", "have no link to tap and call"],
+  ["27%", "don't mention complaints on the front page"],
+  ["23%", "have no SRA badge on the front page"],
+  ["19%", "give Google no description to show"],
+  ["17%", "have an old year at the bottom of the page"],
+];
+const good = [["100%", "are secure"], ["96%", "fit a phone screen"], ["93%", "have complaints information somewhere"], ["88%", "show the SRA badge somewhere"]];
+const steps = [
+  ["Open every web address your firm has ever used.", "Include the names of firms you merged with. Each one should lead to your current website."],
+  ["Look for the SRA badge on your front page, then click it.", "It should open a page that confirms your firm. A picture of the logo won't do that."],
+  ["Find your SRA number.", "It should be in plain sight, next to the badge or at the bottom of the page."],
+  ["Start at the front page and look for your prices and your complaints procedure.", "Count the taps. If you struggle, a client will too."],
+  ["Tap your phone number on your phone.", "It should offer to call it. If nothing happens, it is only text."],
+  ["Scroll to the very bottom.", "Check the year, and look for old notices on the way down."],
+];
+const h2 = "text-3xl font-bold leading-tight text-charcoal sm:text-4xl", p = "mt-5 text-xl leading-relaxed text-gray-700";
+---
+
+<BaseLayout title={title} description={description} ogImage={image} ogType="article">
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  <article>
+    <header class="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 lg:px-8">
+      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog/" }, { label: "Midlands solicitor websites" }]} />
+      <h1 class="mt-6 max-w-5xl text-[clamp(2.4rem,6vw,5rem)] font-bold leading-[1.03] text-charcoal">Solicitor websites in the Midlands, checked</h1>
+      <p class="mt-6 max-w-3xl text-xl leading-snug text-charcoal sm:text-2xl">We went through the websites of 99 solicitors' firms with offices in the Midlands. Most are in good order. But nearly one in four has no regulator's badge on the front page, and ten more addresses we tried are dead ends. One of them is now a gambling site.</p>
+      <p class="mt-5 text-base text-gray-600">By doticrosst, <time datetime="2027-01-02">2 January 2027</time></p>
+    </header>
+
+    <section class="border-y-2 border-charcoal py-14 sm:py-20">
+      <div class="mx-auto grid max-w-6xl gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        {([["What's missing", missing, "text-charcoal"], ["What's good", good, "text-charcoal"]] as const).map(([head, rows, colour]) => (
+          <div>
+            <h2 class={h2}>{head}</h2>
+            <ul class="mt-6 border-t-2 border-charcoal">
+              {rows.map(([n, what]) => <li class="flex items-center gap-5 border-b border-charcoal/20 py-4"><strong class:list={["w-24 shrink-0 text-4xl font-bold tabular-nums sm:w-28 sm:text-5xl", colour]}>{n}</strong><span class="text-lg text-charcoal">{what}</span></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-3xl space-y-14 px-4 py-16 sm:px-6 sm:py-20">
+      <section>
+        <h2 class={h2}>One solicitor's web address is now a gambling site</h2>
+        <Image src={lapsed} alt="A phone showing a made-up gambling page at an old law firm's web address, beside the words 10 Midlands solicitor web addresses are dead ends" widths={[640, 1000, 1600]} sizes="(min-width: 768px) 720px, 100vw" class="mt-6 w-full rounded-box" />
+        <p class={p}>Ten of the addresses listed for Midlands solicitors on OpenStreetMap, a public map, no longer show a law firm. One is an Indonesian gambling site. Three are parked and carry adverts. One has just been registered by somebody new. Three go nowhere, and two show only a "site unavailable" or "back shortly" message.</p>
+        <p class={p}>Some of these firms may have closed, merged or moved to a new address. The old one still matters. It is on letters, emails, maps and other people's websites, and anyone who follows it ends up somewhere the firm has no say over. Once a web name lapses, anyone can buy it.</p>
+      </section>
+      <section>
+        <h2 class={h2}>The SRA badge isn't always where it should be</h2>
+        <p class={p}>The Solicitors Regulation Authority (SRA) says every firm it regulates must show <a href="https://www.sra.org.uk/solicitors/standards-regulations/transparency-rules/" rel="noopener" class="font-semibold text-charcoal underline decoration-charcoal decoration-2 underline-offset-4">its SRA number and the SRA's digital badge in a prominent place</a> on its website. The badge is the clickable one that lets a visitor <a href="https://www.sra.org.uk/solicitors/resources/fees/clickable-logo" rel="noopener" class="font-semibold text-charcoal underline decoration-charcoal decoration-2 underline-offset-4">confirm the firm is regulated</a>.</p>
+        <p class={p}>We didn't find it on the front page of 23 of the 99 firms. Eleven of those have it on another page. For the other 12 we couldn't find it on any page we opened, and at least three of them use a picture of the SRA logo instead.</p>
+      </section>
+      <section>
+        <h2 class={h2}>Prices and complaints are mostly there</h2>
+        <p class={p}>Firms that advertise certain work, including conveyancing and uncontested probate, have to publish what it costs. Every firm has to publish its complaints procedure. Both are in the same SRA rules.</p>
+        <p class={p}>Of the 65 firms that mention conveyancing or probate, only four say nothing about prices, fees or costs on the front page. Complaints are harder to spot: 27 of the 99 don't mention them on the front page, and for seven we found nothing on any page we opened.</p>
+      </section>
+      <section>
+        <h2 class={h2}>You can't tap the phone number</h2>
+        <p class={p}>On 36% of the sites there is no link to tap and call. Some show a number as plain text. Others show no number on the front page at all, only a contact form or a link to another page.</p>
+        <p class={p}>Somebody looking for a solicitor is often worried and in a hurry. Seven in ten front pages don't say when the office is open either.</p>
+      </section>
+      <section>
+        <h2 class={h2}>Some look out of date</h2>
+        <p class={p}>Seventeen sites show 2025 or earlier at the bottom of the page. The oldest says 2017. We didn't count 2026, as the new year was a day old when we looked.</p>
+        <p class={p}>And 19 have no description written for Google. That is the short text under your name in the search results. Leave it out and <a href="https://developers.google.com/search/docs/appearance/snippet" rel="noopener" class="font-semibold text-charcoal underline decoration-charcoal decoration-2 underline-offset-4">Google picks something from the page</a> instead.</p>
+      </section>
+      <section>
+        <h2 class={h2}>Check your own law firm's website in five minutes</h2>
+        <ol class="mt-6 border-t-2 border-charcoal">
+          {steps.map(([a, b], i) => <li class="flex gap-5 border-b border-charcoal/20 py-5"><span class="w-8 shrink-0 text-3xl font-bold leading-none text-charcoal">{i + 1}</span><span class="text-lg leading-relaxed text-gray-700"><strong class="block text-xl font-bold text-charcoal">{a}</strong>{b}</span></li>)}
+        </ol>
+        <p class={p}>If yours needs more than a tidy-up, see <a href="/services/website-design/" class="font-semibold text-charcoal underline decoration-charcoal decoration-2 underline-offset-4">how our website rebuilds work</a>.</p>
+      </section>
+      <section class="border-t-2 border-charcoal pt-8">
+        <h2 class="text-2xl font-bold text-charcoal">How we checked</h2>
+        <p class="mt-4 text-lg leading-relaxed text-gray-700">We took every solicitor with a website on OpenStreetMap in the East and West Midlands. It isn't every firm: volunteers make the map, and Nottingham, Birmingham and Derby are better covered than elsewhere. It includes national firms with a Midlands office. We left out barristers, and firms with a different regulator. That left 117 web addresses. Ten were dead ends, two refused our program, and six led to a firm we had already counted or had moved to a new address. The percentages are of the 99 firms left.</p>
+        <p class="mt-4 text-lg leading-relaxed text-gray-700">A program opened each website as a phone on 2 January 2027 and read the front page and several others, such as prices, complaints and contact. We went back to the sites that seemed to be missing something, in case it only loads when you scroll. We can still miss things: words inside a picture, pages nothing links to, or anything that appears only after you accept cookies. So "we didn't find it" is not the same as "it isn't there", and none of this says a firm has broken a rule.</p>
+        <p class="mt-4 text-lg leading-relaxed text-gray-700">We haven't named anyone. If you run a law firm in the Midlands and want to know how yours did, send us the address and we'll tell you.</p>
+      </section>
+    </div>
+  </article>
+  <CTAStrip heading="Want us to check yours?" text="Send us your website address. We go through it, then send you a cost estimate to put it right." />
+</BaseLayout>
