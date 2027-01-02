@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import worker from "./worker.js";
+import { posts, ukToday, notYet, dropFromSitemap } from "./lib/posts.js";
 import { siteAddress } from "./lib/siteAddress.js";
 
 test("siteAddress", () => {
@@ -31,4 +32,14 @@ test("site-check saves a clean address and refuses a bad one", async () => {
   assert.equal(JSON.parse(saved[4][3]).business_name, "St. Mary's Coffee, Leeds");
   assert.equal(JSON.parse(saved[4][3]).website_url, undefined);
   assert.equal(mails[2].subject, "New lead: St. Mary's Coffee, Leeds");
+});
+
+test("a post stays hidden until its UK date", () => {
+  assert.equal(ukToday(new Date("2027-07-01T23:30:00Z")), "2027-07-02"); // summer time
+  const last = posts[0];
+  assert.ok(notYet("2027-01-02").includes(last));
+  assert.equal(notYet("2027-01-03").some((x) => x.slug === "manchester-plumber-websites"), false);
+  assert.deepEqual(notYet(last.date), []);
+  const xml = `<urlset><url><loc>https://doticrosst.com/blog/</loc></url><url><loc>https://doticrosst.com/blog/${last.slug}/</loc></url></urlset>`;
+  assert.equal(dropFromSitemap(xml, [last]), "<urlset><url><loc>https://doticrosst.com/blog/</loc></url></urlset>");
 });

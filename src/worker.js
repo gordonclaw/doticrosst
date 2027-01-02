@@ -1,4 +1,5 @@
 import { siteAddress } from "./lib/siteAddress.js";
+import { notYet, dropFromSitemap } from "./lib/posts.js";
 import { crm, leadFromEnquiry } from "./crm.js";
 
 // Every request reaches this first: http and www go to https://doticrosst.com (path and query kept),
@@ -44,6 +45,20 @@ async function enquiry(req, env, ctx) {
   return Response.json({ ok: true });
 }
 
+// A post dated in the future is a 404, and every link to it is taken out. It appears by itself on its date.
+async function pages(req, env, url) {
+  const hidden = notYet();
+  if (!hidden.length) return env.ASSETS.fetch(req);
+  if (hidden.some((x) => url.pathname.includes(x.slug))) return env.ASSETS.fetch(new Request(new URL("/not-published", url)));
+  const res = await env.ASSETS.fetch(req), type = res.headers.get("content-type") ?? "";
+  if (!/html|xml/.test(type) || !res.body) return res;
+  const out = new Response(res.body, res);
+  out.headers.delete("etag"); // the same file reads differently tomorrow
+  if (type.includes("xml")) return new Response(dropFromSitemap(await out.text(), hidden), out);
+  const dates = new Set(hidden.map((x) => x.date));
+  return new HTMLRewriter().on("[data-from]", { element(e) { if (dates.has(e.getAttribute("data-from"))) e.remove(); } }).transform(out);
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
@@ -53,6 +68,6 @@ export default {
     }
     if (url.pathname === "/api/enquiry") return req.method === "POST" ? enquiry(req, env, ctx) : new Response("Method not allowed", { status: 405 });
     if (url.pathname.startsWith("/api/crm/")) return crm(req, env, url.pathname.slice(8));
-    return env.ASSETS.fetch(req);
+    return pages(req, env, url);
   },
 };

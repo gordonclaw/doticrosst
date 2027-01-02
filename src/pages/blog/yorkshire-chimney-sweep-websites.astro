@@ -1,0 +1,139 @@
+---
+import CheckedPost from "../../components/CheckedPost.astro";
+import pic from "../../assets/yorkshire-chimney-sweep-websites.webp";
+// Counted 2 Jan 2027 from phone visits, a second visit and a wider page check. A site is marked down only if all of them found nothing.
+const post = {
+  "crumb": "Yorkshire chimney sweep websites",
+  "title": "Chimney Sweep Websites in Yorkshire: Checked | doticrosst",
+  "description": "We checked 37 chimney sweeps' websites across Yorkshire. 76% show no price on the front page, 43% have no tap-to-call link and three aren't secure.",
+  "intro": "We went through the websites of 37 chimney sweeps across Yorkshire. Most say which trade body they belong to, and most mention a certificate. But three in four don't show a price on the front page, and four in ten have no number you can tap to call.",
+  "missing": [
+    [
+      "76%",
+      "don't show a single price on the front page"
+    ],
+    [
+      "65%",
+      "don't show their hours on the front page"
+    ],
+    [
+      "43%",
+      "have no link to tap and call"
+    ],
+    [
+      "38%",
+      "give Google no description to show"
+    ],
+    [
+      "35%",
+      "don't mention insurance anywhere we looked"
+    ],
+    [
+      "22%",
+      "have an old year at the bottom of the page"
+    ]
+  ],
+  "good": [
+    [
+      "95%",
+      "fit a phone screen"
+    ],
+    [
+      "92%",
+      "are secure"
+    ],
+    [
+      "84%",
+      "name a trade body or show its badge"
+    ],
+    [
+      "78%",
+      "mention a certificate"
+    ]
+  ],
+  "sections": [
+    [
+      "Three in four hide the price",
+      [
+        "Sweeping is one of the few trades where a set price is easy to give. Even so, only nine of the 37 front pages show one. Another ten show a price further in.",
+        "The sweeps who do mostly start between £55 and £90 for a standard sweep. If a customer has to ring three sweeps to find out, the one with the price on the page has a head start."
+      ],
+      pic,
+      "A phone showing a chimney sweep's price list with the prices left blank, beside the words 28 show no price on the front page"
+    ],
+    [
+      "Three websites aren't secure",
+      [
+        "A secure website has an address that starts with https. Without it, the browser shows the words \"Not secure\", and some browsers warn people before they let them in. Anything typed into a form can also be read on its way to you.",
+        "This is the least any website should have, and it usually costs nothing to add."
+      ]
+    ],
+    [
+      "Most say who they belong to",
+      [
+        "On 31 of the 37 sites there is a trade body or scheme, and 29 mention a certificate. Both are an easy way to show a stranger that you do the job properly.",
+        "Write the name in words as well as showing the badge. A badge on its own can't be read by Google or by a screen reader."
+      ]
+    ],
+    [
+      "Say you're insured",
+      [
+        "North Yorkshire's fire service says <a href=\"https://www.northyorksfire.gov.uk/your-safety/safe-at-home/chimney-fire-safety/\" rel=\"noopener\">professional sweeps hold insurance</a>. We found no mention of it on 13 of the 37 sites. If you have it, one line is enough."
+      ]
+    ],
+    [
+      "A sweep's address with no sweep behind it",
+      [
+        "One web address is named after a chimney sweep in a Yorkshire town. It now carries articles about travel and cosmetic surgery, with links to what look like overseas betting sites. We can't tell who had it before, and it isn't counted in the figures.",
+        "Once a web name lapses, anyone can buy it. Google calls this <a href=\"https://developers.google.com/search/docs/essentials/spam-policies#expired-domains\" rel=\"noopener\">expired domain abuse</a>. If you change your web address, keep paying for the old one and point it at the new one."
+      ]
+    ],
+    [
+      "Some look out of date",
+      [
+        "Eight sites show 2025 or earlier at the bottom of the page. The oldest says 2005. We didn't count 2026, as the new year was a day old when we looked.",
+        "Two still have Latin filler text from the template on one of their pages."
+      ]
+    ]
+  ],
+  "stepsHead": "Check your own chimney sweep website in five minutes",
+  "steps": [
+    [
+      "Open your website on your phone, with the wifi off.",
+      "Do it from a Google search too. Read the name and description Google shows for you."
+    ],
+    [
+      "Tap your phone number.",
+      "Your phone should offer to call it. If nothing happens, it is only text."
+    ],
+    [
+      "Look for a price.",
+      "Put your standard sweep on the front page, and say what it includes."
+    ],
+    [
+      "Look for your trade body, your insurance and your certificate.",
+      "All three in words, not only as pictures."
+    ],
+    [
+      "Look for https at the start of your address.",
+      "If your browser says \"Not secure\", ask whoever looks after your website to fix it."
+    ],
+    [
+      "Check where you cover.",
+      "Name the towns and villages you go to. People search for a sweep by place."
+    ],
+    [
+      "Read every page once.",
+      "Look for anything that came with the template: a made-up number, an example email address, a sample page."
+    ]
+  ],
+  "how": [
+    "There is no open list of sweeps' websites that we could use, so we started with <a href=\"https://download.companieshouse.gov.uk/en_output.html\" rel=\"noopener\">Companies House's free list of companies</a>, which has 76 active companies with a sweep's sort of name in Yorkshire. Most sweeps aren't limited companies, so we also tried the web names a sweep in each Yorkshire town might have, and added the ones on OpenStreetMap.",
+    "So this isn't every sweep, and 37 is a small number: one website moves a percentage by nearly three points. We left out stove shops, and sweeps elsewhere with the same name.",
+    "A program opened each website as a phone on 2 January 2027 and read the front page and several others, then went back for a second look. We looked at every site without a trade body ourselves, in case the badge was only a picture. We can still miss things: words inside a picture, pages nothing links to, or anything that appears only after you accept cookies. So \"we didn't find it\" is not the same as \"it isn't there\", and none of this says a firm has broken a rule.",
+    "We haven't named anyone. If you're a chimney sweep in Yorkshire and want to know how yours did, send us the address and we'll tell you."
+  ]
+};
+---
+
+<CheckedPost slug="yorkshire-chimney-sweep-websites" {...post} />

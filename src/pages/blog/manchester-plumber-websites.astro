@@ -1,0 +1,140 @@
+---
+import CheckedPost from "../../components/CheckedPost.astro";
+import pic from "../../assets/manchester-plumber-websites.webp";
+// Counted 2 Jan 2027 from phone visits, a second visit and a wider page check. A site is marked down only if all of them found nothing.
+const post = {
+  "crumb": "Manchester plumber websites",
+  "title": "Plumber Websites in Manchester: What We Found | doticrosst",
+  "description": "We checked 72 plumbers' websites around Manchester. 76% show no price on the front page, 65% show no company number and 13 never mention Gas Safe.",
+  "intro": "We went through the websites of 72 plumbing and heating firms in and around Manchester. Nearly all work on a phone. But two in three don't show a company number, and thirteen never mention Gas Safe, the register a gas engineer has to be on.",
+  "missing": [
+    [
+      "76%",
+      "don't show a single price on the front page"
+    ],
+    [
+      "65%",
+      "don't show a company number"
+    ],
+    [
+      "47%",
+      "don't show their hours on the front page"
+    ],
+    [
+      "18%",
+      "don't mention Gas Safe anywhere we looked"
+    ],
+    [
+      "18%",
+      "have an old year at the bottom of the page"
+    ],
+    [
+      "15%",
+      "have no link to tap and call"
+    ]
+  ],
+  "good": [
+    [
+      "97%",
+      "are secure"
+    ],
+    [
+      "97%",
+      "fit a phone screen"
+    ],
+    [
+      "82%",
+      "mention Gas Safe"
+    ],
+    [
+      "74%",
+      "mention reviews on the front page"
+    ]
+  ],
+  "sections": [
+    [
+      "Thirteen never mention Gas Safe",
+      [
+        "The Health and Safety Executive says anyone you pay to work on a gas appliance at home <a href=\"https://www.hse.gov.uk/gas/domestic/faqownerocc.htm\" rel=\"noopener\">must be a Gas Safe registered engineer</a>. Customers can look an engineer up on the Gas Safe Register.",
+        "We found no mention of Gas Safe on 13 of the 72 sites, in words or in a badge. Some of those only do taps, toilets and radiators, so they may not need it. But at least six of them offer boiler work, and a careful customer will look for it there."
+      ],
+      pic,
+      "A phone showing a boiler repair page with the Gas Safe line left blank, beside the words 13 never mention Gas Safe"
+    ],
+    [
+      "A call button that dials nobody",
+      [
+        "One site has a \"Call now\" button that dials 123-456-7890. That number came with the template and was never changed. The firm's real number is on the same page, but not behind the button people will press.",
+        "Three more still have template text on a page. One has a glowing review from John Doe."
+      ]
+    ],
+    [
+      "Two websites aren't secure",
+      [
+        "A secure website has an address that starts with https. Without it, the browser shows the words \"Not secure\", and some browsers warn people before they let them in. Anything typed into a form can also be read on its way to you.",
+        "This is the least any website should have, and it usually costs nothing to add."
+      ]
+    ],
+    [
+      "Two in three don't show a company number",
+      [
+        "By law, a limited company's website must show <a href=\"https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material\" rel=\"noopener\">its registered number, its registered office address and where it is registered</a>. We couldn't find a company number on 47 of the 72 sites.",
+        "It is one line at the bottom of the page. It also lets a customer look you up and see that you're a real firm."
+      ]
+    ],
+    [
+      "Prices are rare, but they do exist",
+      [
+        "Seventeen of the 72 front pages show a price, and another six show one on a page further in. Call-out charges, boiler service prices and hourly rates all turned up.",
+        "Nobody expects a price for a whole new heating system. A \"from\" price for a boiler service tells people whether to pick up the phone."
+      ]
+    ],
+    [
+      "Some look out of date",
+      [
+        "Thirteen sites show 2025 or earlier at the bottom of the page. The oldest says 2010. We didn't count 2026, as the new year was a day old when we looked.",
+        "And ten have no description written for Google. That is the short text under your name in the search results. Leave it out and <a href=\"https://developers.google.com/search/docs/appearance/snippet\" rel=\"noopener\">Google picks something from the page</a> instead."
+      ]
+    ]
+  ],
+  "stepsHead": "Check your own plumbing website in five minutes",
+  "steps": [
+    [
+      "Open your website on your phone, with the wifi off.",
+      "Do it from a Google search too. Read the name and description Google shows for you."
+    ],
+    [
+      "Tap every phone number and every call button.",
+      "Each one should offer to call your real number."
+    ],
+    [
+      "Look for https at the start of your address.",
+      "If your browser says \"Not secure\", ask whoever looks after your website to fix it."
+    ],
+    [
+      "Look for Gas Safe, if you do gas work.",
+      "Write it in words as well as showing the badge, so Google and screen readers can find it."
+    ],
+    [
+      "Scroll to the very bottom.",
+      "If you're a limited company, look for your full company name, number and registered office. Check the year too."
+    ],
+    [
+      "Look for a price.",
+      "A call-out charge or a boiler service is enough to start with."
+    ],
+    [
+      "Read every page once.",
+      "Look for anything that came with the template: a made-up number, an example email address, a sample page."
+    ]
+  ],
+  "how": [
+    "There is no open list of plumbers' websites, so we started with <a href=\"https://download.companieshouse.gov.uk/en_output.html\" rel=\"noopener\">Companies House's free list of companies</a>. It has 725 active plumbing and heating firms with an M postcode, which takes in places like Salford and Sale as well as the city. We tried the likely web names for each, kept the sites that matched, and added the ones on OpenStreetMap.",
+    "So this isn't every plumber. Sole traders are mostly missing, and so are firms whose web address is nothing like their company name. We left out bathroom showrooms, solar firms, shops, and firms in other towns with the same name. The percentages are of the 72 left.",
+    "A program opened each website as a phone on 2 January 2027 and read the front page and several others, then went back for a second look. We looked at every site without Gas Safe ourselves, in case the badge was only a picture. We can still miss things: words inside a picture, pages nothing links to, or anything that appears only after you accept cookies. So \"we didn't find it\" is not the same as \"it isn't there\", and none of this says a firm has broken a rule.",
+    "We haven't named anyone. If you're a plumber around Manchester and want to know how yours did, send us the address and we'll tell you."
+  ]
+};
+---
+
+<CheckedPost slug="manchester-plumber-websites" {...post} />

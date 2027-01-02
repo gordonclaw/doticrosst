@@ -1,0 +1,140 @@
+---
+import CheckedPost from "../../components/CheckedPost.astro";
+import pic from "../../assets/brighton-builder-websites.webp";
+// Counted 2 Jan 2027 from phone visits, a second visit and a wider page check. A site is marked down only if all of them found nothing.
+const post = {
+  "crumb": "Brighton builder websites",
+  "title": "Builder Websites in Brighton: What We Found | doticrosst",
+  "description": "We checked 76 builders' websites around Brighton and Hove. 71% show no company number, 68% never mention insurance and 38% have no tap-to-call link.",
+  "intro": "We went through the websites of 76 builders in and around Brighton and Hove. Nearly all show photos of their work. But two in three never mention insurance, seven in ten don't show a company number, and one tells Google it does paddleboarding holidays.",
+  "missing": [
+    [
+      "97%",
+      "don't show a single price on the front page"
+    ],
+    [
+      "71%",
+      "don't show a company number"
+    ],
+    [
+      "68%",
+      "don't mention insurance anywhere we looked"
+    ],
+    [
+      "62%",
+      "don't show their hours on the front page"
+    ],
+    [
+      "38%",
+      "have no link to tap and call"
+    ],
+    [
+      "34%",
+      "give Google no description to show"
+    ]
+  ],
+  "good": [
+    [
+      "99%",
+      "are secure"
+    ],
+    [
+      "96%",
+      "show or link to past work"
+    ],
+    [
+      "92%",
+      "fit a phone screen"
+    ],
+    [
+      "80%",
+      "mention reviews on the front page"
+    ]
+  ],
+  "sections": [
+    [
+      "A builder that says it does paddleboarding",
+      [
+        "Every web page has a title. It is the name on the browser tab, and usually the blue line people tap on in Google. One builder's title still says paddleboarding and adventure holidays in Kent. The site looks to have been copied from another business, and that line was never changed.",
+        "Another builder's title says \"HOME | mysite\". You can't see either mistake by looking at the page, which is why nobody has fixed them."
+      ]
+    ],
+    [
+      "Two in three never mention insurance",
+      [
+        "<a href=\"https://www.citizensadvice.org.uk/consumer/getting-home-improvements-done/before-you-get-building-work-done/\" rel=\"noopener\">Citizens Advice</a> tells people to ask a builder about insurance before any work starts. We found nothing about it on 52 of the 76 sites.",
+        "If you have it, say so. One line with what you're covered for answers the question before it's asked."
+      ],
+      pic,
+      "A phone showing a builder's website with the insurance line left blank, beside the words 52 never mention insurance"
+    ],
+    [
+      "Seven in ten don't show a company number",
+      [
+        "By law, a limited company's website must show <a href=\"https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material\" rel=\"noopener\">its registered number, its registered office address and where it is registered</a>. We couldn't find a company number on 54 of the 76 sites.",
+        "It is one line at the bottom of the page. It also lets a customer look you up and see that you're a real firm."
+      ]
+    ],
+    [
+      "Nearly everyone shows their work",
+      [
+        "On 73 of the 76 sites there are photos of past jobs, or a page for them. That is the thing most people want to see, and builders around Brighton do it well.",
+        "Say where each job was and what you did. \"Loft conversion, Hove\" tells a customer, and Google, far more than a photo on its own."
+      ]
+    ],
+    [
+      "You can't tap the phone number",
+      [
+        "On 29 sites there is no link to tap and call. Most builders still win work on the phone, so this is worth five minutes of anyone's time."
+      ]
+    ],
+    [
+      "Some were never quite finished",
+      [
+        "One site still has the made-up phone number and email address that came with its template. Another has a page of Latin filler text where the words about the team should be. One still isn't secure, so browsers show \"Not secure\" beside its name.",
+        "Thirteen sites show 2025 or earlier at the bottom of the page. The oldest says 2021. We didn't count 2026, as the new year was a day old when we looked.",
+        "And 26 have no description written for Google. That is the short text under your name in the search results. Leave it out and <a href=\"https://developers.google.com/search/docs/appearance/snippet\" rel=\"noopener\">Google picks something from the page</a> instead."
+      ]
+    ]
+  ],
+  "stepsHead": "Check your own building website in five minutes",
+  "steps": [
+    [
+      "Search Google for your firm's name.",
+      "Read the title and the description. They should say what you do and where."
+    ],
+    [
+      "Open your website on your phone, with the wifi off.",
+      "Nothing should run off the side of the screen."
+    ],
+    [
+      "Tap your phone number.",
+      "Your phone should offer to call it. If nothing happens, it is only text."
+    ],
+    [
+      "Look for the word insurance.",
+      "If it isn't there, add a line saying what you're covered for."
+    ],
+    [
+      "Scroll to the very bottom.",
+      "If you're a limited company, look for your full company name, number and registered office. Check the year too."
+    ],
+    [
+      "Look for https at the start of your address.",
+      "If your browser says \"Not secure\", ask whoever looks after your website to fix it."
+    ],
+    [
+      "Read every page once.",
+      "Look for anything that came with the template: a made-up number, an example email address, a sample page."
+    ]
+  ],
+  "how": [
+    "There is no open list of builders' websites, so we started with <a href=\"https://download.companieshouse.gov.uk/en_output.html\" rel=\"noopener\">Companies House's free list of companies</a>. It has 1,006 active building firms with a postcode in Brighton, Hove, Portslade, Southwick or Shoreham. We tried the likely web names for each, kept the sites that matched, and added the ones on OpenStreetMap.",
+    "So this isn't every builder. Sole traders are mostly missing, and so are firms whose web address is nothing like their company name. We left out decorators, roofers, window firms, surveyors and firms in other towns with the same name. The percentages are of the 76 left.",
+    "A program opened each website as a phone on 2 January 2027 and read the front page and several others, then went back for a second look. We can still miss things: words inside a picture, pages nothing links to, or anything that appears only after you accept cookies. So \"we didn't find it\" is not the same as \"it isn't there\", and none of this says a firm has broken a rule.",
+    "We haven't named anyone. If you're a builder around Brighton and want to know how yours did, send us the address and we'll tell you."
+  ]
+};
+---
+
+<CheckedPost slug="brighton-builder-websites" {...post} />

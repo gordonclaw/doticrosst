@@ -1,0 +1,134 @@
+---
+import CheckedPost from "../../components/CheckedPost.astro";
+import pic from "../../assets/bath-builder-websites.webp";
+// Counted 2 Jan 2027 from phone visits, a second visit and a wider page check. A site is marked down only if all of them found nothing.
+const post = {
+  "crumb": "Bath builder websites",
+  "title": "Builder Websites in Bath: What We Found | doticrosst",
+  "description": "We checked 56 websites of builders, stonemasons and roofers around Bath. 84% show no company number, 64% never mention insurance and three aren't secure.",
+  "intro": "We went through the websites of 56 builders, stonemasons, bricklayers and roofers in and around Bath. All but one show their past work. But more than eight in ten don't show a company number, two in three never mention insurance, and three aren't secure.",
+  "missing": [
+    [
+      "96%",
+      "don't show a single price on the front page"
+    ],
+    [
+      "84%",
+      "don't show a company number"
+    ],
+    [
+      "64%",
+      "don't mention insurance anywhere we looked"
+    ],
+    [
+      "57%",
+      "don't show their hours on the front page"
+    ],
+    [
+      "30%",
+      "give Google no description to show"
+    ],
+    [
+      "25%",
+      "have no link to tap and call"
+    ]
+  ],
+  "good": [
+    [
+      "98%",
+      "show or link to past work"
+    ],
+    [
+      "95%",
+      "are secure"
+    ],
+    [
+      "95%",
+      "fit a phone screen"
+    ],
+    [
+      "86%",
+      "mention reviews on the front page"
+    ]
+  ],
+  "sections": [
+    [
+      "More than eight in ten don't show a company number",
+      [
+        "By law, a limited company's website must show <a href=\"https://www.gov.uk/running-a-limited-company/signs-stationery-and-promotional-material\" rel=\"noopener\">its registered number, its registered office address and where it is registered</a>. We couldn't find a company number on 47 of the 56 sites.",
+        "It is one line at the bottom of the page. It also lets a customer look you up and see that you're a real firm."
+      ],
+      pic,
+      "A phone showing the bottom of a website with the company number missing, beside the words 47 show no company number"
+    ],
+    [
+      "Three websites aren't secure",
+      [
+        "A secure website has an address that starts with https. Without it, the browser shows the words \"Not secure\", and some browsers warn people before they let them in. Anything typed into a form can also be read on its way to you.",
+        "This is the least any website should have, and it usually costs nothing to add."
+      ]
+    ],
+    [
+      "Two in three never mention insurance",
+      [
+        "<a href=\"https://www.citizensadvice.org.uk/consumer/getting-home-improvements-done/before-you-get-building-work-done/\" rel=\"noopener\">Citizens Advice</a> tells people to ask about insurance before any building work starts. We found nothing about it on 36 of the 56 sites.",
+        "Around Bath, a lot of the work is on old stone houses, often listed. Somebody handing over a building like that wants to know you're covered. One line does it."
+      ]
+    ],
+    [
+      "Nearly everyone shows their work",
+      [
+        "On 55 of the 56 sites there are photos of past jobs, or a page for them, and 48 mention reviews on the front page. Those are the two things most people want to see.",
+        "Say where each job was and what you did. \"Ashlar repair, Bradford on Avon\" tells a customer, and Google, far more than a photo on its own."
+      ]
+    ],
+    [
+      "Some were never quite finished",
+      [
+        "Two sites still carry the words \"Just another WordPress site\", which every new WordPress site used to start with. Another has Latin filler text at the bottom of its front page, just above a date of 2011.",
+        "Thirteen sites show 2025 or earlier at the bottom of the page. The oldest says 2011. We didn't count 2026, as the new year was a day old when we looked.",
+        "And 17 have no description written for Google. That is the short text under your name in the search results. Leave it out and <a href=\"https://developers.google.com/search/docs/appearance/snippet\" rel=\"noopener\">Google picks something from the page</a> instead."
+      ]
+    ]
+  ],
+  "stepsHead": "Check your own building website in five minutes",
+  "steps": [
+    [
+      "Open your website on your phone, with the wifi off.",
+      "Do it from a Google search too. Read the name and description Google shows for you."
+    ],
+    [
+      "Scroll to the very bottom.",
+      "If you're a limited company, look for your full company name, number and registered office. Check the year too."
+    ],
+    [
+      "Look for https at the start of your address.",
+      "If your browser says \"Not secure\", ask whoever looks after your website to fix it."
+    ],
+    [
+      "Tap your phone number.",
+      "Your phone should offer to call it. If nothing happens, it is only text."
+    ],
+    [
+      "Look for the word insurance.",
+      "If it isn't there, add a line saying what you're covered for."
+    ],
+    [
+      "Look at your photos of past work.",
+      "Each one should say where it was and what you did."
+    ],
+    [
+      "Read every page once.",
+      "Look for anything that came with the template: a made-up number, an example email address, a sample page."
+    ]
+  ],
+  "how": [
+    "There is no open list of builders' websites, so we started with <a href=\"https://download.companieshouse.gov.uk/en_output.html\" rel=\"noopener\">Companies House's free list of companies</a>. It has 641 active building firms with a postcode in Bath or nearby, which takes in Keynsham, Radstock, Bradford on Avon, Trowbridge and Corsham. We tried the likely web names for each, kept the sites that matched, and added the ones on OpenStreetMap.",
+    "So this isn't every builder. Sole traders are mostly missing, and so are firms whose web address is nothing like their company name. We counted stonemasons, bricklayers and roofers as well as general builders. We left out kitchens, doors, fencing, swimming pools and firms in other towns with the same name. The percentages are of the 56 left.",
+    "A program opened each website as a phone on 2 January 2027 and read the front page and several others, then went back for a second look. We can still miss things: words inside a picture, pages nothing links to, or anything that appears only after you accept cookies. So \"we didn't find it\" is not the same as \"it isn't there\", and none of this says a firm has broken a rule.",
+    "We haven't named anyone. If you're a builder around Bath and want to know how yours did, send us the address and we'll tell you."
+  ]
+};
+---
+
+<CheckedPost slug="bath-builder-websites" {...post} />

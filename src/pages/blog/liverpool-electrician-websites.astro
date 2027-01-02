@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import CTAStrip from "../../components/CTAStrip.astro";
+import MorePosts from "../../components/MorePosts.astro";
 import pic from "../../assets/electrician-website-number.webp";
 
 const title = "Electrician Websites in Liverpool: What We Found | doticrosst";
@@ -104,6 +105,10 @@ const h2 = "text-3xl font-bold leading-tight text-charcoal sm:text-4xl", p = "mt
         <p class="mt-4 text-lg leading-relaxed text-gray-700">A program opened each website as a phone on 2 January 2027 and read the front page and several others, then went back for a second look. We ran a third check on the company numbers and trade bodies, and looked at the odd results ourselves. We can still miss things: words inside a picture, pages nothing links to, or anything that appears only after you accept cookies. So "we didn't find it" is not the same as "it isn't there", and none of this says a firm has broken a rule.</p>
         <p class="mt-4 text-lg leading-relaxed text-gray-700">We haven't named anyone. If you're an electrician around Liverpool and want to know how yours did, send us the address and we'll tell you.</p>
         <p class="mt-4 text-lg leading-relaxed text-gray-700">Corrected on 2 January 2027: the first version of this post said every site was secure. Two aren't, and our program had wrongly skipped them. We added them and three more firms, then counted everything again.</p>
+      </section>
+      <section>
+        <h2 class="mb-6 text-2xl font-bold text-charcoal">Other trades we've checked</h2>
+        <MorePosts not="liverpool-electrician-websites" />
       </section>
     </div>
   </article>

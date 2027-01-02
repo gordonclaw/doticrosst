@@ -3,17 +3,18 @@ import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import CTAStrip from "../../components/CTAStrip.astro";
+import MorePosts from "../../components/MorePosts.astro";
 import lapsed from "../../assets/solicitor-website-lapsed.webp";
 
 const title = "Solicitor Websites in the Midlands: What We Found | doticrosst";
-const description = "We checked solicitors' websites across the Midlands. 23% have no SRA badge on the front page, 36% have no tap-to-call link and 10 addresses are dead ends.";
+const description = "We checked solicitors' websites across the Midlands. 23% have no SRA badge on the front page, 36% have no tap-to-call link and 11 addresses are dead ends.";
 const image = "/og-midlands-solicitor-websites.png", url = new URL(Astro.url.pathname, Astro.site).toString(), home = "https://doticrosst.com";
 const schema = {
   "@context": "https://schema.org", "@type": "BlogPosting", headline: "Solicitor websites in the Midlands, checked", description, image: home + image, url, mainEntityOfPage: url,
   datePublished: "2027-01-02", dateModified: "2027-01-02", inLanguage: "en-GB",
   author: { "@type": "Organization", name: "doticrosst", url: home }, publisher: { "@type": "Organization", name: "doticrosst", url: home, logo: { "@type": "ImageObject", url: home + "/apple-touch-icon.png" } },
 };
-// Counted 2 Jan 2027 from OpenStreetMap listings in the East and West Midlands. 117 addresses = 10 dead ends + 2 that refused our program + 6 that lead to a firm already counted or to its new address + 99 firms. Percentages are of the 99. A firm is marked down only if a first visit and a second, scrolling visit both found nothing.
+// Counted 2 Jan 2027 from OpenStreetMap listings in the East and West Midlands. 117 addresses = 11 dead ends + 1 that refused our program + 6 that lead to a firm already counted or to its new address + 99 firms. Percentages are of the 99. A firm is marked down only if a first visit and a second, scrolling visit both found nothing.
 const missing = [
   ["69%", "don't show their opening hours on the front page"],
   ["36%", "have no link to tap and call"],
@@ -40,7 +41,7 @@ const h2 = "text-3xl font-bold leading-tight text-charcoal sm:text-4xl", p = "mt
     <header class="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 lg:px-8">
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog/" }, { label: "Midlands solicitor websites" }]} />
       <h1 class="mt-6 max-w-5xl text-[clamp(2.4rem,6vw,5rem)] font-bold leading-[1.03] text-charcoal">Solicitor websites in the Midlands, checked</h1>
-      <p class="mt-6 max-w-3xl text-xl leading-snug text-charcoal sm:text-2xl">We went through the websites of 99 solicitors' firms with offices in the Midlands. Most are in good order. But nearly one in four has no regulator's badge on the front page, and ten more addresses we tried are dead ends. One of them is now a gambling site.</p>
+      <p class="mt-6 max-w-3xl text-xl leading-snug text-charcoal sm:text-2xl">We went through the websites of 99 solicitors' firms with offices in the Midlands. Most are in good order. But nearly one in four has no regulator's badge on the front page, and eleven more addresses we tried are dead ends. One of them is now a gambling site.</p>
       <p class="mt-5 text-base text-gray-600">By doticrosst, <time datetime="2027-01-02">2 January 2027</time></p>
     </header>
 
@@ -60,8 +61,8 @@ const h2 = "text-3xl font-bold leading-tight text-charcoal sm:text-4xl", p = "mt
     <div class="mx-auto max-w-3xl space-y-14 px-4 py-16 sm:px-6 sm:py-20">
       <section>
         <h2 class={h2}>An old law firm's web address is now a gambling site</h2>
-        <Image src={lapsed} alt="A phone showing a made-up gambling page at an old law firm's web address, beside the words 10 Midlands solicitor web addresses are dead ends" widths={[640, 1000, 1600]} sizes="(min-width: 768px) 720px, 100vw" class="mt-6 w-full rounded-box" />
-        <p class={p}>Ten of the addresses listed for Midlands solicitors on OpenStreetMap, a public map, no longer show a law firm. One is an Indonesian gambling site. Three are parked and carry adverts. One has just been registered by somebody new. Three go nowhere, and two show only a "site unavailable" or "back shortly" message.</p>
+        <Image src={lapsed} alt="A phone showing a made-up gambling page at an old law firm's web address, beside the words 11 Midlands solicitor web addresses are dead ends" widths={[640, 1000, 1600]} sizes="(min-width: 768px) 720px, 100vw" class="mt-6 w-full rounded-box" />
+        <p class={p}>Eleven of the addresses listed for Midlands solicitors on OpenStreetMap, a public map, no longer show a law firm. One is an Indonesian gambling site. Three are parked and carry adverts. One is up for sale. One has just been registered by somebody new. Three go nowhere, and two show only a "site unavailable" or "back shortly" message.</p>
         <p class={p}>Some of these firms may have closed, merged or moved to a new address. The old one still matters. It is on letters, emails, maps and other people's websites, and anyone who follows it ends up somewhere the firm has no say over. Once a web name lapses, anyone can buy it.</p>
         <p class={p}>Old web addresses with years of history are being taken over and used to promote gambling. Google calls this <a href="https://developers.google.com/search/docs/essentials/spam-policies#expired-domains" rel="noopener" class="font-semibold text-charcoal underline decoration-charcoal decoration-2 underline-offset-4">expired domain abuse</a>. If your firm merges or changes its name, keep paying for the old address and point it to your new site.</p>
       </section>
@@ -94,9 +95,13 @@ const h2 = "text-3xl font-bold leading-tight text-charcoal sm:text-4xl", p = "mt
       </section>
       <section class="border-t-2 border-charcoal pt-8">
         <h2 class="text-2xl font-bold text-charcoal">How we checked</h2>
-        <p class="mt-4 text-lg leading-relaxed text-gray-700">We took every solicitor with a website on OpenStreetMap in the East and West Midlands. It isn't every firm: volunteers make the map, and Nottingham, Birmingham and Derby are better covered than elsewhere. It includes national firms with a Midlands office. We left out barristers, and firms with a different regulator. That left 117 web addresses. Ten were dead ends, two refused our program, and six led to a firm we had already counted or had moved to a new address. The percentages are of the 99 firms left.</p>
+        <p class="mt-4 text-lg leading-relaxed text-gray-700">We took every solicitor with a website on OpenStreetMap in the East and West Midlands. It isn't every firm: volunteers make the map, and Nottingham, Birmingham and Derby are better covered than elsewhere. It includes national firms with a Midlands office. We left out barristers, and firms with a different regulator. That left 117 web addresses. Eleven were dead ends, one refused our program, and six led to a firm we had already counted or had moved to a new address. The percentages are of the 99 firms left.</p>
         <p class="mt-4 text-lg leading-relaxed text-gray-700">A program opened each website as a phone on 2 January 2027 and read the front page and several others, such as prices, complaints and contact. We went back to the sites that seemed to be missing something, in case it only loads when you scroll. We can still miss things: words inside a picture, pages nothing links to, or anything that appears only after you accept cookies. So "we didn't find it" is not the same as "it isn't there", and none of this says a firm has broken a rule.</p>
         <p class="mt-4 text-lg leading-relaxed text-gray-700">We haven't named anyone. If you run a law firm in the Midlands and want to know how yours did, send us the address and we'll tell you.</p>
+      </section>
+      <section>
+        <h2 class="mb-6 text-2xl font-bold text-charcoal">Other trades we've checked</h2>
+        <MorePosts not="midlands-solicitor-websites" />
       </section>
     </div>
   </article>

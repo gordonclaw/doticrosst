@@ -1,0 +1,70 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumb from "./Breadcrumb.astro";
+import CTAStrip from "./CTAStrip.astro";
+import MorePosts from "./MorePosts.astro";
+import { posts, longDate } from "../lib/posts.js";
+// sections: [heading, [paragraphs of our own html], picture?, alt?]
+const { slug, crumb, title, description, intro, missing, good, sections, stepsHead, steps, how } = Astro.props;
+const post = posts.find((x) => x.slug === slug)!;
+const image = `/og-${slug}.png`, url = new URL(Astro.url.pathname, Astro.site).toString(), home = "https://doticrosst.com";
+const schema = {
+  "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description, image: home + image, url, mainEntityOfPage: url,
+  datePublished: post.date, dateModified: post.date, inLanguage: "en-GB",
+  author: { "@type": "Organization", name: "doticrosst", url: home }, publisher: { "@type": "Organization", name: "doticrosst", url: home, logo: { "@type": "ImageObject", url: home + "/apple-touch-icon.png" } },
+};
+const h2 = "text-3xl font-bold leading-tight text-charcoal sm:text-4xl", p = "mt-5 text-xl leading-relaxed text-gray-700";
+const links = "[&_a]:font-semibold [&_a]:text-charcoal [&_a]:underline [&_a]:decoration-charcoal [&_a]:decoration-2 [&_a]:underline-offset-4";
+---
+
+<BaseLayout title={title} description={description} ogImage={image} ogType="article">
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  <article>
+    <header class="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 lg:px-8">
+      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog/" }, { label: crumb }]} />
+      <h1 class="mt-6 max-w-5xl text-[clamp(2.4rem,6vw,5rem)] font-bold leading-[1.03] text-charcoal">{post.title}</h1>
+      <p class="mt-6 max-w-3xl text-xl leading-snug text-charcoal sm:text-2xl">{intro}</p>
+      <p class="mt-5 text-base text-gray-600">By doticrosst, <time datetime={post.date}>{longDate(post.date)}</time></p>
+    </header>
+
+    <section class="border-y-2 border-charcoal py-14 sm:py-20">
+      <div class="mx-auto grid max-w-6xl gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        {[["What's missing", missing], ["What's good", good]].map(([head, rows]) => (
+          <div>
+            <h2 class={h2}>{head}</h2>
+            <ul class="mt-6 border-t-2 border-charcoal">
+              {rows.map(([n, what]) => <li class="flex items-center gap-5 border-b border-charcoal/20 py-4"><strong class="w-24 shrink-0 text-4xl font-bold tabular-nums text-charcoal sm:w-28 sm:text-5xl">{n}</strong><span class="text-lg text-charcoal">{what}</span></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class:list={["mx-auto max-w-3xl space-y-14 px-4 py-16 sm:px-6 sm:py-20", links]}>
+      {sections.map(([head, paras, pic, alt]) => (
+        <section>
+          <h2 class={h2}>{head}</h2>
+          {pic && <Image src={pic} alt={alt} widths={[640, 1000, 1600]} sizes="(min-width: 768px) 720px, 100vw" class="mt-6 w-full rounded-box" />}
+          {paras.map((x) => <p class={p} set:html={x} />)}
+        </section>
+      ))}
+      <section>
+        <h2 class={h2}>{stepsHead}</h2>
+        <ol class="mt-6 border-t-2 border-charcoal">
+          {steps.map(([a, b], i) => <li class="flex gap-5 border-b border-charcoal/20 py-5"><span class="w-8 shrink-0 text-3xl font-bold leading-none text-charcoal">{i + 1}</span><span class="text-lg leading-relaxed text-gray-700"><strong class="block text-xl font-bold text-charcoal">{a}</strong>{b}</span></li>)}
+        </ol>
+        <p class={p}>If yours needs more than a tidy-up, see <a href="/services/website-design/">how our website rebuilds work</a>.</p>
+      </section>
+      <section class="border-t-2 border-charcoal pt-8">
+        <h2 class="text-2xl font-bold text-charcoal">How we checked</h2>
+        {how.map((x) => <p class="mt-4 text-lg leading-relaxed text-gray-700" set:html={x} />)}
+      </section>
+      <section>
+        <h2 class="mb-6 text-2xl font-bold text-charcoal">Other trades we've checked</h2>
+        <MorePosts not={slug} />
+      </section>
+    </div>
+  </article>
+  <CTAStrip heading="Want us to check yours?" text="Send us your website address. We go through it, then send you a cost estimate to put it right." />
+</BaseLayout>

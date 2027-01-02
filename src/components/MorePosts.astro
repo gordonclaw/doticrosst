@@ -1,0 +1,10 @@
+---
+import { posts } from "../lib/posts.js";
+const { not, max = 99 } = Astro.props;
+---
+
+<ul class="border-t-2 border-charcoal">
+  {posts.filter((x) => x.slug !== not).map((x) => (
+    <li data-from={x.date} class:list={["border-b border-charcoal/20", max === 4 && "[&:nth-child(n+5)]:hidden"]}><a href={`/blog/${x.slug}/`} class="block py-4 text-xl font-semibold text-charcoal underline decoration-charcoal decoration-2 underline-offset-4">{x.title}</a></li>
+  ))}
+</ul>

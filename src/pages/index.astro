@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import MorePosts from "../components/MorePosts.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CornerArrow from "../components/CornerArrow.astro";
 import DotLink from "../components/DotLink.astro";
@@ -142,12 +143,14 @@ const faqItems = [
       <a href="/blog/edinburgh-hair-salon-websites/" class="corner-box grid items-center gap-8 p-6 pb-20 sm:p-8 sm:pb-20 lg:grid-cols-2 lg:gap-12 lg:pb-8">
         <Image src={article} alt="13 don't open at all, beside a phone showing This site can't be reached" widths={[640, 1000]} sizes="(min-width: 1024px) 500px, 100vw" class="w-full rounded-control" />
         <span class="block lg:pb-10">
-          <span class="block text-lg text-gray-700">Latest from the blog</span>
+          <span class="block text-lg text-gray-700">From the blog</span>
           <h2 class="mt-3 text-3xl font-bold leading-[1.08] text-charcoal sm:text-4xl">We checked 84 Edinburgh salon websites. 13 didn't open.</h2>
           <span class="mt-5 block text-xl leading-relaxed text-gray-700">What we found, what the good ones do, and how to check your own.</span>
         </span>
         <CornerArrow />
       </a>
+      <div class="mt-10"><MorePosts not="edinburgh-hair-salon-websites" max={4} /></div>
+      <a href="/blog/" class="mt-6 inline-block text-lg font-semibold text-charcoal underline decoration-charcoal decoration-2 underline-offset-4">See every trade we've checked</a>
     </div>
   </section>
 
